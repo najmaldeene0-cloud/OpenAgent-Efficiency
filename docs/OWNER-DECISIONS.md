@@ -11,7 +11,7 @@
 |---|---|---:|---|
 | OD-01 | MVP boundary | Blocking | APPROVED — Option A |
 | OD-02 | Original output, secrets and recovery | Critical / blocking | APPROVED — Option C |
-| OD-03 | Runtime language and execution host | Blocking | OPEN |
+| OD-03 | Runtime language and execution host | Blocking | APPROVED — Rust, local-first CLI |
 | OD-04 | Storage format, integrity and retention | Blocking | OPEN |
 | OD-05 | Policy engine and approval model | Blocking | OPEN |
 | OD-06 | External network and provider access | High | OPEN |
@@ -64,10 +64,14 @@ Options to evaluate:
 - **Python:** fast prototyping and broad tooling; packaging and runtime distribution need attention.
 - **TypeScript/Node.js:** natural fit for tool/API integrations; runtime and packaging become part of the product requirements.
 
-**Recommendation:** Do not select by popularity. First decide the primary host and distribution target (CLI, local service, library, or combination), then run a small time-boxed technical spike comparing the finalists against the same acceptance checklist.
+**Recommendation:** Rust for a small local-first core distributed initially as a standalone CLI. Keep the core as an internal library/module boundary so later adapters can call it without rewriting the storage and processing logic. Do not add a background service, cloud component or MCP integration to the Stage 1 MVP; evaluate an MCP adapter in Stage 2.
 
-**Owner choice:** OPEN  
-**Must define:** first supported OS, host application/integration, distribution method and minimum runtime support.
+**Owner choice:** APPROVED — Rust, local-first standalone CLI for Stage 1.  
+**Owner rationale:** A compiled native executable provides a practical path to a small, self-contained local tool, deterministic processing and tight control over data handling. A CLI is the narrowest useful host for validating the core without committing to a network service or a specific agent platform.  
+**Conditions:** Keep the core independent from CLI argument parsing and future integrations. Pin the Rust toolchain and dependencies; use reproducible builds where practical. Start with Linux as the first validated development/CI target, and do not claim Windows/macOS support until their builds and tests pass. No cloud transmission or background daemon in Stage 1.  
+**Future extension:** Stage 2 may add an MCP adapter or other host integration around the same core, after its protocol and data-flow security review.  
+**Date:** 2027-01-01  
+**Consequences:** Rust is the selected implementation language; standalone local CLI is the initial execution host. This decision does not authorize implementation to begin before the remaining blocking decisions and task contracts are approved.
 
 ### OD-04 — Storage, integrity and retention
 
@@ -212,7 +216,7 @@ Record each decision explicitly. Use one of: **APPROVED**, **REJECTED**, **DEFER
 |---|---|---|---|---|
 | OD-01 | APPROVED | A — Stage 1 only | Small initial core; keep architecture extensible; include security and tests from the start. | 2027-01-01 |
 | OD-02 | APPROVED | C — dual mode | Default to privacy-protective redaction; preserve raw output only by explicit scoped opt-in in a local encrypted vault with access, retention and deletion controls. Detection/redaction is not perfect. | 2027-01-01 |
-| OD-03 | OPEN | — | — | — |
+| OD-03 | APPROVED | Rust + local-first CLI | Stage 1 is a standalone local CLI; keep core modular for later MCP/host adapters. Linux is first validated target; no daemon/cloud in MVP. | 2027-01-01 |
 | OD-04 | OPEN | — | — | — |
 | OD-05 | OPEN | — | — | — |
 | OD-06 | OPEN | — | — | — |
