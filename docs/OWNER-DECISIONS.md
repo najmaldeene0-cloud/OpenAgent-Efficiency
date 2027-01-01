@@ -1,6 +1,6 @@
 # Owner Decisions — Phase 2
 
-**Status:** DRAFT — owner decisions required  
+**Status:** OWNER DECISIONS RECORDED — Phase 2 decision baseline; implementation remains gated by complete task contracts and review.  
 **Baseline:** `main` at `715eec9d951e6480cb0d53ce3705d34dca9cf344`  
 **Purpose:** Consolidate the five discovery reports into explicit decisions before implementation.  
 **Rule:** Recommendations below are proposals, not approved requirements. No agent may treat them as approved until the owner records a choice in the decision log.
@@ -113,8 +113,11 @@ Options:
 
 **Recommendation:** B only if MVP includes actions that need authorization; otherwise A. Never implement silent approval or permission fallback.
 
-**Owner choice:** OPEN  
-**Must define:** protected actions, approval granularity, denial behavior, audit events and fail-closed behavior.
+**Owner choice:** APPROVED — Option A (no command execution in Stage 1).  
+**Owner rationale:** Stage 1 captures, redacts, summarizes and retrieves tool output; it does not need authority to run commands or perform consequential actions. This keeps the product a local optimization engine rather than an autonomous agent.  
+**Conditions:** No shell, process, network or external tool-execution capability is exposed in the MVP. Storage operations are limited to the engine's own defined lifecycle. Any later action-capable adapter requires a separate decision, deny-by-default policy, explicit per-action user approval, auditable outcomes and fail-closed behavior.  
+**Date:** 2027-01-01  
+**Consequences:** A rich PolicyEngine is not part of Stage 1. A narrow internal boundary may enforce storage and data-handling invariants, but must not imply command authorization or execution.**Must define:** protected actions, approval granularity, denial behavior, audit events and fail-closed behavior.
 
 ### OD-06 — External network and provider access
 
@@ -127,8 +130,11 @@ Options:
 
 **Recommendation:** A by default, with B as a later opt-in. Document all data sent, recipient, purpose and user control before enabling any integration.
 
-**Owner choice:** OPEN
-
+**Owner choice:** APPROVED — Option A (offline/local-only by default).  
+**Owner rationale:** Stage 1 can be validated without sending user content to external services. Deterministic local capture, redaction and retrieval need no network.  
+**Conditions:** Stage 1 must not transmit captured output, summaries, metadata, telemetry or diagnostics to external endpoints. No provider integration, remote sync, update telemetry or background network activity is included. Any future integration must be separately approved, opt-in per provider, disclose data categories, recipient and purpose, and provide a clear disable path.  
+**Date:** 2027-01-01  
+**Consequences:** The MVP is usable offline after installation. Provider/network adapters are deferred and not implied by architecture extension points.
 ### OD-07 — Licensing and dependency policy
 
 **Why this is open:** A2 reports that RTK's CLI and engine have different licensing terms; the engine is reported as BUSL-1.1 while a narrower OSS path may exist. This requires verification against the exact upstream revision and legal review before adoption.
@@ -140,8 +146,11 @@ Options:
 
 **Recommendation:** A/C for initial MVP. Do not vendor or depend on RTK engine until license compatibility is verified for the exact code path and distribution model.
 
-**Owner choice:** OPEN  
-**Required evidence:** upstream license files, component-level license scope, dependency tree, notices and intended distribution model. This document is not legal advice.
+**Owner choice:** APPROVED — Options A + C (permissive dependencies; independent implementation where appropriate).  
+**Owner rationale:** Keep distribution and maintenance straightforward and avoid importing obligations that have not been reviewed. Reuse public ideas and independently implement required behavior where simpler and safer.  
+**Conditions:** Prefer exact components licensed under MIT or Apache-2.0, subject to review of the precise version, transitive dependency tree, notices and intended distribution. Do not adopt copyleft or source-available components, including the RTK engine, without separate documented owner approval and license review. A repository-level license label alone is insufficient.  
+**Date:** 2027-01-01  
+**Consequences:** No third-party implementation is adopted by this decision. Dependency additions remain individually reviewable and require provenance, license evidence, security rationale and maintenance assessment. This document is not legal advice.**Required evidence:** upstream license files, component-level license scope, dependency tree, notices and intended distribution model. This document is not legal advice.
 
 ### OD-08 — Benchmarks and acceptance gates
 
@@ -156,8 +165,11 @@ Proposed gates:
 
 **Recommendation:** Approve the staged gates as a planning framework, but do not claim token, cost, latency or quality improvements until V4 has reproducible raw results and equivalent workloads.
 
-**Owner choice:** OPEN  
-**Must define:** benchmark corpus, model/tokenizer assumptions, repeated-run count, warm/cold conditions, quality rubric and regression thresholds.
+**Owner choice:** APPROVED — staged V0–V4 validation gates.  
+**Owner rationale:** Prove correctness and recoverability before claiming efficiency. A staged evidence model prevents documentation checks, unit tests and performance measurements from being conflated.  
+**Conditions:** V0 covers documentation traceability and repository hygiene; V1 deterministic unit behavior; V2 integration, storage, integrity and recovery; V3 security, failure-mode and regression scenarios; V4 controlled baseline-versus-candidate benchmarking. V4 comparisons must use equivalent tasks, inputs, provider/model/tokenizer settings, environment and quality rubric, repeated runs and retained raw results. Report total cost, latency, token use, retries, cache effects and quality together. Do not publish improvement claims without reproducible evidence and explicit quality non-regression assessment. Define corpus, repetitions and thresholds in the implementation test plan before V4 execution.  
+**Date:** 2027-01-01  
+**Consequences:** Gates are accepted as the validation framework; no tests or benchmarks are claimed to have run, and no performance target is asserted.**Must define:** benchmark corpus, model/tokenizer assumptions, repeated-run count, warm/cold conditions, quality rubric and regression thresholds.
 
 ### OD-09 — Threat model and prompt-injection boundary
 
@@ -174,8 +186,11 @@ Proposed minimum principles:
 
 **Recommendation:** Adopt these as security design constraints for subsequent architecture work; convert each into a testable requirement before implementation.
 
-**Owner choice:** OPEN  
-**Note:** These are design controls, not proof that an implementation is secure.
+**Owner choice:** APPROVED — adopt the minimum controls as mandatory design constraints.  
+**Owner rationale:** Tool output, repository content and retrieved material can contain hostile or misleading instructions. Treating them as data rather than authority protects user control and the local execution boundary.  
+**Conditions:** Separate control instructions from untrusted data; never allow retrieved content or summaries to override system, project or user policy; enforce least privilege and deny-by-default; keep secrets out of logs and ordinary artifacts; validate record IDs, offsets and paths; prevent traversal and symlink escapes; fail closed on policy, integrity and key-management errors; require explicit user approval for any future consequential action. Convert each control into a testable requirement before implementation and integration.  
+**Date:** 2027-01-01  
+**Consequences:** These controls constrain future components and adapters. Approval records and passing tests are required before integrations; this decision is not a security certification.**Note:** These are design controls, not proof that an implementation is secure.
 
 ### OD-10 — Multi-agent governance and task contracts
 
@@ -191,8 +206,11 @@ Proposed rules:
 
 **Recommendation:** Adopt these governance rules before issuing implementation tasks. Resolve the task-contract gaps before implementation begins.
 
-**Owner choice:** OPEN
-
+**Owner choice:** APPROVED — adopt multi-agent governance and complete task contracts before implementation.  
+**Owner rationale:** Exclusive ownership, reviewable changes and honest evidence reduce accidental scope expansion and agent conflicts. Human ownership of merge and release decisions is retained.  
+**Conditions:** One task, one isolated branch and one PR; exclusive allowed paths; latest approved base; complete task contract with objective, context, dependencies, allowed/forbidden paths, outputs, acceptance criteria, test commands, evidence, risks and stop conditions. Record the actual branch name when the environment overrides the prescribed name. No agent may write directly to `main`, merge its own PR, alter secrets/settings, or claim unexecuted tests. The owner reviews diffs and alone authorizes merges, scope changes, dependencies, releases and external/destructive actions.  
+**Date:** 2027-01-01  
+**Consequences:** No implementation task may start until its contract satisfies `AGENTS.md` and applicable decision dependencies are resolved. Existing discovery PRs remain review-only; this approval does not merge them.
 ## 3. Cross-report blockers
 
 The following items should remain blocked until the linked decisions are made:
