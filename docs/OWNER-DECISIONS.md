@@ -117,7 +117,9 @@ Options:
 **Owner rationale:** Stage 1 captures, redacts, summarizes and retrieves tool output; it does not need authority to run commands or perform consequential actions. This keeps the product a local optimization engine rather than an autonomous agent.  
 **Conditions:** No shell, process, network or external tool-execution capability is exposed in the MVP. Storage operations are limited to the engine's own defined lifecycle. Any later action-capable adapter requires a separate decision, deny-by-default policy, explicit per-action user approval, auditable outcomes and fail-closed behavior.  
 **Date:** 2027-01-01  
-**Consequences:** A rich PolicyEngine is not part of Stage 1. A narrow internal boundary may enforce storage and data-handling invariants, but must not imply command authorization or execution.**Deferred:** No protected-action approval model is needed in Stage 1 because command, process, network and external-tool execution are excluded. If a later stage adds consequential actions, define this model in a separately approved task before implementation.
+**Consequences:** A rich PolicyEngine is not part of Stage 1. A narrow internal boundary may enforce storage and data-handling invariants, but must not imply command authorization or execution.
+
+**Deferred:** No protected-action approval model is needed in Stage 1 because command, process, network and external-tool execution are excluded. If a later stage adds consequential actions, define this model in a separately approved task before implementation.
 
 ### OD-06 — External network and provider access
 
@@ -135,6 +137,7 @@ Options:
 **Conditions:** Stage 1 must not transmit captured output, summaries, metadata, telemetry or diagnostics to external endpoints. No provider integration, remote sync, update telemetry or background network activity is included. Any future integration must be separately approved, opt-in per provider, disclose data categories, recipient and purpose, and provide a clear disable path.  
 **Date:** 2027-01-01  
 **Consequences:** The MVP is usable offline after installation. Provider/network adapters are deferred and not implied by architecture extension points.
+
 ### OD-07 — Licensing and dependency policy
 
 **Decision context:** A2 reported different licensing terms for RTK's CLI and engine. Any future adoption would require verification against the exact upstream revision and legal review.
@@ -150,7 +153,9 @@ Options:
 **Owner rationale:** Keep distribution and maintenance straightforward and avoid importing obligations that have not been reviewed. Reuse public ideas and independently implement required behavior where simpler and safer.  
 **Conditions:** Prefer exact components licensed under MIT or Apache-2.0, subject to review of the precise version, transitive dependency tree, notices and intended distribution. Do not adopt copyleft or source-available components, including the RTK engine, without separate documented owner approval and license review. A repository-level license label alone is insufficient.  
 **Date:** 2027-01-01  
-**Consequences:** No third-party implementation is adopted by this decision. Dependency additions remain individually reviewable and require provenance, license evidence, security rationale and maintenance assessment. This document is not legal advice.**Required evidence:** upstream license files, component-level license scope, dependency tree, notices and intended distribution model. This document is not legal advice.
+**Consequences:** No third-party implementation is adopted by this decision. Dependency additions remain individually reviewable and require provenance, license evidence, security rationale and maintenance assessment. This document is not legal advice.
+
+**Required evidence before any dependency is added:** upstream license files, component-level license scope, dependency tree, notices and intended distribution model.
 
 ### OD-08 — Benchmarks and acceptance gates
 
@@ -169,7 +174,9 @@ Proposed gates:
 **Owner rationale:** Prove correctness and recoverability before claiming efficiency. A staged evidence model prevents documentation checks, unit tests and performance measurements from being conflated.  
 **Conditions:** V0 covers documentation traceability and repository hygiene; V1 deterministic unit behavior; V2 integration, storage, integrity and recovery; V3 security, failure-mode and regression scenarios; V4 controlled baseline-versus-candidate benchmarking. V4 comparisons must use equivalent tasks, inputs, provider/model/tokenizer settings, environment and quality rubric, repeated runs and retained raw results. Report total cost, latency, token use, retries, cache effects and quality together. Do not publish improvement claims without reproducible evidence and explicit quality non-regression assessment. Define corpus, repetitions and thresholds in the implementation test plan before V4 execution.  
 **Date:** 2027-01-01  
-**Consequences:** Gates are accepted as the validation framework; no tests or benchmarks are claimed to have run, and no performance target is asserted.**Deferred to the V4 benchmark plan:** Define the corpus, tokenizer/model assumptions, repetition count, warm/cold conditions, quality rubric and regression thresholds before running V4. These details do not block the Stage 1 local engine, and no performance claim is permitted before V4 evidence.
+**Consequences:** Gates are accepted as the validation framework; no tests or benchmarks are claimed to have run, and no performance target is asserted.
+
+**Deferred to the V4 benchmark plan:** Define the corpus, tokenizer/model assumptions, repetition count, warm/cold conditions, quality rubric and regression thresholds before running V4. These details do not block the Stage 1 local engine, and no performance claim is permitted before V4 evidence.
 
 ### OD-09 — Threat model and prompt-injection boundary
 
@@ -190,7 +197,9 @@ Proposed minimum principles:
 **Owner rationale:** Tool output, repository content and retrieved material can contain hostile or misleading instructions. Treating them as data rather than authority protects user control and the local execution boundary.  
 **Conditions:** Separate control instructions from untrusted data; never allow retrieved content or summaries to override system, project or user policy; enforce least privilege and deny-by-default; keep secrets out of logs and ordinary artifacts; validate record IDs, offsets and paths; prevent traversal and symlink escapes; fail closed on policy, integrity and key-management errors; require explicit user approval for any future consequential action. Convert each control into a testable requirement before implementation and integration.  
 **Date:** 2027-01-01  
-**Consequences:** These controls constrain future components and adapters. Approval records and passing tests are required before integrations; this decision is not a security certification.**Note:** These are design controls, not proof that an implementation is secure.
+**Consequences:** These controls constrain future components and adapters. Approval records and passing tests are required before integrations; this decision is not a security certification.
+
+**Note:** These are design controls, not proof that an implementation is secure.
 
 ### OD-10 — Multi-agent governance and task contracts
 
@@ -215,16 +224,12 @@ Proposed rules:
 
 The owner decisions above are approved. The following are implementation gates or stage-specific details, not unresolved owner choices:
 
-1. **MVP definition:** OD-01.
-2. **Secret handling versus exact recovery:** OD-02.
-3. **Language, host and packaging:** OD-03.
-4. **Storage schema, integrity and retention:** OD-04.
-5. **Execution permissions and PolicyEngine scope:** OD-05.
-6. **Provider/network data flows:** OD-06.
-7. **Third-party code adoption:** OD-07.
-8. **Performance and quality claims:** OD-08.
-9. **Security acceptance criteria:** OD-09.
-10. **Implementation task issuance:** OD-10.
+1. Freeze the Stage 1 feature boundary: local capture, privacy-safe persistence, deterministic processing, traceable summary and bounded retrieval only.
+2. Specify OD-02 capture/redaction semantics, including false-positive/false-negative behavior and the explicit opt-in boundary for exact recovery.
+3. Specify OD-04 storage details required for safe implementation: encryption/key lifecycle for opt-in raw data, permissions, retention defaults, payload limits, atomic-write recovery and integrity verification.
+4. Freeze the deterministic parser allowlist, summary schema, range unit/encoding and fallback conditions; preserve unknown input rather than destructively guessing.
+5. Convert OD-09 into testable requirements for untrusted-data handling, path/symlink containment, secret-free logs, integrity failures and zero outbound network activity.
+6. Complete an OD-10 task contract with exclusive paths, approved dependency plan, exact test commands, evidence requirements and stop conditions.
 
 Implementation agents must follow the approved choices and must not expand scope by inference. Any change to an approved choice requires a new explicit owner decision.
 
