@@ -12,7 +12,7 @@
 | OD-01 | MVP boundary | Blocking | APPROVED — Option A |
 | OD-02 | Original output, secrets and recovery | Critical / blocking | APPROVED — Option C |
 | OD-03 | Runtime language and execution host | Blocking | APPROVED — Rust, local-first CLI |
-| OD-04 | Storage format, integrity and retention | Blocking | OPEN |
+| OD-04 | Storage format, integrity and retention | Blocking | APPROVED — Option A (local-only; SQLite + files) |
 | OD-05 | Policy engine and approval model | Blocking | OPEN |
 | OD-06 | External network and provider access | High | OPEN |
 | OD-07 | Licensing and dependency policy | Blocking before adoption | OPEN |
@@ -82,10 +82,25 @@ Options:
 - **B. Local-first with optional remote storage later:** design extension points, but do not implement remote sync in MVP.
 - **C. Remote-first:** requires a separate service, authentication, access control and data-processing policy; materially expands scope.
 
-**Recommendation:** A for MVP, unless the owner has a concrete multi-device requirement.
+**Recommendation:** A for MVP. Use SQLite for metadata and indexes, with payloads stored as separate files in a private application data directory. This keeps the implementation small, transactional and local without placing large output bodies inside the database.
 
-**Owner choice:** OPEN  
-**Must define before implementation:** storage format, ID scheme, hash algorithm, atomic-write behavior, corruption handling, symlink/path containment, backup, retention and secure deletion expectations.
+**Owner choice:** APPROVED — Option A (local-only), using SQLite metadata plus separate local payload files.
+
+**Owner rationale:** Stage 1 needs dependable local persistence and integrity without a server, cloud dependency or complex storage engine. SQLite provides transactional metadata updates; separate files keep payload handling and the encrypted exact-recovery vault independently controllable.
+
+**Conditions:**
+- Generate opaque random record IDs; do not derive filesystem paths from user-controlled names or raw content.
+- Store payloads as separate files under an application-owned data directory. SQLite stores metadata, record state, timestamps, sizes, content hashes and relative storage identifiers—not raw secret-bearing payloads.
+- Use SHA-256 to verify payload integrity on write and read. A mismatch must be surfaced as corruption; never silently return altered content.
+- Write payloads to a uniquely named temporary file in the destination directory, flush/sync, then atomically rename before committing the corresponding SQLite metadata transaction. On startup, detect and safely reconcile orphaned temporary or unreferenced files.
+- Resolve and validate every storage path beneath the application data root; reject traversal and symlink escapes. Do not follow attacker-controlled symlinks.
+- Keep the default redacted representation separate from the optional exact-recovery vault required by OD-02. Raw opt-in payloads must be encrypted before persistence; SQLite WAL, journals, logs and ordinary metadata must not contain plaintext raw payloads or keys.
+- Retention is explicit and configurable. Do not silently expire user records; when a retention period is configured, apply it consistently and record deletion outcomes.
+- Deletion removes database references and payload files on a best-effort basis. Do not promise forensic secure erasure on SSDs, copy-on-write filesystems, snapshots or backups.
+- Backup is user-controlled and local for Stage 1. A backup must preserve database/file consistency and document whether the encrypted vault is included; no automatic remote backup or sync.
+- Limit retrieval to validated record IDs and bounded ranges; validate offsets and lengths before reading.
+
+**Consequences:** Stage 1 has no remote storage or synchronization. SQLite and filesystem storage are the only persistence components. Encryption/key-management details must satisfy OD-02 and OD-09 before implementation; this decision does not approve a particular cryptographic crate or claim that secure deletion is guaranteed.
 
 ### OD-05 — Policy engine and approval model
 
@@ -217,7 +232,7 @@ Record each decision explicitly. Use one of: **APPROVED**, **REJECTED**, **DEFER
 | OD-01 | APPROVED | A — Stage 1 only | Small initial core; keep architecture extensible; include security and tests from the start. | 2027-01-01 |
 | OD-02 | APPROVED | C — dual mode | Default to privacy-protective redaction; preserve raw output only by explicit scoped opt-in in a local encrypted vault with access, retention and deletion controls. Detection/redaction is not perfect. | 2027-01-01 |
 | OD-03 | APPROVED | Rust + local-first CLI | Stage 1 is a standalone local CLI; keep core modular for later MCP/host adapters. Linux is first validated target; no daemon/cloud in MVP. | 2027-01-01 |
-| OD-04 | OPEN | — | — | — |
+| OD-04 | APPROVED | A — local-only; SQLite metadata + separate files | Opaque IDs; SHA-256 integrity; atomic writes; path/symlink containment; explicit retention; best-effort deletion; local user-controlled backups. No remote sync in Stage 1. | 2027-01-01 |
 | OD-05 | OPEN | — | — | — |
 | OD-06 | OPEN | — | — | — |
 | OD-07 | OPEN | — | — | — |
