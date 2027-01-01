@@ -64,8 +64,8 @@ Branch pattern:
 ```text
 agent/a1/task-001-requirements-map
 agent/a2/task-002-ecosystem-audit
-agent/a3/task-003-capture-store-mvp
-agent/a4/task-004-fixtures-and-tests
+agent/a3/task-003-repository-recon
+agent/a4/task-004-test-strategy
 agent/a5/task-005-security-review
 ```
 
@@ -111,9 +111,9 @@ Do not send vague status such as "almost finished". Agents must check GitHub bef
 After the owner confirms the team setup, start with separate discovery tasks:
 - TASK-001 (A1): requirements map and unresolved decision register.
 - TASK-002 (A2): repository and ecosystem audit; candidate comparison with primary sources and license links.
-- TASK-003 (A4): test strategy and baseline benchmark protocol for the planned MVP.
-- TASK-004 (A5): security/privacy review of the current design and agent workflow.
-- A3: repository reconnaissance only; no product implementation until TASK-001 and the owner-approved MVP scope are complete.
+- TASK-003 (A3): repository reconnaissance only; no product implementation until TASK-001 and the owner-approved MVP scope are complete.
+- TASK-004 (A4): test strategy and baseline benchmark protocol for the planned MVP.
+- TASK-005 (A5): security/privacy review of the current design and agent workflow.
 
 This batch is intentionally not five simultaneous code changes. It is parallel analysis followed by a decision gate.
 
