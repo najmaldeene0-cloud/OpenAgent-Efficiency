@@ -9,7 +9,7 @@
 
 | ID | Decision | Priority | Current status |
 |---|---|---:|---|
-| OD-01 | MVP boundary | Blocking | OPEN |
+| OD-01 | MVP boundary | Blocking | APPROVED — Option A |
 | OD-02 | Original output, secrets and recovery | Critical / blocking | OPEN |
 | OD-03 | Runtime language and execution host | Blocking | OPEN |
 | OD-04 | Storage format, integrity and retention | Blocking | OPEN |
@@ -33,8 +33,10 @@ Options:
 
 **Recommendation:** A — define a narrow Stage 1 MVP, with measurable acceptance criteria; do not call later stages part of MVP until separately approved.
 
-**Owner choice:** OPEN  
-**Consequences:** This decision controls architecture scope, task breakdown and the meaning of “MVP complete”.
+**Owner choice:** APPROVED — Option A (Stage 1 only).  
+**Owner rationale:** Start with the smallest core capability, while designing for later extension. Security and testing remain part of Stage 1; they are not deferred.  
+**Date:** 2027-01-01  
+**Consequences:** Stage 1 alone defines the initial MVP boundary. Stages 2–4 remain later phases and are not included in the MVP.
 
 ### OD-02 — Original output, secrets and byte-for-byte recovery
 
@@ -205,7 +207,7 @@ Record each decision explicitly. Use one of: **APPROVED**, **REJECTED**, **DEFER
 
 | ID | Status | Selected option | Owner rationale / conditions | Date |
 |---|---|---|---|---|
-| OD-01 | OPEN | — | — | — |
+| OD-01 | APPROVED | A — Stage 1 only | Small initial core; keep architecture extensible; include security and tests from the start. | 2027-01-01 |
 | OD-02 | OPEN | — | — | — |
 | OD-03 | OPEN | — | — | — |
 | OD-04 | OPEN | — | — | — |
