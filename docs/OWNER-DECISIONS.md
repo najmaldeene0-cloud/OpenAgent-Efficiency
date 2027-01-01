@@ -233,12 +233,12 @@ Record each decision explicitly. Use one of: **APPROVED**, **REJECTED**, **DEFER
 | OD-02 | APPROVED | C — dual mode | Default to privacy-protective redaction; preserve raw output only by explicit scoped opt-in in a local encrypted vault with access, retention and deletion controls. Detection/redaction is not perfect. | 2027-01-01 |
 | OD-03 | APPROVED | Rust + local-first CLI | Stage 1 is a standalone local CLI; keep core modular for later MCP/host adapters. Linux is first validated target; no daemon/cloud in MVP. | 2027-01-01 |
 | OD-04 | APPROVED | A — local-only; SQLite metadata + separate files | Opaque IDs; SHA-256 integrity; atomic writes; path/symlink containment; explicit retention; best-effort deletion; local user-controlled backups. No remote sync in Stage 1. | 2027-01-01 |
-| OD-05 | OPEN | — | — | — |
-| OD-06 | OPEN | — | — | — |
-| OD-07 | OPEN | — | — | — |
-| OD-08 | OPEN | — | — | — |
-| OD-09 | OPEN | — | — | — |
-| OD-10 | OPEN | — | — | — |
+| OD-05 | APPROVED | A — no command execution in Stage 1 | Output-processing only; future action adapters require separate approval and deny-by-default controls. | 2027-01-01 |
+| OD-06 | APPROVED | A — offline/local-only by default | No Stage 1 outbound traffic, telemetry, provider integration or remote sync; later integrations must be opt-in and separately approved. | 2027-01-01 |
+| OD-07 | APPROVED | A + C — permissive dependencies and independent implementation | Verify exact and transitive licenses; no copyleft/source-available adoption without separate owner and legal review. | 2027-01-01 |
+| OD-08 | APPROVED | V0–V4 staged gates | Correctness and recovery before efficiency claims; no numerical claim without reproducible controlled benchmark and quality assessment. | 2027-01-01 |
+| OD-09 | APPROVED | Minimum security controls | Untrusted-data isolation, least privilege, deny-by-default, secret hygiene, path containment, fail-closed checks and explicit approval. | 2027-01-01 |
+| OD-10 | APPROVED | Multi-agent governance and complete task contracts | Exclusive paths, isolated branches, reviewable PRs, honest evidence; owner alone authorizes merges and scope changes. | 2027-01-01 |
 
 ## 6. Source reports
 
