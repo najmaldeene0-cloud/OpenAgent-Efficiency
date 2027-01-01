@@ -10,7 +10,7 @@
 | ID | Decision | Priority | Current status |
 |---|---|---:|---|
 | OD-01 | MVP boundary | Blocking | APPROVED — Option A |
-| OD-02 | Original output, secrets and recovery | Critical / blocking | OPEN |
+| OD-02 | Original output, secrets and recovery | Critical / blocking | APPROVED — Option C |
 | OD-03 | Runtime language and execution host | Blocking | OPEN |
 | OD-04 | Storage format, integrity and retention | Blocking | OPEN |
 | OD-05 | Policy engine and approval model | Blocking | OPEN |
@@ -49,8 +49,11 @@ Options:
 
 **Recommendation:** C, subject to a precise secret-detection limitation statement. Detection is not perfect; encryption does not make unsafe collection harmless.
 
-**Owner choice:** OPEN  
-**Must define:** whether exact recovery is mandatory, what counts as sensitive data, opt-in scope, encryption/key ownership, retention and deletion behavior.
+**Owner choice:** APPROVED — Option C (dual mode).  
+**Owner rationale:** Privacy-protective behavior is the default. Preserve the complete original output only when the user explicitly opts in for a defined scope and accepts the associated risk. Secret detection and redaction are imperfect and must never be represented as a guarantee.  
+**Conditions:** The default path must not persist the unredacted original. Exact-recovery opt-in requires a local encrypted vault, secure key handling, narrowly scoped access, and explicit retention and deletion controls. Encryption does not make unsafe collection harmless.  
+**Date:** 2027-01-01  
+**Consequences:** Redacted output is the default stored representation. Byte-for-byte recovery of the original is available only for explicitly opted-in scopes that meet the vault and lifecycle requirements; otherwise it is not guaranteed.
 
 ### OD-03 — Runtime language and execution host
 
@@ -208,7 +211,7 @@ Record each decision explicitly. Use one of: **APPROVED**, **REJECTED**, **DEFER
 | ID | Status | Selected option | Owner rationale / conditions | Date |
 |---|---|---|---|---|
 | OD-01 | APPROVED | A — Stage 1 only | Small initial core; keep architecture extensible; include security and tests from the start. | 2027-01-01 |
-| OD-02 | OPEN | — | — | — |
+| OD-02 | APPROVED | C — dual mode | Default to privacy-protective redaction; preserve raw output only by explicit scoped opt-in in a local encrypted vault with access, retention and deletion controls. Detection/redaction is not perfect. | 2027-01-01 |
 | OD-03 | OPEN | — | — | — |
 | OD-04 | OPEN | — | — | — |
 | OD-05 | OPEN | — | — | — |
