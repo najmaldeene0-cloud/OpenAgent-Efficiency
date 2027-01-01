@@ -1,0 +1,61 @@
+# OpenAgent Efficiency
+
+**Open-source AI resource optimization and local task execution engine.**
+
+OpenAgent Efficiency (working name) is a local-first project exploring how to reduce the total cost and unnecessary work involved in AI-assisted tasks without silently sacrificing correctness, traceability, privacy, or user control.
+
+## Project status
+
+**Stage:** Pre-development / technical discovery.  
+**This repository currently contains planning documents, not a working product.** No token-saving percentage, compatibility claim, or production readiness is asserted.
+
+## Goals
+
+- Reduce redundant context, repeated file reads, and unnecessary tool-output transfer.
+- Keep original tool outputs available and retrieve details on demand.
+- Prefer deterministic local operations when they are sufficient.
+- Support optional local and external model providers through replaceable interfaces.
+- Require explicit approval for sensitive actions.
+- Measure total task cost, latency, and quality—not just shortened text.
+- Remain usable without a paid AI API for core local functions.
+
+## Non-goals for the first milestone
+
+- Building a general-purpose autonomous agent.
+- Replacing existing coding assistants.
+- Guaranteeing a fixed token or cost reduction.
+- Running large local models on every device.
+- Shipping a cloud service or requiring a central server.
+
+## Initial MVP
+
+A small local engine that captures tool output, stores the full original, creates a structured and reversible summary, and supports targeted retrieval. It will be tested first with deterministic fixtures and then with real development tasks.
+
+## Planned documents
+
+- [Project vision](docs/PROJECT_VISION.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [MVP roadmap](docs/MVP_ROADMAP.md)
+- [Feature matrix](docs/FEATURE_MATRIX.md)
+- [Repository audit](docs/REPOSITORY_AUDIT.md)
+- [License review](docs/LICENSE_REVIEW.md)
+- [Benchmark plan](docs/BENCHMARK_PLAN.md)
+- [Security model](docs/SECURITY.md)
+- [Contributing](CONTRIBUTING.md)
+
+## Principles
+
+1. Preserve originals; summaries must be traceable and recoverable.
+2. Optimize only when evidence shows it is safe and useful.
+3. Never confuse fewer visible characters with lower total model cost.
+4. Keep provider credentials out of logs and source control.
+5. Make network use and sensitive actions explicit.
+6. Report test evidence honestly.
+
+## License
+
+The intended project license is Apache-2.0, subject to adding the official license text and reviewing third-party component licenses before distribution. See [LICENSE_REVIEW.md](docs/LICENSE_REVIEW.md).
+
+## Contributing
+
+The project is in discovery. Please open an issue before proposing large implementation changes.
