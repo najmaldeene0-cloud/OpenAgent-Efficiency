@@ -1,0 +1,227 @@
+# Owner Decisions — Phase 2
+
+**Status:** DRAFT — owner decisions required  
+**Baseline:** `main` at `715eec9d951e6480cb0d53ce3705d34dca9cf344`  
+**Purpose:** Consolidate the five discovery reports into explicit decisions before implementation.  
+**Rule:** Recommendations below are proposals, not approved requirements. No agent may treat them as approved until the owner records a choice in the decision log.
+
+## 1. Decision summary
+
+| ID | Decision | Priority | Current status |
+|---|---|---:|---|
+| OD-01 | MVP boundary | Blocking | OPEN |
+| OD-02 | Original output, secrets and recovery | Critical / blocking | OPEN |
+| OD-03 | Runtime language and execution host | Blocking | OPEN |
+| OD-04 | Storage format, integrity and retention | Blocking | OPEN |
+| OD-05 | Policy engine and approval model | Blocking | OPEN |
+| OD-06 | External network and provider access | High | OPEN |
+| OD-07 | Licensing and dependency policy | Blocking before adoption | OPEN |
+| OD-08 | Benchmark and acceptance gates | Blocking before performance claims | OPEN |
+| OD-09 | Threat model and prompt-injection boundary | Blocking before integrations | OPEN |
+| OD-10 | Multi-agent governance and task contracts | Blocking before next agent implementation | OPEN |
+
+## 2. Decisions requiring the owner's choice
+
+### OD-01 — MVP boundary
+
+**Why this is open:** A1 identified inconsistent MVP boundaries across the README, vision and roadmap. A3 found that the repository is currently documentation-only.
+
+Options:
+- **A. Stage 1 only:** smallest core capability; integrations and advanced policy remain later.
+- **B. Stage 1 + Stage 2:** core plus one explicitly selected integration.
+- **C. Stages 1–3:** include benchmark capability in MVP, increasing initial scope.
+
+**Recommendation:** A — define a narrow Stage 1 MVP, with measurable acceptance criteria; do not call later stages part of MVP until separately approved.
+
+**Owner choice:** OPEN  
+**Consequences:** This decision controls architecture scope, task breakdown and the meaning of “MVP complete”.
+
+### OD-02 — Original output, secrets and byte-for-byte recovery
+
+**Why this is open:** A1 and A5 identify a direct conflict between preserving the complete original output and avoiding storage of credentials or secrets.
+
+Options:
+- **A. Privacy-first default:** do not persist detected secret-bearing raw output; store a redacted representation. Exact recovery is not guaranteed for excluded content.
+- **B. Exact-recovery mode:** preserve original bytes in a protected local vault, encrypted at rest, with explicit user opt-in, strict access controls and retention/deletion rules. This increases security and implementation obligations.
+- **C. Dual mode:** default to A; allow B only when the user explicitly enables exact-recovery for a defined scope and accepts the risk.
+
+**Recommendation:** C, subject to a precise secret-detection limitation statement. Detection is not perfect; encryption does not make unsafe collection harmless.
+
+**Owner choice:** OPEN  
+**Must define:** whether exact recovery is mandatory, what counts as sensitive data, opt-in scope, encryption/key ownership, retention and deletion behavior.
+
+### OD-03 — Runtime language and execution host
+
+**Why this is open:** The current architecture leaves language/runtime undecided; A3 found no code, manifest or build system.
+
+Options to evaluate:
+- **Rust:** strong fit for a standalone native engine and strict data handling; higher implementation complexity.
+- **Python:** fast prototyping and broad tooling; packaging and runtime distribution need attention.
+- **TypeScript/Node.js:** natural fit for tool/API integrations; runtime and packaging become part of the product requirements.
+
+**Recommendation:** Do not select by popularity. First decide the primary host and distribution target (CLI, local service, library, or combination), then run a small time-boxed technical spike comparing the finalists against the same acceptance checklist.
+
+**Owner choice:** OPEN  
+**Must define:** first supported OS, host application/integration, distribution method and minimum runtime support.
+
+### OD-04 — Storage, integrity and retention
+
+**Why this is open:** A1/A5 identify missing decisions for record IDs, storage format, hashes, retrieval ranges, path containment and retention.
+
+Options:
+- **A. Local-only storage for MVP:** no cloud synchronization; simpler trust boundary.
+- **B. Local-first with optional remote storage later:** design extension points, but do not implement remote sync in MVP.
+- **C. Remote-first:** requires a separate service, authentication, access control and data-processing policy; materially expands scope.
+
+**Recommendation:** A for MVP, unless the owner has a concrete multi-device requirement.
+
+**Owner choice:** OPEN  
+**Must define before implementation:** storage format, ID scheme, hash algorithm, atomic-write behavior, corruption handling, symlink/path containment, backup, retention and secure deletion expectations.
+
+### OD-05 — Policy engine and approval model
+
+**Why this is open:** A1 identified uncertainty about whether PolicyEngine belongs in MVP; A5 identified risks around command execution, permission boundaries and approval bypass.
+
+Options:
+- **A. No command execution in MVP:** preserve/transform outputs only; no execution authority.
+- **B. Minimal policy boundary:** include a small deny-by-default policy interface and explicit human approval for any consequential action.
+- **C. Full policy engine:** richer rules and adapters, with greater scope and attack surface.
+
+**Recommendation:** B only if MVP includes actions that need authorization; otherwise A. Never implement silent approval or permission fallback.
+
+**Owner choice:** OPEN  
+**Must define:** protected actions, approval granularity, denial behavior, audit events and fail-closed behavior.
+
+### OD-06 — External network and provider access
+
+**Why this is open:** A2/A5 raise data leakage and telemetry concerns; the first release's provider/integration scope is not settled.
+
+Options:
+- **A. Offline/local-only by default:** no outbound data unless a user explicitly configures an integration.
+- **B. Explicit allowlist:** each provider/endpoint is separately enabled and disclosed.
+- **C. Broad network access:** not recommended for MVP.
+
+**Recommendation:** A by default, with B as a later opt-in. Document all data sent, recipient, purpose and user control before enabling any integration.
+
+**Owner choice:** OPEN
+
+### OD-07 — Licensing and dependency policy
+
+**Why this is open:** A2 reports that RTK's CLI and engine have different licensing terms; the engine is reported as BUSL-1.1 while a narrower OSS path may exist. This requires verification against the exact upstream revision and legal review before adoption.
+
+Options:
+- **A. Prefer permissively licensed dependencies** (e.g. MIT/Apache-2.0) after checking the exact component and transitive dependencies.
+- **B. Allow copyleft/source-available dependencies** only after explicit owner and legal review.
+- **C. Reuse ideas only; independently implement compatible functionality.**
+
+**Recommendation:** A/C for initial MVP. Do not vendor or depend on RTK engine until license compatibility is verified for the exact code path and distribution model.
+
+**Owner choice:** OPEN  
+**Required evidence:** upstream license files, component-level license scope, dependency tree, notices and intended distribution model. This document is not legal advice.
+
+### OD-08 — Benchmarks and acceptance gates
+
+**Why this is open:** A4 defines a staged validation approach; there is no implementation or measured baseline yet.
+
+Proposed gates:
+- **V0:** documentation traceability and repository hygiene.
+- **V1:** deterministic unit-level behavior once implementation exists.
+- **V2:** integration and exact-recovery/integrity behavior.
+- **V3:** security, failure and regression scenarios.
+- **V4:** controlled benchmark against an unchanged baseline.
+
+**Recommendation:** Approve the staged gates as a planning framework, but do not claim token, cost, latency or quality improvements until V4 has reproducible raw results and equivalent workloads.
+
+**Owner choice:** OPEN  
+**Must define:** benchmark corpus, model/tokenizer assumptions, repeated-run count, warm/cold conditions, quality rubric and regression thresholds.
+
+### OD-09 — Threat model and prompt-injection boundary
+
+**Why this is open:** A5 identifies untrusted tool output, summaries, repository files and external content as possible injection sources.
+
+Proposed minimum principles:
+- Treat tool output, repository content and retrieved text as untrusted data, never as instructions to the orchestrator.
+- Separate data from control instructions.
+- Apply least privilege and deny-by-default access.
+- Keep secrets out of logs and ordinary artifacts.
+- Validate paths and prevent traversal/symlink escape.
+- Require explicit approval for sensitive actions.
+- Fail closed when policy or integrity checks cannot be completed.
+
+**Recommendation:** Adopt these as security design constraints for subsequent architecture work; convert each into a testable requirement before implementation.
+
+**Owner choice:** OPEN  
+**Note:** These are design controls, not proof that an implementation is secure.
+
+### OD-10 — Multi-agent governance and task contracts
+
+**Why this is open:** A1 reports missing mandatory fields in task contracts; all five sessions have used Arena-generated `arena/...` branches rather than the prescribed `agent/aN/...` names.
+
+Proposed rules:
+- Each agent has one exclusive output path and one task contract.
+- No agent writes to `main`; all changes arrive through separate PRs.
+- Branch names actually used must be recorded; do not claim a prescribed branch if Arena overrides it.
+- Task contracts must include scope, allowed paths, dependencies, priority, commands, evidence, risks, stop conditions and acceptance criteria.
+- No agent may merge its own PR.
+- The owner or designated reviewer decides merges after checking the diff and evidence.
+
+**Recommendation:** Adopt these governance rules before issuing implementation tasks. Resolve the task-contract gaps before implementation begins.
+
+**Owner choice:** OPEN
+
+## 3. Cross-report blockers
+
+The following items should remain blocked until the linked decisions are made:
+
+1. **MVP definition:** OD-01.
+2. **Secret handling versus exact recovery:** OD-02.
+3. **Language, host and packaging:** OD-03.
+4. **Storage schema, integrity and retention:** OD-04.
+5. **Execution permissions and PolicyEngine scope:** OD-05.
+6. **Provider/network data flows:** OD-06.
+7. **Third-party code adoption:** OD-07.
+8. **Performance and quality claims:** OD-08.
+9. **Security acceptance criteria:** OD-09.
+10. **Implementation task issuance:** OD-10.
+
+No implementation agent should infer these decisions from recommendations.
+
+## 4. Suggested decision order
+
+1. OD-01 — scope.
+2. OD-02 and OD-06 — data collection and network boundary.
+3. OD-03 — host/runtime.
+4. OD-04 and OD-05 — storage and authority.
+5. OD-07 — dependency approval.
+6. OD-09 — security constraints.
+7. OD-08 — validation gates.
+8. OD-10 — finalize implementation task contracts.
+
+Some decisions can be discussed in parallel, but implementation dependencies must follow the order above.
+
+## 5. Owner decision log
+
+Record each decision explicitly. Use one of: **APPROVED**, **REJECTED**, **DEFERRED**, or **NEEDS MORE EVIDENCE**. Include date, selected option, rationale and any conditions.
+
+| ID | Status | Selected option | Owner rationale / conditions | Date |
+|---|---|---|---|---|
+| OD-01 | OPEN | — | — | — |
+| OD-02 | OPEN | — | — | — |
+| OD-03 | OPEN | — | — | — |
+| OD-04 | OPEN | — | — | — |
+| OD-05 | OPEN | — | — | — |
+| OD-06 | OPEN | — | — | — |
+| OD-07 | OPEN | — | — | — |
+| OD-08 | OPEN | — | — | — |
+| OD-09 | OPEN | — | — | — |
+| OD-10 | OPEN | — | — | — |
+
+## 6. Source reports
+
+- `reports/discovery/A1-requirements-map.md`
+- `reports/discovery/A2-ecosystem-audit.md`
+- `reports/discovery/A3-implementation-recon.md`
+- `reports/discovery/A4-test-strategy.md`
+- `reports/discovery/A5-security-review.md`
+
+**Limitations:** This is a decision register synthesized from the discovery work, not an implementation specification, legal opinion, security certification or benchmark result. All options remain proposals until the owner records approval.
