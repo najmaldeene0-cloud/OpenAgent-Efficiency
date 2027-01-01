@@ -71,7 +71,7 @@ Options to evaluate:
 **Conditions:** Keep the core independent from CLI argument parsing and future integrations. Pin the Rust toolchain and dependencies; use reproducible builds where practical. Start with Linux as the first validated development/CI target, and do not claim Windows/macOS support until their builds and tests pass. No cloud transmission or background daemon in Stage 1.  
 **Future extension:** Stage 2 may add an MCP adapter or other host integration around the same core, after its protocol and data-flow security review.  
 **Date:** 2027-01-01  
-**Consequences:** Rust is the selected implementation language; standalone local CLI is the initial execution host. This decision does not authorize implementation to begin before the remaining blocking decisions and task contracts are approved.
+**Consequences:** Rust is the selected implementation language; standalone local CLI is the initial execution host. Implementation may begin only under a complete task contract that satisfies OD-10 and after the relevant OD-02/OD-04/OD-09 security details and dependencies are resolved.
 
 ### OD-04 — Storage, integrity and retention
 
@@ -91,7 +91,7 @@ Options:
 **Conditions:**
 - Generate opaque random record IDs; do not derive filesystem paths from user-controlled names or raw content.
 - Store payloads as separate files under an application-owned data directory. SQLite stores metadata, record state, timestamps, sizes, content hashes and relative storage identifiers—not raw secret-bearing payloads.
-- Use SHA-256 to verify payload integrity on write and read. A mismatch must be surfaced as corruption; never silently return altered content.
+- Use SHA-256 to verify the bytes actually persisted (the redacted payload by default, or ciphertext for an opted-in raw payload) on write and read. Do not store a plain SHA-256 digest of unredacted plaintext, which could expose a hash-verification oracle for predictable secrets. A mismatch must be surfaced as corruption; never silently return altered content.
 - Write payloads to a uniquely named temporary file in the destination directory, flush/sync, then atomically rename before committing the corresponding SQLite metadata transaction. On startup, detect and safely reconcile orphaned temporary or unreferenced files.
 - Resolve and validate every storage path beneath the application data root; reject traversal and symlink escapes. Do not follow attacker-controlled symlinks.
 - Keep the default redacted representation separate from the optional exact-recovery vault required by OD-02. Raw opt-in payloads must be encrypted before persistence; SQLite WAL, journals, logs and ordinary metadata must not contain plaintext raw payloads or keys.
