@@ -13,12 +13,12 @@
 | OD-02 | Original output, secrets and recovery | Critical / blocking | APPROVED — Option C |
 | OD-03 | Runtime language and execution host | Blocking | APPROVED — Rust, local-first CLI |
 | OD-04 | Storage format, integrity and retention | Blocking | APPROVED — Option A (local-only; SQLite + files) |
-| OD-05 | Policy engine and approval model | Blocking | OPEN |
-| OD-06 | External network and provider access | High | OPEN |
-| OD-07 | Licensing and dependency policy | Blocking before adoption | OPEN |
-| OD-08 | Benchmark and acceptance gates | Blocking before performance claims | OPEN |
-| OD-09 | Threat model and prompt-injection boundary | Blocking before integrations | OPEN |
-| OD-10 | Multi-agent governance and task contracts | Blocking before next agent implementation | OPEN |
+| OD-05 | Policy engine and approval model | Blocking | APPROVED — Option A |
+| OD-06 | External network and provider access | High | APPROVED — Option A |
+| OD-07 | Licensing and dependency policy | Blocking before adoption | APPROVED — Options A + C |
+| OD-08 | Benchmark and acceptance gates | Blocking before performance claims | APPROVED — staged V0–V4 gates |
+| OD-09 | Threat model and prompt-injection boundary | Blocking before integrations | APPROVED — minimum security controls |
+| OD-10 | Multi-agent governance and task contracts | Blocking before next agent implementation | APPROVED — strict task/branch/PR governance |
 
 ## 2. Decisions requiring the owner's choice
 
