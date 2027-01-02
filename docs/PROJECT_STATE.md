@@ -1,16 +1,16 @@
 # PROJECT_STATE — OpenAgent-Efficiency
 
-STATE_VERSION: 3.3
+STATE_VERSION: 3.4
 LAST_UPDATED: 2027-01-02
 LAST_UPDATED_FIX02_UTC: 2027-01-02T15:31:42Z..15:31:58Z (historical FIX-02 recheck; see VER-029..VER-033)
-LAST_GITHUB_RECHECK_UTC: 2027-01-02T18:22:18Z (post-merge GitHub recheck; main b51d2c3; PR #21 and #25 merged)
-STATE_STATUS: PR #16/#17/#19/#20/#21/#25 merged; PR #13/#18 closed unmerged; PR #22–#24 and PR #2–#6 remain open/unmerged; PR #26 OPEN / NOT MERGED (documentation closeout); AF-01..AF-17 remain open; product build/tests/CI/runtime security/V4 benchmark NOT RUN
+LAST_GITHUB_RECHECK_UTC: 2027-01-02T19:02:00Z (live GitHub recheck; main b51d2c3; PR #26/#27 overlap; PR #28 report-only; see MEMORY-INTEGRITY-AUDIT addendum)
+STATE_STATUS: PR #21/#25 merged; PR #26 and #27 OPEN with five overlapping paths and must not merge independently; PR #28 OPEN report-only; PR #22–#24 and #2–#6 open/unmerged; AF-01..AF-17 OPEN; CI/build/product/security/benchmark NOT RUN; Arena runtime NOT VERIFIED
 REPOSITORY: najmaldeene0-cloud/OpenAgent-Efficiency
 MAIN_BRANCH: main
 VERIFIED_MAIN_COMMIT: b51d2c319e528867600d1e87615f876406a7e31d
 PROJECT_STAGE: مرحلة التأسيس الهندسي — ما قبل التنفيذ البرمجي
 CURRENT_PHASE: المرحلة 0 — الاستلام ومراجعة التكامل الوثائقي
-CURRENT_STEP: 1.1 — مراجعة PR #22–#24 وPR #26 على رؤوسها الحية؛ ثم معالجة AF-01..AF-17 بعقود وملكية ملفات حصرية؛ لا تنفيذ منتج قبل إغلاق بوابات المتطلبات والأمن والاعتماديات.
+CURRENT_STEP: 1.2 — reconcile the overlapping memory updates in PR #26/#27 as one reviewed change; keep PR #28 as a separate report; no merge until independent review and owner authorization.
 
 الفقرة التالية تاريخية وتصف لقطة PR #15 فقط؛ لم تعد تمثل رأس main الحالي. آخر رأس main تم التحقق منه في هذه المراجعة هو `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` بعد دمج PR #20. أي دمج لاحق يقتضي إعادة التحقق من main وتحديث القيمة في سجل تالٍ.
 
@@ -252,3 +252,26 @@ PR #21 MERGED at 18:22:06Z, squash commit ab573f376516b028a0b8a1b0124d237717c5f8
 - لم تُجرَ تغييرات على OD-01..OD-10 أو نطاق المنتج أو الاعتماديات.
 - لا CI أو Rust build أو product/security tests أو V4 benchmark أو Arena runtime test نُفذ في هذه المتابعة.
 - السجلات الجديدة: EVD-043 وVER-077؛ الحدث 0014 يربط الإضافة بفرع PR #26.
+
+
+## MEMORY-INTEGRITY-AUDIT — 2027-01-02T22:02+03:00
+
+هذه الإضافة تتقدم على لقطات الحالة السابقة، لكنها لا تغيّر حقيقة أن `main` لم يتغير بعد. رأس `main` الذي أعادت GitHub تأكيده في هذا التدقيق هو `b51d2c319e528867600d1e87615f876406a7e31d`.
+
+- PR #21 (MEM-002) وPR #25 (MEM-TRACE-001): MERGED؛ إصلاح الذاكرة وبروتوكول التتبع موجودان في main.
+- PR #26: OPEN / NOT MERGED؛ HEAD عند الفحص `5e629805e93863d639dc3895bb690b389844081c`؛ 14 ahead / 0 behind؛ ثمانية ملفات قبل توحيد النطاق.
+- PR #27: OPEN / NOT MERGED؛ HEAD عند الفحص `6e63879667acec8e878a86fd9b215ca48a4762ff`؛ 9 ahead / 0 behind؛ تسعة ملفات قبل توحيد النطاق.
+- PR #26 وPR #27 يتداخلان في خمسة مسارات: `docs/PROJECT_STATE.md`, `docs/PROJECT_HISTORY.md`, `docs/VERIFICATION_LOG.md`, `reports/arena-operations/ARENA_ACTIVITY_LOG.md`, `reports/arena-operations/ARENA_EVIDENCE_INDEX.md`. لذلك لا يجوز دمجهما كلٌ على حدة؛ يلزم دمج توثيقي واحد مع إزالة تكرار المعرفات والسجلات.
+- PR #28: OPEN / NOT MERGED؛ تقرير مزامنة فقط في `reports/reviews/CHAT-SYNC-2027-01-02.md`، ولا يحدّث الملفات المرجعية بذاته.
+- PR #22/#23/#24: OPEN؛ المقارنات المتاحة في هذا التدقيق #22 = 2 ahead / 2 behind، #23 = 4 ahead / 2 behind، #24 = 38 ahead / 2 behind.
+- AF-01..AF-17 ما زالت OPEN. لم يُنفذ CI أو Rust build أو product/security tests أو V4 benchmark. Arena runtime/worktrees NOT VERIFIED.
+
+### عيوب الذاكرة التي عالجها هذا التحديث المقترح
+1. تعارض لقطات الحالة: رأس main تغيّر إلى b51d2c3 لكن PROJECT_STATE في main ظل يعلن STATE_VERSION 3.1 وc7fbb7f.
+2. تداخل ملكية الملفات بين PR #26 و#27، مع خطر تكرار السجلات والمعرفات.
+3. وجود تحديثات ذاكرة صحيحة في فروع مفتوحة فقط، بينما لا تزال main هي مصدر الحقيقة؛ يجب إبقاء الفرق واضحاً.
+4. عدم اكتمال ربط الحدث الجديد بسجل المحادثة والتاريخ والنشاط والتحقق وفهرس الأدلة.
+5. عدم كفاية بوابة الإغلاق إذا اكتفت بوجود ملفات الذاكرة دون مقارنة الحالة مع GitHub وحالة كل PR مفتوح.
+
+### قاعدة الإصلاح
+تم توحيد تغييرات PR #26/#27 في فرع PR #26 فقط، مع الاحتفاظ بالسجلات الفريدة من كل منهما وتجنب تكرار VER-076 وEVD-041. لا يعني ذلك دمج PR #27 أو إغلاقه؛ يبقى مفتوحاً حتى قرار المالك، ويجب عدم دمج نسخته المتداخلة مستقلةً عن PR #26. لا تغيير على main ولا على OD-01..OD-10 ولا على المنتج.
