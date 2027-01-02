@@ -227,7 +227,7 @@ PR #19 حفظ المراجعة الفريدة في:
 | #21 | MEM-FINAL-CLOSEOUT-PR20 / MEM-COMPLETE-CORRECTIONS | `65068adb334ad6d1f06cacbda6650e939a53fbda` | 32 ahead / 0 behind | 10 | OPEN / NOT MERGED |
 | #22 | AF-07-PLAYBOOK-GATE-ALIGNMENT | `6dc5a1e78d784d847a7246fa5300b332018d03d7` | 2 ahead / 0 behind | 1 | OPEN / NOT MERGED |
 | #23 | REVIEW-PR21-PR22-CORRECTIVE | `6253a7f5ab61ea7d3a840f6a8c613362431e4934` (بعد إضافة هذا الملحق) | يعاد فحصه بعد التحديث | 1 | OPEN / NOT MERGED |
-| #24 | COORD-SYNC-2027-01-02 | HEAD/compare يُؤخذان من GitHub PR metadata؛ commit التقرير الأخير موثق في PR #24 | 4 ملفات متغيرة؛ لا behind عند آخر مقارنة | 4 | OPEN / DRAFT؛ mergeability ليست موافقة |
+| #24 | COORD-SYNC-2027-01-02 | HEAD/compare يُؤخذان من GitHub PR metadata؛ commit التقرير الأخير موثق في PR #24 | 4 ملفات متغيرة؛ 0 behind عند آخر مقارنة | 4 | OPEN / DRAFT؛ آخر metadata أعاد mergeable=false؛ mergeability ليست موافقة |
 
 رأس `main` المرجعي لم يتغير في هذه المراجعة: `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`.
 
