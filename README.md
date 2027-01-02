@@ -60,7 +60,6 @@ The intended project license is Apache-2.0, subject to adding the official licen
 
 The project is in discovery. Please open an issue before proposing large implementation changes.
 
-
 ## Project memory and continuity
 
 The project continuity records are maintained in Git:
@@ -72,4 +71,15 @@ The project continuity records are maintained in Git:
 - [Verification log](docs/VERIFICATION_LOG.md)
 - [Project memory protocol](docs/PROJECT_MEMORY_SYSTEM.md)
 
-Read the state and memory protocol before starting work. Verify the live repository state and owner-approved decisions; conversational summaries are not authoritative.
+## Arena operations and agent continuity
+
+The five Arena roles A1–A5 are tracked separately from session IDs and actual branch names:
+- [Arena registry](reports/arena-operations/ARENA_REGISTRY.md)
+- [Task ledger](reports/arena-operations/ARENA_TASK_LEDGER.md)
+- [Activity log](reports/arena-operations/ARENA_ACTIVITY_LOG.md)
+- [Integration and conflicts](reports/arena-operations/ARENA_INTEGRATION_LOG.md)
+- [Handover log](reports/arena-operations/ARENA_HANDOVER_LOG.md)
+- [Report index](reports/arena-operations/ARENA_REPORT_INDEX.md)
+- [Failures and recoveries](reports/arena-operations/ARENA_FAILURES_AND_RECOVERIES.md)
+
+Read the state and memory protocol before starting work. Verify live GitHub state and owner-approved decisions. At every session close, record material work, failures, fixes, evidence, and next steps. These records are proposed until PR #8 is merged by the owner; no background auto-recording is implied.
