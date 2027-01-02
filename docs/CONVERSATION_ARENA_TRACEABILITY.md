@@ -29,6 +29,7 @@ Store timestamps as ISO 8601 with an explicit UTC offset. Keep the original time
 | `prompt_created_at` | When the coordinator authored the prompt in ChatGPT | Conversation message timestamp |
 | `prompt_delivered_to_owner_at` | When the prompt was shown to the owner | ChatGPT message timestamp |
 | `prompt_sent_to_arena_at` | When the owner actually submitted it to Arena | Arena audit/event timestamp, or explicit owner-reported timestamp |
+| `owner_reported_at` | When the owner reported the send event to the coordinator; this is not itself the Arena send time | ChatGPT message timestamp |
 | `arena_acknowledged_at` | Arena's acknowledgement/acceptance time | Arena UI/log |
 | `execution_started_at` / `execution_ended_at` | Agent execution interval | Arena session report/log |
 | `response_created_at` | When the response/report was produced | Arena report metadata/log |
@@ -39,7 +40,8 @@ For every timestamp record:
 - `timestamp_source`: `ARENA_LOG`, `GITHUB_EVENT`, `CHATGPT_MESSAGE`, `OWNER_REPORTED`, or `UNKNOWN`.
 - `timestamp_precision`: `SECOND`, `MINUTE`, `DATE_ONLY`, or `UNKNOWN`.
 - `timezone`: explicit offset, or `UNKNOWN`.
-- If the owner says "sent now" without a precise time, record the message time as `owner_reported_at`; do not silently promote it to an exact Arena send timestamp.
+- If the owner says "sent now" without a precise time, record the message timestamp under `owner_reported_at` with source `CHATGPT_MESSAGE`; leave `prompt_sent_to_arena_at` UNKNOWN unless the owner explicitly reports a send time. Do not silently treat the message time as the actual Arena submission time.
+- If the owner explicitly supplies the actual send time, record it as `prompt_sent_to_arena_at` with source `OWNER_REPORTED` and the precision actually supplied.
 - If Arena provides no start/end time, keep those fields UNKNOWN. Git commit times do not prove when an Arena session began or ended.
 
 ## 4. What to preserve from conversations
@@ -104,7 +106,7 @@ Use the following canonical exchange states consistently in the exchange ledger,
 
 ### When the owner reports that the prompt was sent
 1. Record the actual send time only from an Arena timestamp or explicit owner report.
-2. Preserve the source and precision. If not supplied, leave `prompt_sent_to_arena_at: UNKNOWN`.
+2. Preserve the source and precision. If not supplied, leave `prompt_sent_to_arena_at: UNKNOWN` and record the report time separately as `owner_reported_at`.
 3. Record acknowledgement/start times only if Arena provides them.
 
 ### When the owner returns an Arena response
@@ -161,4 +163,3 @@ When returning a response, the owner should include the Arena session/report and
 - `reports/arena-operations/ARENA_EXCHANGE_LEDGER.md`
 - `reports/arena-operations/ARENA_PROMPT_ARCHIVE.md`
 - `reports/arena-operations/templates/ARENA_EXCHANGE_RECORD.md`
-
