@@ -14,6 +14,8 @@ This ledger connects each coordinator prompt with the owner's Arena handoff, the
 
 ## Historical exchange index
 
+The canonical status vocabulary is defined in `docs/CONVERSATION_ARENA_TRACEABILITY.md` §6. In particular, `RESPONSE_REPORTED` means a historical artifact reports a response but the exact exchange transcript/timestamp is unavailable; `CHANGES_REQUESTED_REPORTED` does not mean a formal GitHub review exists. `COMPLETE` is administrative closeout and is distinct from `VERIFIED`.
+
 | Exchange ID | Agent / Task | Prompt ID | Arena Session | Prompt sent time | Response received time | Current recorded outcome | Evidence |
 |---|---|---|---|---|---|---|---|
 | XCHG-HIST-A1-001 | A1 / TASK-001 | PROMPT-HIST-A1-001 | UNKNOWN | UNKNOWN | UNKNOWN | RESPONSE_REPORTED; exact prompt/response transcript unavailable; PR #2 remains open/unmerged | PR #2; A1 report/spec/traceability files |
