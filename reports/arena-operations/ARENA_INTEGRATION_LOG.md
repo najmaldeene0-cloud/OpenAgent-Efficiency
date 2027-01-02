@@ -82,3 +82,18 @@
 - بعد انتهاء الدفعة، أُعيد فحص PR #21: HEAD `358ab505606f3c70a2bd99baddfa4d321fbff13b`، 42 ahead / 0 behind، 10 ملفات؛ وتم تحديث وصف PR إلى هذه الحالة الحية.
 - **MEM-002 RESOLVED — documentation/state synchronization only**. لا يعني ذلك merge أو CI أو product tests.
 - PR #21/#22/#23/#24 كلها OPEN / NOT MERGED؛ PR #22 نص OD-08 الحالي مكتمل وثائقياً، لكن AF-07 OPEN لحين A1 traceability وA5 review. PR #24 ما زال أربعة ملفات غير متداخلة مع PR #21.
+
+
+## مزامنة GitHub اللاحقة — بعد دمج PR #21 وPR #25 (2027-01-02)
+
+- main HEAD الحالي المتحقق عبر GitHub branch API: `b51d2c319e528867600d1e87615f876406a7e31d`; رسالة commit دمج MEM-TRACE-001، والتوقيع verified=true.
+- PR #21 وPR #25: CLOSED / MERGED؛ لا تستخدم لقطات OPEN/UNMERGED السابقة إلا كتاريخ.
+- PR #22: OPEN، 2 ahead / 2 behind، diverged؛ AF-07 ما زالت OPEN بانتظار A1 traceability وA5 re-review.
+- PR #23: OPEN، 4 ahead / 2 behind، diverged؛ self-review لا يعادل مراجعة مستقلة.
+- PR #24: OPEN / DRAFT، 38 ahead / 2 behind، diverged؛ نطاق أربعة ملفات كما هو.
+- PR #26: OPEN، 51 ahead / 0 behind، 12 ملفات.
+- PR #27: OPEN، 9 ahead / 0 behind، 9 ملفات.
+- **SYNC-01:** PR #26 و#27 يتداخلان في تسعة مسارات ذاكرة؛ يلزم حسم الملكية والتسلسل قبل الدمج. لا merge/rebase/force-push تلقائي.
+- PR #2–#6 ما زالت OPEN / NOT MERGED ومتباعدة: #2 3/93، #3 3/94، #4 3/93، #5 1/94، #6 2/94.
+- AF-01..AF-17 OPEN؛ لا إصلاح/اختبار finding ثبت في هذه المزامنة.
+- لا CI/product/build/security/benchmark/Arena runtime verification أُجري في هذه المزامنة.
