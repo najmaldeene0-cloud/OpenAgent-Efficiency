@@ -102,9 +102,3 @@
 
 | VER-057 | V0 | التحقق من دمج PR #19 | PASS | GitHub يؤكد PR #19 MERGED/CLOSED؛ merge commit/main snapshot `17911592147a3b01a31bc9e2a8369a01a617d6cb`. | يثبت الدمج فقط؛ لا CI أو product build/tests أو runtime security أو benchmark. |
 | VER-058 | V0 | إعادة مقارنة PR #2–#6 بعد PR #19 | PASS | #2 3/90؛ #3 3/91؛ #4 3/90؛ #5 1/91؛ #6 2/91 (ahead/behind) مقابل main `17911592147a3b01a31bc9e2a8369a01a617d6cb`. | Git graph only؛ PRs ما زالت OPEN؛ لا rebase أو merge. |
-
-
-| VER-059 | V0 | إعادة فحص PR #2–#6 مقابل main بعد PR #20 | PASS | main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; #2 3/91؛ #3 3/92؛ #4 3/91؛ #5 1/92؛ #6 2/92 (ahead/behind). | Git graph only؛ PRs OPEN؛ لا content acceptance أو rebase/merge. |
-| VER-060 | V0 | مراجعة PR #6 الرسمية وتعليق A5 | PASS | formal reviews = []; issue comment `8290555773` موجود ويحمل REQUEST CHANGES؛ 3 BLOCKER و6 HIGH و7 MEDIUM و1 LOW. | لا formal review؛ لا إثبات إصلاح AF findings. |
-| VER-061 | V0 | فحص CI/status على main بعد PR #20 | NOT RUN | combined statuses = [] وpush workflow runs = [] على `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`. | لا CI PASS؛ build/product/security runtime/benchmark NOT RUN. |
-| VER-062 | V0 | إنشاء تقرير COORD-SYNC-2027-01-02 | PASS | التقرير أنشئ في commit `d8d4507af3e3c57c40fc03c1c87c1ff3cab39952` على `agent/chatgpt/project-sync-2027-01-02-r2` من main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`. | وجود ملف/commit فقط؛ لم يدمج؛ لا اختبار منتج. |
