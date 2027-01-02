@@ -28,7 +28,7 @@
 | EVD-009 | No local uncommitted work remains in prior Arena sessions | COMMAND_RESULT / SESSION_EVIDENCE | No current per-session final git status reports available | Remote branch state does not prove local cleanliness | NOT VERIFIED |
 | EVD-010 | Exact historic Arena prompts are fully archived | ARENA_PROMPT_ARCHIVE | Historic prompt text unavailable for full verbatim recovery | Only known summaries are indexed | NOT VERIFIED |
 | EVD-011 | MEM-001-AUDIT of PR #8 records (27 files, links, SHAs, PR #2–#8, A5 counts); auditor identity/independence UNKNOWN/NOT VERIFIED | GITHUB_PR / COMMAND_RESULT | Audit start head 26335fa788db2b6c99bd01c0e5cc4a4046305e28; live GitHub API checks 2027-01-02; VER-022..VER-028 (historical) | Documentation scope only; proves pushed refs/content at check time, not Arena runtime liveness, product tests, or CI | PASS |
-| EVD-012 | FIX-02 recheck of PR #9 (links, SHAs, consistency, OD/main/target) at 2027-01-02T15:31:42Z..15:31:58Z | GITHUB_PR / COMMAND_RESULT | PR #9 head ecf57eb2a7c7cd8c4dd20b0e857c848facd16fdf; base 26335fa788db2b6c99bd01c0e5cc4a4046305e28; main f5b970991e9315a332b594ce5303e451f5f93236; VER-029..VER-033 | Documentation scope only; CI NOT RUN; independence NOT VERIFIED | PASS |
+| EVD-012 | FIX-02 recheck of PR #9 (links, SHAs, consistency, OD/main/target) at 2027-01-02T15:31:42Z..15:31:58Z | GITHUB_PR / COMMAND_RESULT | PR #9 final FIX-02 head 1ebebb88d02d20f23e3b8d8b7485ce68515429c1 (initial head ecf57eb2a7c7cd8c4dd20b0e857c848facd16fdf); base 26335fa788db2b6c99bd01c0e5cc4a4046305e28; main f5b970991e9315a332b594ce5303e451f5f93236; VER-029..VER-036 | Documentation scope only; CI NOT RUN; independence NOT VERIFIED | PASS |
 
 ## Evidence quality rules
 1. A URL without a specific claim is not sufficient; identify the fact it supports.
@@ -41,3 +41,5 @@
 
 ## Evidence IDs for future sessions
 Use sequential EVD-NNN. Each Arena completion report must cite evidence IDs and provide exact links/SHAs. Add command/test evidence only after observing it.
+
+| EVD-013 | Final GitHub recheck and record-consistency correction after FIX-02 | GITHUB_PR / GITHUB_FILE | 2027-01-02T15:47:52.722Z; PR #9 head 1ebebb88d02d20f23e3b8d8b7485ce68515429c1; 2 commits / 14 files; PR #8 head 26335fa788db2b6c99bd01c0e5cc4a4046305e28; main f5b970991e9315a332b594ce5303e451f5f93236; VER-034..VER-037 | Remote GitHub state and document content only; local Arena runtime/worktree NOT VERIFIED; CI/product tests NOT RUN | PASS |

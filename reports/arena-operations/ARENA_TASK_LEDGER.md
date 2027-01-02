@@ -9,7 +9,7 @@
 | TASK-005 | A5 | مراجعة الأمن والخصوصية V0 | arena/d9e0d6eb-openagent-efficiency | #6 | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | 5d3105e8e985d66e31533d1548ae9d258c457d90 | OPEN; part of PR #6, ahead 2 / behind 1 (vs current main) | reports/discovery/A5-security-review.md؛ مراجعة وثائقية. (حُلّ الـSHA القصير 5d3105e عبر GitHub API في التدقيق المستقل 2027-01-02) |
 | TASK-A5-STAGE1-REVIEW | A5 | مراجعة تأسيس Stage 1 | arena/d9e0d6eb-openagent-efficiency | #6 | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | 65912e2d336b222f1099923ad063adca28852780 | CHANGES REQUESTED (issue comment); PR #6 OPEN | reports/foundation/A5-foundation-review.md؛ 3 BLOCKER و6 HIGH و7 MEDIUM و1 LOW وفق تعليق A5؛ لا formal GitHub review record في endpoint الذي فُحص |
 | MEM-001 | ChatGPT / coordinator | نظام ذاكرة المشروع + سجلات Arena | agent/chatgpt/mem-001-project-memory-system | #8 | f5b970991e9315a332b594ce5303e451f5f93236 | 26335fa788db2b6c99bd01c0e5cc4a4046305e28 (رأس PR #8 عند بدء التدقيق المستقل 2027-01-02؛ القيمة السابقة 5f0e6f6c… تخص فحصاً سابقاً) | OPEN; 63 commits / 27 files at audit start | توثيق مقترح؛ لا دمج؛ تصحيحات التدقيق المستقل في PR تصحيحي على فرع arena/3366af96-openagent-efficiency يستهدف فرع PR #8 |
-| MEM-001-AUDIT (+FIX-02) | UNKNOWN (identity/independence NOT VERIFIED) | تدقيق وتصحيح سجلات PR #8 ومتابعة F-01..F-08 على PR #9 | arena/3366af96-openagent-efficiency | #9 targeting agent/chatgpt/mem-001-project-memory-system | 26335fa788db2b6c99bd01c0e5cc4a4046305e28 | ecf57eb2a7c7cd8c4dd20b0e857c848facd16fdf (PR #9 head at FIX-02 start 2027-01-02T15:31:42Z; FIX-02 final SHA read from GitHub after push) | PR #9 OPEN; AF-01..AF-17 remain OPEN | تسجيل كامل F-06: REV-007/REV-008 في REVIEW_LEDGER؛ EVD-011/EVD-012 في EVIDENCE_INDEX؛ صفا ACTIVITY/HANDOVER؛ VER-022..VER-033 |
+| MEM-001-AUDIT (+FIX-02) | UNKNOWN (identity/independence NOT VERIFIED) | تدقيق وتصحيح سجلات PR #8 ومتابعة F-01..F-08 على PR #9 | arena/3366af96-openagent-efficiency | #9 targeting agent/chatgpt/mem-001-project-memory-system | 26335fa788db2b6c99bd01c0e5cc4a4046305e28 | 1ebebb88d02d20f23e3b8d8b7485ce68515429c1 (remote PR #9 HEAD verified at 2027-01-02T15:47:18.320Z; initial FIX-02 head ecf57eb2a7c7cd8c4dd20b0e857c848facd16fdf) | PR #9 OPEN; 2 commits / 14 files; AF-01..AF-17 remain OPEN | تسجيل كامل F-06: REV-007/REV-008 في REVIEW_LEDGER؛ EVD-011/EVD-012 في EVIDENCE_INDEX؛ صفا ACTIVITY/HANDOVER؛ VER-022..VER-033 |
 
 ## مصدر المقارنة
 تمت مقارنة رؤوس PR #2–#6 مع main SHA f5b970991e9315a332b594ce5303e451f5f93236 في 2027-01-02:
@@ -21,6 +21,7 @@
 - #7: MERGED في 2027-01-01T19:49:00Z (merge commit f5b970991e9315a332b594ce5303e451f5f93236).
 - #8 (عند بدء التدقيق الأول): ahead_by=63, behind_by=0 مقابل main الحالي.
 - #9 (عند بدء FIX-02 ‏2027-01-02T15:31:42Z): head ‏ecf57eb2a7c7cd8c4dd20b0e857c848facd16fdf على base ‏26335fa788db2b6c99bd01c0e5cc4a4046305e28، commit واحد/14 ملفاً قبل FIX-02.
+- #9 (إعادة المراجعة 2027-01-02T15:47:18.320Z): head ‏1ebebb88d02d20f23e3b8d8b7485ce68515429c1؛ commitان/14 ملفاً؛ OPEN وغير مدمج؛ ahead 65 / behind 0 مقابل main.
 هذه أعداد مقارنة GitHub عند الفحص، وليست حكماً على صحة المحتوى أو قابلية الدمج.
 
 ## الحقول الإلزامية لكل مهمة جديدة

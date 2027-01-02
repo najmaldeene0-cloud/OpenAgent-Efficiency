@@ -40,6 +40,11 @@
 | VER-032 | V0 | اتساق FIX-02 وOD وmain وهدف PR #9 (جديد) | PASS | عند 2027-01-02T15:31:42Z..15:31:58Z: PR #8 لا يتضمن OWNER-DECISIONS.md وفرق FIX-02 لا يمسها؛ main بقي f5b970991e9315a332b594ce5303e451f5f93236؛ PR #9 يستهدف فرع PR #8 ‏26335fa788db2b6c99bd01c0e5cc4a4046305e28 لا main. المنتج/CI خارج هذا النطاق |
 | VER-033 | V0 | CI/checks على رؤوس PR #2–#9 عند إعادة فحص FIX-02 (جديد) | NOT RUN | عند 2027-01-02T15:31:42Z..15:31:58Z أعاد status وcheck-runs لكل رأس في VER-029 قيمة total_count=0؛ لا توجد CI فعلية ولا يُدعى أي PASS لها. بناء/اختبارات منتج: NOT RUN كما في VER-028 التاريخي |
 
+| VER-034 | V0 | إعادة تحقق GitHub الحية بعد FIX-02 | PASS | 2027-01-02T15:47:18.320Z: PR #9 OPEN head 1ebebb88d02d20f23e3b8d8b7485ce68515429c1، base PR #8 عند 26335fa788db2b6c99bd01c0e5cc4a4046305e28؛ PR #8 OPEN؛ main f5b970991e9315a332b594ce5303e451f5f93236؛ PR #2–#6 OPEN و#7 MERGED. لا دمج أو تغيير main |
+| VER-035 | V0 | التحقق من نطاق PR #9 بعد FIX-02 | PASS | 2027-01-02T15:47:18.320Z: GitHub يؤكد 2 commits و14 changed files؛ المقارنة بين PR #8 base وPR #9 head = ahead 2 / behind 0؛ قائمة الملفات الـ14 طابقت الملفات المسجلة في PR |
+| VER-036 | V0 | إعادة تدقيق روابط PR #8 والروابط الخارجية | PASS | 2027-01-02T15:47:18.320Z: 35 وصلة Markdown (30 في README و5 في ARENA_REGISTRY) + 6 URLs عارية؛ روابط الملفات الداخلية التسعة القديمة في README موجودة على main، وخمسة روابط ملفات الوكلاء موجودة في PR #8؛ الروابط الخارجية الستة تخص PR #2–#6 وتعليق A5 على PR #6 وقد تحققت مراجعها عبر GitHub |
+| VER-037 | V0 | التحقق من اتساق رأس PR #9 مع سجلات التسليم | FAIL | 2027-01-02T15:47:18.320Z: وُجدت مراجع نهائية قديمة إلى ecf57eb2a7c7cd8c4dd20b0e857c848facd16fdf في TASK_LEDGER وREPORT_INDEX وENVIRONMENT_LOG؛ كما لم يكن PR #9 مدرجاً في جدول PROJECT_STATE. أُدرجت هذه التصحيحات في commit المتابعة الحالي؛ يلزم إعادة فحص بعد النشر |
+
 ## نتائج التدقيق التصحيحي — 2027-01-02
 - main: PASS — `f5b970991e9315a332b594ce5303e451f5f93236`.
 - PR #8 قبل التصحيح: OPEN، غير مدمج، head `5f0e6f6cbbe55b852ec5b1dbadfb86ccd602dde8`، 62 commits، 27 changed files. mergeable=true لا يثبت صحة المحتوى.

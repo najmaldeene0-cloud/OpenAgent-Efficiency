@@ -1,17 +1,18 @@
 # PROJECT_STATE — OpenAgent-Efficiency
 
-STATE_VERSION: 1.7
+STATE_VERSION: 1.8
 LAST_UPDATED: 2027-01-02
-LAST_UPDATED_FIX02_UTC: 2027-01-02T15:31:42Z..15:31:58Z (GitHub recheck window; see VER-029)
-STATE_STATUS: PROPOSED_IN_PR — NOT YET MERGED
+LAST_UPDATED_FIX02_UTC: 2027-01-02T15:31:42Z..15:31:58Z (historical FIX-02 recheck; see VER-029..VER-033)
+LAST_INDEPENDENT_RECHECK_UTC: 2027-01-02T15:47:18.320Z (GitHub live PR/branch/commit/file/link recheck; see VER-034..VER-036)
+STATE_STATUS: PROPOSED_IN_PR #8 with corrections in PR #9 — NOT MERGED
 REPOSITORY: najmaldeene0-cloud/OpenAgent-Efficiency
 MAIN_BRANCH: main
 VERIFIED_MAIN_COMMIT: f5b970991e9315a332b594ce5303e451f5f93236
 PROJECT_STAGE: مرحلة التأسيس الهندسي — ما قبل التنفيذ البرمجي
 CURRENT_PHASE: المرحلة 0 — الاستلام ومراجعة التكامل الوثائقي
-CURRENT_STEP: 0.2b — مراجعة المالك لفرق PR #9 وPR #8 (تدقيق سجلات MEM-001 وFIX-02 منجز ومُعاد فحصه)؛ مراجعة محتوى PR #2–#6 ومعالجة AF-01..AF-17 عملٌ لاحقٌ بعقود مستقلة وقرار مالك
+CURRENT_STEP: 0.2c — استكمال مراجعة PR #9 بعد FIX-02؛ تحديث مراجع HEAD والسجلات النهائية. لا دمج قبل قرار المالك.
 
-هذه اللقطة مقترحة ضمن PR #8. تم التحقق من main مباشرة في 2027-01-02؛ رأس main ما زال f5b970991e9315a332b594ce5303e451f5f93236. لا تصبح هذه الوثيقة مرجع main قبل الدمج.
+هذه اللقطة مقترحة ضمن PR #8، وتُحدّث تصحيحياً عبر PR #9 المستهدف إلى فرع PR #8. تم التحقق من main مباشرة عند 2027-01-02T15:47:18.320Z؛ رأس main ما زال f5b970991e9315a332b594ce5303e451f5f93236. لا تصبح هذه الوثيقة مرجع main قبل دمج PR #8 بعد دمج/استيعاب تصحيح PR #9.
 
 ## ملخص الاستئناف
 المشروع ما زال قبل التنفيذ البرمجي. لا يوجد في خط الأساس المعتمد تطبيق Rust أو Cargo manifest أو اختبارات منتج أو CI أو LICENSE رسمي وفق الاستطلاع الموثق. تقارير A1–A5 ما زالت في PRs مفتوحة وليست جزءاً من main.
@@ -27,7 +28,9 @@ CURRENT_STEP: 0.2b — مراجعة المالك لفرق PR #9 وPR #8 (تدق�
 | #5 | A4 TASK-004 | OPEN | arena/92b5974a-openagent-efficiency | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | 2989257c791d437e79a977cf062d1d1921a2d27f | ملف واحد؛ ahead 1 / behind 1 |
 | #6 | A5 TASK-005 + مراجعة Stage 1 | OPEN | arena/d9e0d6eb-openagent-efficiency | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | 65912e2d336b222f1099923ad063adca28852780 | ملفان؛ ahead 2 / behind 1؛ تعليق A5 يطلب تغييرات |
 | #7 | قرارات المالك | MERGED | docs/owner-decisions-phase2 | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | bf1968d6716af3b12a45ceca62803ea816880e67 | OD-01..OD-10؛ merge commit f5b970991e9315a332b594ce5303e451f5f93236 في 2027-01-01T19:49:00Z؛ main عند f5b9709 |
-| #8 | MEM-001 + Arena operations | OPEN | agent/chatgpt/mem-001-project-memory-system | f5b970991e9315a332b594ce5303e451f5f93236 | 26335fa788db2b6c99bd01c0e5cc4a4046305e28 (رأس PR #8 عند بدء التدقيق المستقل 2027-01-02؛ القيمة السابقة 5f0e6f6c…/62 commits تخص الفحص التصحيحي السابق فقط) | 63 commits / 27 files عند بدء التدقيق؛ لا دمج؛ التصحيحات المستقلة في PR تصحيحي يستهدف هذا الفرع |
+| #8 | MEM-001 + Arena operations | OPEN | agent/chatgpt/mem-001-project-memory-system | f5b970991e9315a332b594ce5303e451f5f93236 | 26335fa788db2b6c99bd01c0e5cc4a4046305e28 | 63 commits / 27 files؛ لا دمج |
+
+| #9 | MEM-001-AUDIT-FIX-02 | OPEN | arena/3366af96-openagent-efficiency | 26335fa788db2b6c99bd01c0e5cc4a4046305e28 | 1ebebb88d02d20f23e3b8d8b7485ce68515429c1 (HEAD عند بدء إعادة المراجعة؛ يُقرأ HEAD النهائي مباشرة من PR #9) | 2 commits / 14 files؛ ahead 65 / behind 0 مقابل main؛ لا دمج |
 
 ## القرارات والقيود
 OD-01 إلى OD-10 في docs/OWNER-DECISIONS.md معتمدة ولا يغيرها هذا التحديث. لا يبدأ تنفيذ Rust قبل إغلاق بوابات المتطلبات والاعتماديات والخصوصية والتخزين والمحللات وعقد التنفيذ. لا دمج إلا بقرار المالك. لا rebase أو force-push للفروع المتباعدة تلقائياً.
@@ -50,7 +53,7 @@ OD-01 إلى OD-10 في docs/OWNER-DECISIONS.md معتمدة ولا يغيرها
 - التحقق الدلالي الشامل من جميع 27 ملفاً: PASS للنطاق الوثائقي — قُرئت الملفات الـ27 كاملة وقُورنت مع GitHub الحي (PR #2–#8، ثم أُعيد عند PR #9 ‏ecf57eb2a7c7cd8c4dd20b0e857c848facd16fdf في FIX-02)؛ وُجدت أخطاء موثقة صُححت في PR #9 وFIX-02. هوية المدقق واستقلاليته UNKNOWN/NOT VERIFIED. اختبارات المنتج/البناء ما زالت NOT RUN أو BLOCKED.
 
 ## الخطوة التالية الدقيقة
-مراجعة المالك لفرق PR #9 (من ‏26335fa788db2b6c99bd01c0e5cc4a4046305e28 إلى رأس PR #9 الحالي المقروء من GitHub) ثم PR #8، وقرار الدمج أو الرفض. تدقيق روابط/اتساق/مراجع ملفات PR #8 مكتمل أصلاً (في التدقيق الأول وأُعيد فحصه في FIX-02) وليس خطوة متبقية. بعد قرار المالك فقط تُفتح عقود مستقلة لمراجعة محتوى PR #2–#6 ومعالجة AF-01..AF-17. لا دمج تلقائي.
+استكمال فحوص الاتساق على رأس PR #9 الحالي، ثم عرض PR #9 وPR #8 على المالك للدمج بالترتيب الصحيح. لا دمج تلقائي؛ PR #9 يجب أن يُستوعب في فرع PR #8 أولاً، ثم يقرر المالك دمج PR #8 إلى main.
 
 ## حالة الذاكرة
 PR #8 مفتوح وغير مدمج. الملفات المقترحة على فرع PR وليست ذاكرة معتمدة في main. STATE_VERSION 1.7 يعكس تحديث FIX-02 المقترح على فرع PR #9؛ لا يصبح معتمداً قبل دمج PR #8 (مع PR #9 المستهدف لفرعه) بقرار المالك.
