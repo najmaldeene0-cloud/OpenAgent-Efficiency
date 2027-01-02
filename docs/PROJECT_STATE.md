@@ -1,16 +1,16 @@
 # PROJECT_STATE — OpenAgent-Efficiency
 
-STATE_VERSION: 2.7
+STATE_VERSION: 2.8
 LAST_UPDATED: 2027-01-02
 LAST_UPDATED_FIX02_UTC: 2027-01-02T15:31:42Z..15:31:58Z (historical FIX-02 recheck; see VER-029..VER-033)
-LAST_GITHUB_RECHECK_UTC: 2027-01-02T17:19:54Z (PR #20 merged; verified main HEAD c7fbb7f7e9b09cb97c865d410fe1cde172b5291f)
-STATE_STATUS: PR #16/#17/#19/#20 merged; PR #13 closed unmerged after archival; PR #18 superseded/closed unmerged; PR #21 and #22 open as documentation-only follow-ups; PR #2–#6 remain open and unmerged
+LAST_GITHUB_RECHECK_UTC: 2027-01-02 (live GitHub metadata recheck; exact request timestamp not exposed)
+STATE_STATUS: PR #16/#17/#19/#20 merged; PR #13/#18 closed unmerged; PR #21/#22/#23 open and corrective review pending; PR #2–#6 open/unmerged
 REPOSITORY: najmaldeene0-cloud/OpenAgent-Efficiency
 MAIN_BRANCH: main
 VERIFIED_MAIN_COMMIT: c7fbb7f7e9b09cb97c865d410fe1cde172b5291f
 PROJECT_STAGE: مرحلة التأسيس الهندسي — ما قبل التنفيذ البرمجي
 CURRENT_PHASE: المرحلة 0 — الاستلام ومراجعة التكامل الوثائقي
-CURRENT_STEP: 0.5 — بعد دمج PR #20 وتثبيت لقطة main، استكمال مراجعة PR #2–#6 ومعالجة AF-01..AF-17 بعقود حصرية؛ لا تبدأ مرحلة التنفيذ قبل إغلاق بوابات المتطلبات والأمن والاعتماديات.
+CURRENT_STEP: 0.6 — تصحيح أدلة PR #21 ومواءمة PR #22 مع OD-08، ثم مراجعة المالك؛ AF-01..AF-17 وA1–A5 ما زالت مسارات مستقلة مفتوحة.
 
 الفقرة التالية تاريخية وتصف لقطة PR #15 فقط؛ لم تعد تمثل رأس main الحالي. آخر رأس main تم التحقق منه في هذه المراجعة هو `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` بعد دمج PR #20. أي دمج لاحق يقتضي إعادة التحقق من main وتحديث القيمة في سجل تالٍ.
 
@@ -122,6 +122,20 @@ MEM-001 مدمج في main. الخطوة التالية هي مراجعة محت
 - PR #18: CLOSED / NOT MERGED / SUPERSEDED؛ لا يُعاد دمج فرعه القديم لأنه مبني على main سابق وتكررت بعض مخرجاته في PR #19/#20.
 - PR #21: طلب متابعة توثيقي جديد مبني على main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` لتحديث PROJECT_MEMORY_SYSTEM وسجلات السلامة والبيئة والتسليم والحالة بعد PR #20.
 
-| #21 | MEM-FINAL-CLOSEOUT-PR20 | OPEN | agent/chatgpt/mem-final-closeout-pr20-2027-01-02 | c7fbb7f7e9b09cb97c865d410fe1cde172b5291f | f2a7c5a27b64f0176b651188877ee4c7325ed676 (HEAD عند فتح PR) | 10 ملفات ذاكرة/استمرارية فقط؛ 10 commits ahead / 0 behind عند الفتح؛ يحدّث الحالة بعد PR #20؛ لا OD أو منتج؛ CI/product/security/benchmark NOT RUN |
+| #21 | MEM-FINAL-CLOSEOUT-PR20 | OPEN | agent/chatgpt/mem-final-closeout-pr20-2027-01-02 | c7fbb7f7e9b09cb97c865d410fe1cde172b5291f | f2a7c5a27b64f0176b651188877ee4c7325ed676 (HEAD عند فتح PR) | 10 ملفات ذاكرة/استمرارية فقط؛ HEAD الحالي b01b0087e48ca6b8f5fca7d052e6a9041009bf9e؛ المقارنة الحالية 21 commits ahead / 0 behind؛ 10 commits كانت لقطة الفتح فقط؛ لا OD أو منتج؛ CI/product/security/benchmark NOT RUN |
 
 | #22 | AF-07-PLAYBOOK-GATE-ALIGNMENT | OPEN | agent/chatgpt/af07-align-playbook-gates | c7fbb7f7e9b09cb97c865d410fe1cde172b5291f | 45c0d2aad4aa7979e07e8e57898a3059ad16620c | ملف واحد؛ 1 commit ahead / 0 behind عند الفتح؛ يصحح تعريفات V0–V4 في Playbook لتطابق OD-08؛ لا يغلق AF-07 حتى تحديث A1 traceability ومراجعة A5 |
+
+
+## لقطة الحالة المرجعية المصححة — MEM-COMPLETE — 2027-01-02
+
+هذه اللقطة تتقدم على أي عدد أو HEAD حالي متعارض أعلاه، مع إبقاء اللقطات التاريخية دون حذف.
+
+- **main:** `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` (PR #20).
+- **PR #21:** OPEN؛ HEAD `b01b0087e48ca6b8f5fca7d052e6a9041009bf9e`؛ 21 commits ahead / 0 behind؛ 10 changed files. رقم 10 commits يخص لقطة فتح PR فقط.
+- **PR #22:** OPEN؛ HEAD `45c0d2aad4aa7979e07e8e57898a3059ad16620c`؛ 1 commit ahead / 0 behind؛ ملف واحد؛ يحتاج تصحيح V4 وV2 وفق OD-08.
+- **PR #23:** OPEN؛ HEAD `ad6827de49779cbba3c2399f044880871d67cc17`؛ 2 commits ahead / 0 behind؛ ملف واحد؛ GitHub mergeable=false؛ تقرير مراجعة منسق وليس مراجعة مستقلة.
+- **PR #2–#6** (ahead/behind مقابل main): #2 3/91؛ #3 3/92؛ #4 3/91؛ #5 1/92؛ #6 2/92. كلها OPEN / NOT MERGED.
+- **AF-01..AF-17:** OPEN. لا يُغلق أي finding بلا إصلاح محدد ودليل تحقق ومراجعة مطلوبة.
+- **التنفيذ:** Rust build، CI، product tests، runtime security، V4 benchmark = NOT RUN؛ Arena runtime/session liveness = NOT VERIFIED.
+- **الحوكمة:** لا دمج ولا تعديل قرارات OD-01..OD-10؛ القرار النهائي للمالك.
