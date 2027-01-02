@@ -116,6 +116,6 @@ MEM-001 مدمج في main. الخطوة التالية هي مراجعة محت
 - PR #13 CLOSED / NOT MERGED؛ أرشيف COORD-REVIEW-001 موجود في main عبر #19. PR #16/#17/#19/#20 MERGED.
 - AF-01..AF-17 OPEN؛ لا إصلاح منتج أو اختبار أصلي مثبت. PR #17 قد يتداخل مع AF-16، لكنه لا يغلقها دون فحص مخصص.
 - main statuses وpush workflow runs فارغة؛ CI NOT RUN. Product build/tests/runtime security/benchmark NOT RUN.
-- تقرير المزامنة: `reports/reviews/COORD-SYNC-2027-01-02.md` على فرع `agent/chatgpt/project-sync-2027-01-02-r2`، commit التقرير `d8d4507af3e3c57c40fc03c1c87c1ff3cab39952`؛ غير مدمج.
+- تقرير المزامنة: `reports/reviews/COORD-SYNC-2027-01-02.md` على فرع `agent/chatgpt/project-sync-2027-01-02-r2`، commit التقرير `ff02dedda31702828d791ba6e5af17f56160b8e0`؛ غير مدمج.
 - الفرع السابق `agent/chatgpt/project-sync-2027-01-02` مبني على لقطة 1791159؛ تُرك دون PR أو rebase أو حذف، ولا يُستخدم للتكامل.
 - الخطوة التالية: مراجعة PR المتابعة وقرار المالك؛ لا تبدأ البرمجة قبل معالجة بوابات A1/A3/A4/A5.
