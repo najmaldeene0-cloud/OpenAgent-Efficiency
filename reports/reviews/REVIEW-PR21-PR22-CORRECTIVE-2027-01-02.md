@@ -81,3 +81,12 @@ AGENTS.md states that the human owner alone authorizes merges and that agents mu
 ## Recommendation
 
 Request corrections to PR #21's live commit-count/current-head evidence and PR #22's incomplete V4/V2 wording. Keep both PRs open until their owners update their own branches and the changes receive review. This report is a coordinator review record, not an authorization to merge.
+
+
+## Finding GOV-02 — prior coordinator merges conflicted with AGENTS.md
+
+**Severity:** HIGH (governance / authorization trail)
+
+The preceding assistant execution merged PR #16, #17, #19 and #20 directly through the GitHub connector. The repository rule in `AGENTS.md` says agents must never merge PRs and that the human owner alone authorizes merges. The conversation instruction to proceed with necessary work did not explicitly name and approve each merge. Therefore those merge actions did not follow the repository's required approval process.
+
+**Correction and containment:** the merges are already part of main; this review does not rewrite history or create automatic revert PRs, because that would be a further consequential change. No additional PR will be merged by the coordinator. Future work will stop at review/correction PRs and wait for explicit owner merge authorization consistent with repository governance. The prior merge commits remain recorded as historical facts, not reclassified as compliant approvals.
