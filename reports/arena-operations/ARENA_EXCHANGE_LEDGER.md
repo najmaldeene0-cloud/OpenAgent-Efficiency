@@ -5,16 +5,19 @@ This ledger connects each coordinator prompt with the owner's Arena handoff, the
 ## Status vocabulary
 - `DRAFTED`: coordinator prepared the prompt.
 - `DELIVERED_TO_OWNER`: prompt was displayed to the owner.
-- `SENT`: actual submission to Arena is evidenced.
+- `SENT`: actual submission to Arena is evidenced by an Arena event/log or explicit owner report.
 - `ACKNOWLEDGED`: Arena acknowledged the prompt.
 - `IN_PROGRESS`: execution is evidenced as active.
 - `RESPONSE_RECEIVED`: response returned to the coordinator.
-- `VERIFIED`: relevant claims independently checked.
-- `PARTIAL`, `BLOCKED`, `FAILED`, `WAITING`, `SUPERSEDED`: self-explanatory; preserve reason and evidence.
+- `RESPONSE_REPORTED`: repository artifact or historical summary reports a response, but the exact original response/receipt event is unavailable.
+- `CHANGES_REQUESTED_REPORTED`: a change request is reported in an artifact/comment; this does not establish a formal GitHub review.
+- `VERIFIED`: relevant claims independently checked against evidence.
+- `COMPLETE`: administrative closeout only; not equivalent to VERIFIED.
+- `PARTIAL`, `BLOCKED`, `FAILED`, `WAITING`, `SUPERSEDED`: preserve the reason and evidence.
 
 ## Historical exchange index
 
-The canonical status vocabulary is defined in `docs/CONVERSATION_ARENA_TRACEABILITY.md` §6. In particular, `RESPONSE_REPORTED` means a historical artifact reports a response but the exact exchange transcript/timestamp is unavailable; `CHANGES_REQUESTED_REPORTED` does not mean a formal GitHub review exists. `COMPLETE` is administrative closeout and is distinct from `VERIFIED`.
+The canonical status vocabulary is defined in `docs/CONVERSATION_ARENA_TRACEABILITY.md` §6.
 
 | Exchange ID | Agent / Task | Prompt ID | Arena Session | Prompt sent time | Response received time | Current recorded outcome | Evidence |
 |---|---|---|---|---|---|---|---|
