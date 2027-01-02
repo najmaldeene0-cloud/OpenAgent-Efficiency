@@ -48,3 +48,5 @@ Append-only log of project-relevant events across ChatGPT project conversations.
 
 
 | EVT-20270102-0019 | 2027-01-02, time UNKNOWN | GitHub file read/update; DATE_ONLY | Current project conversation; exact chat ID UNKNOWN | COORDINATOR | HISTORICAL_STATUS_LABEL_CORRECTION | SUMMARY | PR #26; VER-082; EVD-048 | Second-pass review found the MEM-TRACE-001 resumption paragraph in PROJECT_MEMORY_SYSTEM was not labelled as a pre-merge historical snapshot although a later section records PR #21/#25 as merged. Its heading was clarified without deleting the historical text. This is coordinator self-review, not independent external review. |
+
+| EVT-20270102-0020 | 2027-01-02, time UNKNOWN | GitHub file read/update; DATE_ONLY | Current project conversation; exact chat ID UNKNOWN | COORDINATOR | HISTORICAL_SNAPSHOT_LABEL_CORRECTION | SUMMARY | PR #26; VER-083; EVD-049 | Extended the historical-label audit: three additional pre-merge state sections in PROJECT_MEMORY_SYSTEM were explicitly marked as historical/superseded by the later post-merge section. This remains coordinator self-review, not independent external review. |
