@@ -150,3 +150,6 @@
 
 
 | VER-077 | V0 focused GitHub state / continuity synchronization | Correct stale PROJECT_STATE PR merge states and register TASK-001-FOLLOWUP-05 | PASS (GitHub metadata and documentation readback) | main b51d2c319e528867600d1e87615f876406a7e31d; PR #21 merged at ab573f376516b028a0b8a1b0124d237717c5f8bb; PR #25 merged at b51d2c319e528867600d1e87615f876406a7e31d; PR #22–#24 and #2–#6 open/unmerged with direct main comparisons recorded in PROJECT_STATE. Memory task branch created from main and contains only its eight allowed paths. | Documentation/GitHub state only; no CI/build/product/security/benchmark tests; Arena runtime NOT VERIFIED; no PR/merge; PR #24-owned integration and issue files untouched. |
+
+
+| VER-078 | V0 GitHub PR metadata recheck | Open PR #29 for memory closeout | PASS (metadata only) | PR #29 open / not merged; base main b51d2c319e528867600d1e87615f876406a7e31d; head 863d0782c2e3d541e8fd336ecd218b064a5df9da; 18 ahead / 0 behind; 8 changed files; GitHub REST mergeable=true, mergeable_state=clean. | No merge; no CI/build/product/security/benchmark checks; no Arena runtime verification. GitHub mergeability is not owner approval. |
