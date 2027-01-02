@@ -87,3 +87,6 @@
 
 
 | 2027-01-02 | MEM-002 correction / PR #21 continuity resync | أضيفت لقطة GitHub 32/0 قبل التصحيح، وصُححت السجلات العشرة إلحاقياً؛ بعد commits التصحيح يجب أخذ HEAD الجديد من metadata الحية. كما صُحح توصيف GOV-02 إلى غموض تفويض لا مخالفة مؤكدة. | PR #21; PR #23 errata; VER-072..073; EVD-038 |
+
+
+| 2027-01-02 | MEM-TRACE-001 status-vocabulary correction and PR state reconciliation | أُعيد فحص main وPR #21–#25؛ أُصلح قاموس حالات التبادلات في فرع PR #25 بإضافة تعريفات RESPONSE_REPORTED وCHANGES_REQUESTED_REPORTED وفصل COMPLETE عن VERIFIED. لقطات PRs محفوظة في PROJECT_STATE وVERIFICATION_LOG؛ PR #25 ما زال OPEN وmergeable=false عند الفحص. | PR #21 / PR #25؛ commits f5663a223e4ed5b5f21370e1228a57f5543b675a و2345817ffc993ae0cb73049fa0a04e9030e5ddb4؛ VER-074؛ EVD-039 |
