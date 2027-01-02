@@ -1,0 +1,41 @@
+# فهرس أدلة المشروع وArena
+
+**الحالة:** مقترح ضمن PR #8.
+**الغرض:** ربط كل ادعاء مؤثر بمصدر قابل للفحص، ومنع الخلط بين وصف الإنجاز ودليله.
+
+## أنواع الأدلة
+- **GITHUB_COMMIT:** SHA كامل وملفات commit.
+- **GITHUB_PR:** رابط PR وحالته وbase/head SHA.
+- **GITHUB_FILE:** مسار الملف والفرع وblob SHA.
+- **COMMAND_RESULT:** الأمر الحرفي والبيئة وexit code والنتيجة.
+- **TEST_ARTIFACT:** اسم الاختبار وعدد الحالات والنتيجة وسجل آمن.
+- **ARENA_REPORT:** تقرير التسليم، مع اعتباره ادعاءً من الوكيل حتى يُراجع مستقلاً.
+- **OWNER_DECISION:** قرار مالك صريح ومرجعه.
+- **SESSION_EVIDENCE:** هوية الجلسة وبيئتها ودليل حالة runtime عند الادعاء بأنها تعمل.
+
+## Evidence ledger
+
+| Evidence ID | Claim / subject | Evidence type | Exact reference | Verification boundary | Status |
+|---|---|---|---|---|---|
+| EVD-001 | OD-01..OD-10 are owner-approved | OWNER_DECISION / GITHUB_PR | PR #7; main commit f5b970991e9315a332b594ce5303e451f5f93236 | Confirms decisions recorded and merged | PASS |
+| EVD-002 | A1 requirements work is pushed | GITHUB_PR | PR #2; head 96dceebed524e15ee5e365231bf366eb679e1c9a | Does not mean accepted or merged | PASS |
+| EVD-003 | A2 dependency research is pushed | GITHUB_PR | PR #3; head d11303e6bc4286511aae90f9a7809f04cc50f6fd | Recommendations only; no dependency approval/build | PASS |
+| EVD-004 | A3 readiness report is pushed | GITHUB_PR | PR #4; head 350f97e8de3bbe69ff0c03f828a450431dddc5fe | Report only; no product implementation | PASS |
+| EVD-005 | A4 test strategy is pushed | GITHUB_PR | PR #5; head 2989257c791d437e79a977cf062d1d1921a2d27f | Plan only; no product tests executed | PASS |
+| EVD-006 | A5 review includes REQUEST CHANGES | GITHUB_PR | PR #6; head 65912e2d336b222f1099923ad063adca28852780 | V0 design review; not runtime security verification | PASS |
+| EVD-007 | Project memory system is proposed | GITHUB_PR | PR #8; branch agent/chatgpt/mem-001-project-memory-system | Open PR; not accepted into main | PASS |
+| EVD-008 | Arena runtime is currently running | SESSION_EVIDENCE | No live Arena session evidence available in current GitHub inspection | Cannot infer from remote PRs | NOT VERIFIED |
+| EVD-009 | No local uncommitted work remains in prior Arena sessions | COMMAND_RESULT / SESSION_EVIDENCE | No current per-session final git status reports available | Remote branch state does not prove local cleanliness | NOT VERIFIED |
+| EVD-010 | Exact historic Arena prompts are fully archived | ARENA_PROMPT_ARCHIVE | Historic prompt text unavailable for full verbatim recovery | Only known summaries are indexed | NOT VERIFIED |
+
+## Evidence quality rules
+1. A URL without a specific claim is not sufficient; identify the fact it supports.
+2. A PR description is evidence of what the submitter reports, not independent proof of all commands or tests.
+3. A GitHub branch/commit proves pushed content at that ref, not local runtime state or local uncommitted files.
+4. A passing static/documentation check does not prove product behavior or security.
+5. An evidence record must include date/time and exact source/ref; re-check mutable states before relying on them.
+6. Store safe log locations and hashes where available; never paste secrets or raw sensitive output.
+7. Corrections must append a new record and preserve the old record.
+
+## Evidence IDs for future sessions
+Use sequential EVD-NNN. Each Arena completion report must cite evidence IDs and provide exact links/SHAs. Add command/test evidence only after observing it.
