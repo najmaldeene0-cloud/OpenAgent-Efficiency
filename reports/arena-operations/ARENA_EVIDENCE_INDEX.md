@@ -20,13 +20,15 @@
 | EVD-001 | OD-01..OD-10 are owner-approved | OWNER_DECISION / GITHUB_PR | PR #7; main commit f5b970991e9315a332b594ce5303e451f5f93236 | Confirms decisions recorded and merged | PASS |
 | EVD-002 | A1 requirements work is pushed | GITHUB_PR | PR #2; head 96dceebed524e15ee5e365231bf366eb679e1c9a | Does not mean accepted or merged | PASS |
 | EVD-003 | A2 dependency research is pushed | GITHUB_PR | PR #3; head d11303e6bc4286511aae90f9a7809f04cc50f6fd | Recommendations only; no dependency approval/build | PASS |
-| EVD-004 | A3 readiness report is pushed | GITHUB_PR | PR #4; head 350f97e8de3bbe69ff0c03f828a450431dddc5fe | Report only; no product implementation | PASS |
+| EVD-004 | A3 readiness (Exploration) and architecture reports are pushed | GITHUB_PR | PR #4; Exploration commit beb0036ac30747b02668fe9b183898c1056163ed (reports/discovery/A3-implementation-recon.md); Architecture/head commit 350f97e8de3bbe69ff0c03f828a450431dddc5fe (reports/foundation/A3-rust-architecture.md) | Reports only; no product implementation | PASS |
 | EVD-005 | A4 test strategy is pushed | GITHUB_PR | PR #5; head 2989257c791d437e79a977cf062d1d1921a2d27f | Plan only; no product tests executed | PASS |
 | EVD-006 | A5 review includes REQUEST CHANGES | GITHUB_PR | PR #6; head 65912e2d336b222f1099923ad063adca28852780 | V0 design review; not runtime security verification | PASS |
 | EVD-007 | Project memory system is proposed | GITHUB_PR | PR #8; branch agent/chatgpt/mem-001-project-memory-system | Open PR; not accepted into main | PASS |
 | EVD-008 | Arena runtime is currently running | SESSION_EVIDENCE | No live Arena session evidence available in current GitHub inspection | Cannot infer from remote PRs | NOT VERIFIED |
 | EVD-009 | No local uncommitted work remains in prior Arena sessions | COMMAND_RESULT / SESSION_EVIDENCE | No current per-session final git status reports available | Remote branch state does not prove local cleanliness | NOT VERIFIED |
 | EVD-010 | Exact historic Arena prompts are fully archived | ARENA_PROMPT_ARCHIVE | Historic prompt text unavailable for full verbatim recovery | Only known summaries are indexed | NOT VERIFIED |
+| EVD-011 | MEM-001-AUDIT of PR #8 records (27 files, links, SHAs, PR #2–#8, A5 counts); auditor identity/independence UNKNOWN/NOT VERIFIED | GITHUB_PR / COMMAND_RESULT | Audit start head 26335fa788db2b6c99bd01c0e5cc4a4046305e28; live GitHub API checks 2027-01-02; VER-022..VER-028 (historical) | Documentation scope only; proves pushed refs/content at check time, not Arena runtime liveness, product tests, or CI | PASS |
+| EVD-012 | FIX-02 recheck of PR #9 (links, SHAs, consistency, OD/main/target) at 2027-01-02T15:31:42Z..15:31:58Z | GITHUB_PR / COMMAND_RESULT | PR #9 final FIX-02 head 1ebebb88d02d20f23e3b8d8b7485ce68515429c1 (initial head ecf57eb2a7c7cd8c4dd20b0e857c848facd16fdf); base 26335fa788db2b6c99bd01c0e5cc4a4046305e28; main f5b970991e9315a332b594ce5303e451f5f93236; VER-029..VER-036 | Documentation scope only; CI NOT RUN; independence NOT VERIFIED | PASS |
 
 ## Evidence quality rules
 1. A URL without a specific claim is not sufficient; identify the fact it supports.
@@ -39,3 +41,7 @@
 
 ## Evidence IDs for future sessions
 Use sequential EVD-NNN. Each Arena completion report must cite evidence IDs and provide exact links/SHAs. Add command/test evidence only after observing it.
+
+| EVD-013 | Final GitHub recheck and record-consistency correction after FIX-02 | GITHUB_PR / GITHUB_FILE | PR #9 head 1ebebb88d02d20f23e3b8d8b7485ce68515429c1; 2 commits / 14 files; PR #8 head 26335fa788db2b6c99bd01c0e5cc4a4046305e28; main f5b970991e9315a332b594ce5303e451f5f93236; VER-034..VER-037 | Remote GitHub state and document content only; local Arena runtime/worktree NOT VERIFIED; CI/product tests NOT RUN | PASS |
+
+| EVD-014 | Consolidated final review PR targeting PR #8 | GITHUB_PR / GITHUB_COMMIT | 2027-01-02T15:49:53.753Z; PR #10 head c5ae8d27844f80e44fe39f0040fa047bc17111ec; base PR #8 head 26335fa788db2b6c99bd01c0e5cc4a4046305e28; 3 commits / 14 files; main f5b970991e9315a332b594ce5303e451f5f93236; VER-038..VER-039 | Consolidated branch contains PR #9 changes; PR #9 is superseded; CI/product tests NOT RUN; no merge performed | PASS |
