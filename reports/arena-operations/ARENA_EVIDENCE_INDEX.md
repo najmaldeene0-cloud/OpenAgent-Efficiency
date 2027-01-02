@@ -56,3 +56,5 @@ Use sequential EVD-NNN. Each Arena completion report must cite evidence IDs and 
 
 
 | EVD-019 | PR #14 review and successful squash merge | GITHUB_PR / GITHUB_COMMIT | PR #14 MERGED/CLOSED; reviewed scope 13 documentation files, 83 additions/24 deletions; merge commit and main HEAD `bb83a9336593ff43e9bf80743d44799d9d990a91` at 2027-01-02T16:35:59Z | Proves remote merge and reviewed diff scope only; no CI, product tests, security runtime tests, benchmark or Arena runtime verification | PASS |
+
+| EVD-020 | PR #15 merge and post-merge main snapshot | GITHUB_PR / GITHUB_COMMIT / WORKFLOW_QUERY | PR #15 MERGED/CLOSED at 2027-01-02T16:38:20Z; head `00767b6238b4818797c80c8e3342a1e8a82ade4d`; base `bb83a9336593ff43e9bf80743d44799d9d990a91`; merge/main snapshot commit `af73e9cacad012cb25cf2c377b1813405a5c7b79`; push workflow query returned 0 runs | Proves remote PR/commit snapshot and no returned push runs; no CI/product test success, Arena runtime, or independent review is implied | PASS |
