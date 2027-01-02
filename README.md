@@ -90,3 +90,8 @@ Additional Arena continuity controls:
 - [Arena environment and session log](reports/arena-operations/ARENA_ENVIRONMENT_LOG.md)
 - [Required Arena session report template](reports/arena-operations/templates/ARENA_SESSION_REPORT.md)
 - [Evidence index](reports/arena-operations/ARENA_EVIDENCE_INDEX.md)
+
+
+## Integrity and independent review
+- [Memory integrity checklist](docs/MEMORY_INTEGRITY_CHECKLIST.md)
+- [Arena independent review ledger](reports/arena-operations/ARENA_REVIEW_LEDGER.md)
