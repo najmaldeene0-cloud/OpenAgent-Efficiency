@@ -55,3 +55,12 @@ Stop and report instead of proceeding if:
 - tests cannot be run and no approved alternative evidence exists;
 - requirements are ambiguous or contradictory;
 - the change would expand scope or alter public interfaces without approval.
+
+
+## Project memory protocol
+- Before every task, read `docs/PROJECT_STATE.md` and `docs/PROJECT_MEMORY_SYSTEM.md` in addition to task-specific sources. Verify the live `main` head and relevant PR states before relying on the state snapshot.
+- Treat `docs/PROJECT_STATE.md` as the current state snapshot only; use `docs/PROJECT_HISTORY.md` for chronology, `docs/DECISION_LOG.md` for decision references, `docs/ISSUES_SOLUTIONS.md` for issues, `docs/EXECUTION_PLAN.md` for sequence, and `docs/VERIFICATION_LOG.md` for evidence.
+- At task/session close, append material events to the history and update only the ledgers affected by actual changes. Update `PROJECT_STATE.md` with the exact next step, blockers, date, and verified main commit; increase `STATE_VERSION` by 0.1.
+- Never claim a permanent memory update until the change is committed to a branch/PR or merged. State explicitly whether the update is proposed, in a PR, or merged.
+- Never rewrite historical failures as successes, infer unrun tests, or store secrets/raw sensitive data in memory files. Link to evidence and use `UNKNOWN`/`NOT VERIFIED` when evidence is absent.
+- These records do not override owner decisions OD-01..OD-10 or the source-of-truth priority above. The owner alone approves merges to `main`.
