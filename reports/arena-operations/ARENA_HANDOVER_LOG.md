@@ -20,4 +20,4 @@ Task ID؛ الوكيل والجلسة؛ التاريخ؛ الفرع وbase/head 
 | 2027-01-02T15:49:53.753Z | ChatGPT coordinator | المالك | MEM-001-AUDIT-FINAL-RECHECK | PR #10 — تصحيح موحد لسجلات MEM-001، يتضمن تغييرات PR #9 ومزامنة HEAD والحالة النهائية؛ يستهدف فرع PR #8 مباشرة | PR #9 مستبدل ولا يدمج منفرداً؛ AF-01..AF-17 تبقى OPEN؛ CI/اختبارات المنتج NOT RUN؛ قرار الدمج للمالك | READY FOR OWNER REVIEW |
 
 
-| 2027-01-02 | ChatGPT coordinator | المالك | MEM-001-POST-MERGE-HARDENING | استئناف بعد الدمج؛ تحقق من PR #8–#11 وmain HEAD 407ba265؛ رصد وتصحيح حالة اعتماد MEM-001 في البروتوكول وREADME وقائمة النزاهة وسجلات Arena | التحقق الحالي وثائقي/GitHub فقط؛ جلسات Arena الحية وlocal worktrees غير متحققة؛ CI واختبارات المنتج NOT RUN؛ التصحيحات ما زالت في PR مراجعة منفصل | IN PROGRESS |
+| 2027-01-02 | ChatGPT coordinator | المالك | MEM-001-POST-MERGE-HARDENING | استئناف بعد الدمج؛ تحقق من PR #8–#11 وmain HEAD 407ba265؛ تصحيح حالة اعتماد MEM-001 في البروتوكول وREADME وقائمة النزاهة وسجلات Arena؛ إنشاء PR #14؛ فحص 30 رابطاً داخلياً بلا كسر | CI واختبارات المنتج NOT RUN؛ جلسات Arena الحية وlocal worktrees غير متحققة؛ الدمج لا يزال بقرار المالك | READY FOR OWNER REVIEW |
