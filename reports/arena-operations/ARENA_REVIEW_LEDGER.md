@@ -60,3 +60,6 @@
 
 
 | REV-013 | 2027-01-02 | TASK-001-FOLLOWUP-05 / project memory closeout | ChatGPT coordinator (same executor; self-check only, not independent) | main b51d2c319e528867600d1e87615f876406a7e31d plus live PR metadata at the check | V0 GitHub-state and continuity-document review | Found stale PROJECT_STATE assertions that PR #21 and #25 were open; corrected top-level and appended authoritative snapshot. Verified PR #21/#25 merged and PR #22–#24/#2–#6 open/unmerged; appended continuity records. | SELF-CHECK ONLY — no independent review; memory branch not merged; owner review pending. |
+
+
+| REV-014 | 2027-01-02 | PR #29 / TASK-001-FOLLOWUP-05 | ChatGPT coordinator (self-check; not independent) | 863d0782c2e3d541e8fd336ecd218b064a5df9da | V0 metadata and continuity review | PR #29 contains eight allowlisted memory files, targets current main b51d2c3, and REST reports mergeable_state=clean. | READY FOR OWNER REVIEW — no independent review or merge claimed. |
