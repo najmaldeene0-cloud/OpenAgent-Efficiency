@@ -56,3 +56,18 @@
 
 | MEMCHK-009 | 2027-01-02T17:19:54Z | PR #16/#17/#19/#20 merge reconciliation and main pointer | PASS | GitHub confirms PR #16 merge `7648181d01fcb5dca8ed9e86a721534b5eb808c8`, PR #17 merge `3aab4ff655b126aaaa85fda196e6063716ed53d3`, PR #19 merge `17911592147a3b01a31bc9e2a8369a01a617d6cb`, and PR #20 merge/main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`. | GitHub/documentation only; CI/product/security runtime/benchmark NOT RUN; AF-01..AF-17 remain OPEN |
 | MEMCHK-010 | 2027-01-02 | PR #18 supersession and new continuity follow-up | PASS | PR #18 was not merged and is superseded by later PR #19/#20 state closeouts; unique remaining memory-protocol/environment/handover corrections are carried into PR #21 from current main. | PR #18 closure and PR #21 must be rechecked; this does not claim the PR #21 changes are in main. |
+
+
+## MEM-COMPLETE corrective audit — 2027-01-02
+
+| Check ID | Scope | Result | Evidence / boundary |
+|---|---|---|---|
+| MEMCHK-011 | Main SHA and PR #21–#23 live metadata | PASS | Main c7fbb7f; #21 21 commits/10 files; #22 1/1; #23 2/1 and mergeable=false. GitHub metadata only. |
+| MEMCHK-012 | PR #2–#6 comparisons against current main | PASS | #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92. Graph metadata only. |
+| MEMCHK-013 | PR #21 current count/head consistency | FAIL | Current compare 21 ahead / 0 behind, 10 files, HEAD b01b0087; stale current-state claim says 10 commits. Correction required. |
+| MEMCHK-014 | PR #22 OD-08 exact gate fidelity | FAIL | V4 conditions/metrics and V2 exact-recovery wording incomplete. AF-07 remains OPEN. |
+| MEMCHK-015 | PR #21–#23 formal review records | PASS | No formal review submissions or inline threads returned by inspected endpoints. This is absence of records, not approval. |
+| MEMCHK-016 | Arena runtime and local worktree evidence | NOT VERIFIED | No current session signal or final local git status evidence. |
+| MEMCHK-017 | CI/build/product/security/benchmark checks | NOT RUN | No executions in this audit. |
+
+A complete memory closeout requires corrections to the PR #21 and #22 branches, a review-ready evidence index, and an owner decision on merges. AF-01..AF-17 and A1–A5 review/implementation work remain separate project blockers.
