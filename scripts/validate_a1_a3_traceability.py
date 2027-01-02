@@ -92,22 +92,15 @@ def keyed(rows: list[list[str]], key_col: int, label: str) -> dict[str, list[str
     return result
 
 def is_cross_reference_only(text: str) -> bool:
-    """Recognize the documented phrase set for a non-primary cross-reference.
-
-    A reference is non-primary only when the text explicitly says
-    "cross-reference only" or says that the cross-reference is not the
-    primary mapping. Ordinary punctuation (including semicolons) has no
-    semantic meaning here.
-    """
+    """Recognize documented editorial variants for a non-primary cross-reference."""
     value = norm(text).lower()
-    has_reference = re.search(r"\\bcross[- ]reference\\b", value) is not None
-    explicit_only = re.search(r"\\bcross[- ]reference\\s+only\\b", value) is not None
+    has_reference = re.search(r"\bcross[- ]reference\b", value) is not None
+    explicit_only = re.search(r"\bcross[- ]reference\s+only\b", value) is not None
     explicitly_not_primary = (
         has_reference
-        and re.search(r"\\bnot\\b.*\\bprimary\\s+mapping\\b", value) is not None
+        and re.search(r"\bnot\b.*\bprimary\s+mapping\b", value) is not None
     )
     return explicit_only or explicitly_not_primary
-
 
 def primary_gates(cell: str) -> set[str]:
     """Return all primary gate IDs, excluding only explicitly annotated references.
@@ -142,10 +135,14 @@ def disposition(text: str, source: str, key: str) -> str:
     return "NEW SUB-QUESTION"
 
 def reject_equivalence(row: list[str], key: str) -> None:
-    # Check counterpart and note; NFKC catches full-width colon. Optional
-    # backslash before pipe catches Markdown-escaped 1\|1.
+    # Check counterpart and note after entity/Unicode normalization. This
+    # rejects numeric, escaped, paraphrased and abbreviated equivalence claims.
     value = norm(" | ".join(row[1:])).upper()
-    if re.search(r"\b1\s*:\s*1\b|\b1\s*\\?\|\s*1\b|\bEQUIVALENT\b", value):
+    pattern = (
+        r"\b1\s*:\s*1\b|\b1\s*\\?\|\s*1\b"
+        r"|\bone[\s-]+to[\s-]+one\b|\bEQUIV(?:ALENT)?\b"
+    )
+    if re.search(pattern, value):
         raise InvalidDocument(f"{key} has contradictory 1:1/EQUIVALENT wording in a non-equivalent mapping")
 
 def main() -> int:
