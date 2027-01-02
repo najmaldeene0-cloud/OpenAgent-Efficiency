@@ -61,3 +61,13 @@ PR #4 لا يقتصر على استطلاع A3؛ يحتوي أيضاً وثيق�
 | DOC-OD-ALIGN-001 | ChatGPT coordinator | agent/chatgpt/od-01-od-06-doc-alignment | #17 | MERGED | squash merge 3aab4ff655b126aaaa85fda196e6063716ed53d3 |
 
 PR #2–#6 remain OPEN and unmerged. Current main snapshot 3aab4ff: #2 ahead 3/behind 89; #3 3/90; #4 3/89; #5 1/90; #6 2/90. AF-01..AF-17 remain OPEN. These are GitHub graph snapshots, not content or test results.
+
+
+## Closeout after PR #20 — 2027-01-02
+| Task ID | Owner | PR | State | Evidence |
+|---|---|---|---|---|
+| STATE-CLOSEOUT-PR19 | ChatGPT coordinator | #20 | MERGED | merge/main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; VER-059 |
+| MEM-001-PR17-CONTINUITY-CLOSEOUT | ChatGPT coordinator | #18 | CLOSED / NOT MERGED / SUPERSEDED | Replaced by PR #19/#20 current-state records and the fresh PR #21 follow-up; no merge of stale branch |
+| MEM-FINAL-CLOSEOUT-PR20 | ChatGPT coordinator | #21 | OPEN (pending PR creation) | Branch `agent/chatgpt/mem-final-closeout-pr20-2027-01-02`; base `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; updates memory protocol and Arena continuity ledgers only |
+
+Current comparison to main `c7fbb7f`: #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92. All five remain OPEN/unmerged. AF-01..AF-17 remain OPEN.
