@@ -4,7 +4,7 @@ STATE_VERSION: 2.7
 LAST_UPDATED: 2027-01-02
 LAST_UPDATED_FIX02_UTC: 2027-01-02T15:31:42Z..15:31:58Z (historical FIX-02 recheck; see VER-029..VER-033)
 LAST_GITHUB_RECHECK_UTC: 2027-01-02T17:19:54Z (PR #20 merged; verified main HEAD c7fbb7f7e9b09cb97c865d410fe1cde172b5291f)
-STATE_STATUS: PR #16/#17/#19/#20 merged; PR #13 closed unmerged after archival; PR #18 superseded/closed unmerged; PR #2–#6 remain open and unmerged
+STATE_STATUS: PR #16/#17/#19/#20 merged; PR #13 closed unmerged after archival; PR #18 superseded/closed unmerged; PR #21 and #22 open as documentation-only follow-ups; PR #2–#6 remain open and unmerged
 REPOSITORY: najmaldeene0-cloud/OpenAgent-Efficiency
 MAIN_BRANCH: main
 VERIFIED_MAIN_COMMIT: c7fbb7f7e9b09cb97c865d410fe1cde172b5291f
@@ -123,3 +123,5 @@ MEM-001 مدمج في main. الخطوة التالية هي مراجعة محت
 - PR #21: طلب متابعة توثيقي جديد مبني على main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` لتحديث PROJECT_MEMORY_SYSTEM وسجلات السلامة والبيئة والتسليم والحالة بعد PR #20.
 
 | #21 | MEM-FINAL-CLOSEOUT-PR20 | OPEN | agent/chatgpt/mem-final-closeout-pr20-2027-01-02 | c7fbb7f7e9b09cb97c865d410fe1cde172b5291f | f2a7c5a27b64f0176b651188877ee4c7325ed676 (HEAD عند فتح PR) | 10 ملفات ذاكرة/استمرارية فقط؛ 10 commits ahead / 0 behind عند الفتح؛ يحدّث الحالة بعد PR #20؛ لا OD أو منتج؛ CI/product/security/benchmark NOT RUN |
+
+| #22 | AF-07-PLAYBOOK-GATE-ALIGNMENT | OPEN | agent/chatgpt/af07-align-playbook-gates | c7fbb7f7e9b09cb97c865d410fe1cde172b5291f | 45c0d2aad4aa7979e07e8e57898a3059ad16620c | ملف واحد؛ 1 commit ahead / 0 behind عند الفتح؛ يصحح تعريفات V0–V4 في Playbook لتطابق OD-08؛ لا يغلق AF-07 حتى تحديث A1 traceability ومراجعة A5 |
