@@ -50,3 +50,14 @@ PR #4 لا يقتصر على استطلاع A3؛ يحتوي أيضاً وثيق�
 **PR #15 closeout — 2027-01-02T16:38:20Z:** PR #15 MERGED/CLOSED; head `00767b6238b4818797c80c8e3342a1e8a82ade4d`; base `bb83a9336593ff43e9bf80743d44799d9d990a91`; merge/main snapshot `af73e9cacad012cb25cf2c377b1813405a5c7b79`. CI/product checks NOT RUN. The separate integrity-repair branch created after this snapshot is not merged.
 
 **MEM-001-PR15-INTEGRITY-REPAIR / PR #16:** OPEN؛ branch `agent/chatgpt/mem-001-pr15-integrity-repair`؛ base `af73e9cacad012cb25cf2c377b1813405a5c7b79`؛ head عند فتح PR `846d70afc3fc0c2bc4d9b20be3dd6dd66741fd5a`؛ 17 commits / 10 files عند الفتح؛ GitHub أعاد mergeable=true عند إعادة القراءة. لا CI أو اختبارات منتج منفذة؛ الدمج قرار المالك وحده.
+
+
+## تحديث حالة COORD-REVIEW-001 والمهام المفتوحة — 2027-01-02
+
+| Task ID | الوكيل | الفرع | PR | الحالة | الدليل/الملاحظة |
+|---|---|---|---|---|---|
+| COORD-REVIEW-001 | ChatGPT coordinator | agent/chatgpt/coordinator-review-pr2-6-state-sync | #13 | CLOSED / NOT MERGED | تم حفظ نتائج المراجعة الفريدة في reports/reviews/COORD-REVIEW-001-PR2-6-ARCHIVE.md؛ لا إعادة دمج الفرع القديم |
+| MEM-001-PR15-INTEGRITY-REPAIR | ChatGPT coordinator | agent/chatgpt/mem-001-pr15-integrity-repair | #16 | MERGED | squash merge 7648181d01fcb5dca8ed9e86a721534b5eb808c8 |
+| DOC-OD-ALIGN-001 | ChatGPT coordinator | agent/chatgpt/od-01-od-06-doc-alignment | #17 | MERGED | squash merge 3aab4ff655b126aaaa85fda196e6063716ed53d3 |
+
+PR #2–#6 remain OPEN and unmerged. Current main snapshot 3aab4ff: #2 ahead 3/behind 89; #3 3/90; #4 3/89; #5 1/90; #6 2/90. AF-01..AF-17 remain OPEN. These are GitHub graph snapshots, not content or test results.

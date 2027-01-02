@@ -41,3 +41,9 @@
 | 2027-01-02T16:35:59Z | مراجعة ودمج PR #14 لتصحيح حالة MEM-001 بعد الدمج | مراجعة 13 ملفاً وثائقياً؛ لا تغيير في OD أو المنتج؛ دمج squash إلى main بالـSHA `bb83a9336593ff43e9bf80743d44799d9d990a91`؛ لم تُشغّل CI أو اختبارات المنتج | PR #14؛ main `bb83a9336593ff43e9bf80743d44799d9d990a91`؛ VER-047..VER-048؛ EVD-019 |
 
 | 2027-01-02T16:38:20Z | دمج PR #15 وتثبيت سجل ما بعد PR #14 | GitHub يؤكد PR #15 MERGED/CLOSED؛ merge commit ورأس main المتحقق `af73e9cacad012cb25cf2c377b1813405a5c7b79`. كشفت المراجعة اللاحقة أن ملفات الحالة لم تُحدّث إلى هذا الرأس وأن بعض نصوص PR #14 بقيت بصيغة حية قديمة؛ بدأ إصلاح وثائقي مستقل على فرع `agent/chatgpt/mem-001-pr15-integrity-repair` دون كتابة على main. | PR #15؛ VER-049..VER-050؛ الإصلاح الحالي لم يُدمج بعد |
+
+
+| 2027-01-02T17:06Z | دمج PR #16 لإصلاح سجلات MEM-001 | squash merge؛ main عند `7648181d01fcb5dca8ed9e86a721534b5eb808c8`; وثائقي فقط؛ CI/product NOT RUN | PR #16؛ VER-053 |
+| 2027-01-02T17:15Z | دمج PR #17 لمواءمة وثائق Stage 1 | squash merge؛ main عند `3aab4ff655b126aaaa85fda196e6063716ed53d3`; خمسة ملفات وثائقية؛ OD لم تتغير؛ CI/product NOT RUN | PR #17؛ VER-054 |
+| 2027-01-02T17:16Z | حفظ مراجعة COORD-REVIEW-001 وإغلاق PR #13 | حفظ نتائج المراجعة الفريدة في سجل مستقل؛ إغلاق PR #13 دون دمج بسبب التباعد؛ لا rebase ولا تعديل فروع Arena | PR #13؛ reports/reviews/COORD-REVIEW-001-PR2-6-ARCHIVE.md؛ VER-055 |
+| 2027-01-02T17:16Z | تحديث لقطة main بعد #17 | main HEAD `3aab4ff655b126aaaa85fda196e6063716ed53d3`; PR #2–#6 ما زالت OPEN ومتباعدة 89–90 commits خلف main | GitHub compare؛ EVD-023 |
