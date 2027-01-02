@@ -68,3 +68,6 @@ Use sequential EVD-NNN. Each Arena completion report must cite evidence IDs and 
 | EVD-024 | دمج PR #17 لمواءمة وثائق Stage 1 | GITHUB_PR / GITHUB_COMMIT | PR #17 MERGED؛ merge/main `3aab4ff655b126aaaa85fda196e6063716ed53d3`; five docs | يثبت الدمج والملفات؛ لا CI/build/product/security/benchmark. | PASS |
 | EVD-025 | أرشفة COORD-REVIEW-001 وإغلاق PR #13 | GITHUB_PR / GITHUB_FILE | PR #13 CLOSED NOT MERGED؛ archive file `reports/reviews/COORD-REVIEW-001-PR2-6-ARCHIVE.md` on branch `agent/chatgpt/coord-pr13-closeout-2027-01-02` | يثبت وجود سجل محفوظ على فرع متابعة؛ لا يصبح ذاكرة main معتمدة قبل دمج PR المتابعة. | PASS |
 | EVD-026 | مقارنة PR #2–#6 بعد PR #17 | GITHUB_COMPARE | main `3aab4ff655b126aaaa85fda196e6063716ed53d3`; #2 3/89؛ #3 3/90؛ #4 3/89؛ #5 1/90؛ #6 2/90 | Graph metadata only؛ لا تقييم محتوى أو mergeability. | PASS |
+
+
+| EVD-027 | دمج PR #19 واعتماد أرشيف COORD-REVIEW-001 | GITHUB_PR / GITHUB_COMMIT / GITHUB_FILE | PR #19 MERGED؛ main `17911592147a3b01a31bc9e2a8369a01a617d6cb`; archive `reports/reviews/COORD-REVIEW-001-PR2-6-ARCHIVE.md` | يثبت merge وحفظ السجل في main؛ لا CI أو product tests أو Arena runtime. | PASS |
