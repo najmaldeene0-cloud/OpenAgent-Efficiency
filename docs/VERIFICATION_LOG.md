@@ -73,3 +73,11 @@
 - الروابط PASS (35+6، 0 مكسور)؛ SHAs المُدعاة PASS مع بقاء FAIL التاريخي VER-024 محفوظاً للرمز التالف المقتبس كخطأ سابق (VER-031)؛ CI NOT RUN (VER-033).
 - E9: فجوة ترقيم في تقرير التدقيق الأول فقط؛ لا خطأ تاسعاً مُثبتاً ولا بنداً مخترعاً (VER-023 مصححاً).
 - هوية مدققي MEM-001-AUDIT واستقلاليتهم: UNKNOWN/NOT VERIFIED (REV-007/REV-008)؛ لا يُدعى خلاف ذلك في أي نتيجة جديدة أعلاه.
+
+
+| VER-042 | V0 | تحقق ما بعد الدمج من رأس main وحالة PRs #8–#11 | PASS | GitHub live check during 2027-01-02 session: main `407ba26594c3076cb26c7d7087b5cd65825550fd`; PR #8/#9/#10/#11 report merged; merge sequence PR #10→PR #8 branch, PR #8→main, PR #11 state correction; PR #9 merged via ancestor history. Remote state only. |
+| VER-043 | V0 | مقارنة رؤوس PR #2–#6 مع main الحالي | PASS | GitHub compare against main `407ba26594c3076cb26c7d7087b5cd65825550fd`: #2 ahead 3/behind 76; #3 3/77; #4 3/76; #5 1/77; #6 2/77. All PRs #2–#6 remain OPEN. This is graph metadata, not a content review. |
+| VER-044 | V0 | تصحيح حالة اعتماد الذاكرة وفحص روابط ملفات PR #14 | PASS | PR #14 عند HEAD `089c70f19316051b39de91ffd13e60784a9b2d76` وقت الإنشاء؛ 13 ملفاً متغيراً؛ فُحصت 30 وصلة Markdown داخلية عبر الملفات الـ13، 0 مكسور؛ مقارنة الفرع مع main: ahead 18 / behind 0؛ لا تغيير على OWNER-DECISIONS.md أو كود المنتج. أُعيدت حالة PR بعد الإنشاء إلى `mergeable_state=clean`. |
+| VER-045 | V1–V4 | CI والبناء واختبارات المنتج والأمن التنفيذي وBenchmark | NOT RUN | لم تُشغّل في مهمة تصحيح الذاكرة الوثائقية؛ لا يُدعى أي نجاح. |
+
+| VER-046 | V0 | الحالة الحية النهائية لطلب PR #14 بعد تحديث سجلاته | PASS | GitHub API: PR #14 OPEN; head `1eaec56711d4349d570c9e5ba47a2bf196c6e2d4`; base main `407ba26594c3076cb26c7d7087b5cd65825550fd`; 23 commits / 13 files; `mergeable_state=unknown` وقت الفحص؛ check_runs=0 وstatuses=0. لا يُستنتج وجود فشل دمج أو نجاح CI. |

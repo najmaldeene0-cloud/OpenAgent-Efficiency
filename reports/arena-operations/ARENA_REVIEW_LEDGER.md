@@ -1,6 +1,6 @@
 # سجل المراجعات — OpenAgent-Efficiency
 
-**الحالة:** مقترح ضمن PR #8؛ لا يغيّر صلاحيات المالك أو قرارات OD.
+**الحالة:** معتمد في `main` بعد دمج PR #8؛ لا يغيّر صلاحيات المالك أو قرارات OD.
 **الغرض:** فصل عمل المنفّذ عن المراجع، وحفظ نتائج المراجعة والاعتراضات وأدلة إغلاقها.
 
 ## القواعد
@@ -51,3 +51,6 @@
 | REV-009 | 2027-01-02T15:47:52.722Z | PR #9 / MEM-001-AUDIT-FINAL-RECHECK | ChatGPT coordinator (same coordinator identity as MEM-001 author; this is a self-check, not an independent review) | 1ebebb88d02d20f23e3b8d8b7485ce68515429c1 | V0 documentation and GitHub metadata recheck | Confirmed PR #9 OPEN, base PR #8, 2 commits / 14 files, main unchanged; found stale final SHA references in task/report/environment records and missing PR #9 row in PROJECT_STATE; corrected in follow-up commit. AF-01..AF-17 remain OPEN; CI/product NOT RUN | CORRECTIONS APPLIED — owner review pending; independence NOT CLAIMED |
 
 | REV-010 | 2027-01-02T15:49:53.753Z | PR #10 / MEM-001-AUDIT-FINAL-RECHECK | ChatGPT coordinator (same identity as MEM-001 author; self-check, not independent) | c5ae8d27844f80e44fe39f0040fa047bc17111ec (HEAD at PR #10 creation; base PR #8 at 26335fa788db2b6c99bd01c0e5cc4a4046305e28) | V0 documentation/GitHub state recheck | Consolidated PR #9's two commits plus final metadata corrections; PR #10 targets PR #8 branch directly; 3 commits / 14 files; ahead 66 / behind 0 vs main; PR #9 superseded; AF-01..AF-17 remain OPEN; CI/product NOT RUN | READY FOR OWNER REVIEW — no independent review claim; merge decision owner-only |
+
+
+| REV-011 | 2027-01-02 | MEM-001-POST-MERGE-HARDENING | ChatGPT coordinator (self-check; not independent) | main `407ba26594c3076cb26c7d7087b5cd65825550fd` plus review branch `agent/chatgpt/mem-001-post-merge-hardening` | V0 post-merge status/continuity review | Detected stale pre-merge labels in memory protocol, README, checklist and Arena ledgers; corrections made on isolated branch. PR #2–#6 remain OPEN; AF-01..AF-17 remain OPEN. CI/product NOT RUN. | SELF-CHECK ONLY — ready for owner review; no independent review claim |

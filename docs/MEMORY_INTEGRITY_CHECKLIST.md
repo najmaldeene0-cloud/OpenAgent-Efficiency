@@ -1,6 +1,5 @@
 # قائمة سلامة ذاكرة المشروع — OpenAgent-Efficiency
-
-**الحالة:** مقترحة ضمن PR #8؛ لا تُعد فحصاً منفذاً إلا عند تسجيل نتيجة مؤرخة.
+**الحالة:** معتمدة في `main` بعد دمج PR #8. لا يُعد أي فحص منفذاً إلا عند تسجيل نتيجة مؤرخة ونطاق ودليل.
 **الغرض:** منع تلف سجلات المشروع أو انقطاع الروابط أو تضارب الحالة بين الوثائق وGitHub.
 
 ## فحوص بداية الجلسة
@@ -47,3 +46,8 @@
 | MEMCHK-004 | 2027-01-02T15:47:52.722Z | Final GitHub recheck after FIX-02: PR #8/PR #9/main, all PR #9 changed files and link references | PASS | PR #9 head 1ebebb88d02d20f23e3b8d8b7485ce68515429c1; 2 commits / 14 files; PR #8 head 26335fa788db2b6c99bd01c0e5cc4a4046305e28; main f5b970991e9315a332b594ce5303e451f5f93236; 35 Markdown links + 6 bare URLs in the 27-file PR #8 scope, 0 broken references in the checked paths | Documentation/GitHub scope only; CI, product build/tests, Arena runtime and local worktree NOT VERIFIED/NOT RUN |
 
 | MEMCHK-005 | 2027-01-02T15:50:09.125Z | Consolidated PR #10 state, 14-file scope, branch/base relation and recorded status vocabulary | PASS | PR #10 OPEN at head c5ae8d27844f80e44fe39f0040fa047bc17111ec when opened; base PR #8 head 26335fa788db2b6c99bd01c0e5cc4a4046305e28; compare main→PR10 ahead 66 / behind 0; no main or OD file in PR10 diff | Documentation/GitHub only; CI/product tests/local Arena runtime NOT RUN or NOT VERIFIED |
+
+
+| MEMCHK-006 | 2027-01-02 | Post-merge session-resumption and live GitHub state check; main HEAD 407ba26594c3076cb26c7d7087b5cd65825550fd | PASS | Read project handoff/instruction files; fetched current main state, memory protocol, AGENTS, owner decisions and relevant Arena ledgers; verified PR #8–#11 merged and PR #2–#6 open; compared PR #2–#6 heads to current main. Corrected stale pre-merge labels on isolated branch. | Focused status/continuity check only; final PR diff/link audit pending; CI/product tests NOT RUN; Arena runtime and prior local worktrees NOT VERIFIED |
+
+| MEMCHK-007 | 2027-01-02 | Final PR #14 remote state after documentation updates | PASS | PR #14 OPEN at head `1eaec56711d4349d570c9e5ba47a2bf196c6e2d4`; 23 commits / 13 files; no CI/check runs or commit statuses returned; link check remains 30/30 with 0 broken (no new links added after link check). | GitHub/documentation scope only; mergeability UNKNOWN; no product tests; Arena runtime/worktrees NOT VERIFIED |

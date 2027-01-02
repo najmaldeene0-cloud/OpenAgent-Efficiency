@@ -1,6 +1,6 @@
 # فهرس أدلة المشروع وArena
 
-**الحالة:** مقترح ضمن PR #8.
+**الحالة:** معتمد في `main` بعد دمج PR #8.
 **الغرض:** ربط كل ادعاء مؤثر بمصدر قابل للفحص، ومنع الخلط بين وصف الإنجاز ودليله.
 
 ## أنواع الأدلة
@@ -45,3 +45,11 @@ Use sequential EVD-NNN. Each Arena completion report must cite evidence IDs and 
 | EVD-013 | Final GitHub recheck and record-consistency correction after FIX-02 | GITHUB_PR / GITHUB_FILE | PR #9 head 1ebebb88d02d20f23e3b8d8b7485ce68515429c1; 2 commits / 14 files; PR #8 head 26335fa788db2b6c99bd01c0e5cc4a4046305e28; main f5b970991e9315a332b594ce5303e451f5f93236; VER-034..VER-037 | Remote GitHub state and document content only; local Arena runtime/worktree NOT VERIFIED; CI/product tests NOT RUN | PASS |
 
 | EVD-014 | Consolidated final review PR targeting PR #8 | GITHUB_PR / GITHUB_COMMIT | 2027-01-02T15:49:53.753Z; PR #10 head c5ae8d27844f80e44fe39f0040fa047bc17111ec; base PR #8 head 26335fa788db2b6c99bd01c0e5cc4a4046305e28; 3 commits / 14 files; main f5b970991e9315a332b594ce5303e451f5f93236; VER-038..VER-039 | Consolidated branch contains PR #9 changes; PR #9 is superseded; CI/product tests NOT RUN; no merge performed | PASS |
+
+
+| EVD-015 | Current main and MEM-001 merge sequence | GITHUB_COMMIT / GITHUB_PR | main HEAD `407ba26594c3076cb26c7d7087b5cd65825550fd`; PR #8 merge `cdc62a99a0f3a35ffd65fcd578f19c02a0c3a936`; PR #10 merge `c83faffd7d906f67bace5a6b6743c2c46ddf33f9`; PR #11 merge `482304712d2b9455e3be839a453900f61ae17497`; GitHub reports PR #8–#11 merged | Proves remote merge and current main ref only; not CI, product tests, Arena runtime or worktree state | PASS |
+| EVD-016 | Live divergence of PR #2–#6 from current main | GITHUB_COMPARE / GITHUB_PR | Compared each live head to main `407ba26594c3076cb26c7d7087b5cd65825550fd`: #2 3/76; #3 3/77; #4 3/76; #5 1/77; #6 2/77 (ahead/behind); all five PRs OPEN | Git graph comparison only; does not assess content quality or mergeability | PASS |
+
+| EVD-017 | PR #14 post-merge hardening diff | GITHUB_PR / GITHUB_COMPARE / LINK_CHECK | PR #14 created from main 407ba26594c3076cb26c7d7087b5cd65825550fd; head 089c70f19316051b39de91ffd13e60784a9b2d76 at creation; 13 changed files; compare ahead 18 / behind 0; 30 internal Markdown links checked, 0 broken; PR API reports mergeable_state=clean | Documentation/GitHub scope only; CI/product/Arena runtime not verified | PASS |
+
+| EVD-018 | Latest PR #14 remote head and CI status check | GITHUB_PR / COMMAND_RESULT | PR #14 OPEN at `1eaec56711d4349d570c9e5ba47a2bf196c6e2d4`, 23 commits / 13 files; `mergeable_state=unknown`; check_runs total_count=0; statuses total_count=0 | Does not establish conflict or mergeability; GitHub recalculation pending; no CI result exists | PASS |

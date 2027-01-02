@@ -73,7 +73,7 @@ The project continuity records are maintained in Git:
 
 ## Arena operations and agent continuity
 
-The five Arena roles A1–A5 are tracked separately from session IDs and actual branch names:
+The five Arena roles A1–A5 are tracked separately from session IDs and actual branch names. The records preserve historical branch/PR evidence; they do not prove that any Arena runtime is currently alive:
 - [Arena registry](reports/arena-operations/ARENA_REGISTRY.md)
 - [Task ledger](reports/arena-operations/ARENA_TASK_LEDGER.md)
 - [Activity log](reports/arena-operations/ARENA_ACTIVITY_LOG.md)
@@ -82,7 +82,7 @@ The five Arena roles A1–A5 are tracked separately from session IDs and actual 
 - [Report index](reports/arena-operations/ARENA_REPORT_INDEX.md)
 - [Failures and recoveries](reports/arena-operations/ARENA_FAILURES_AND_RECOVERIES.md)
 
-Read the state and memory protocol before starting work. Verify live GitHub state and owner-approved decisions. At every session close, record material work, failures, fixes, evidence, and next steps. These records are proposed until PR #8 is merged by the owner; no background auto-recording is implied.
+Read the state and memory protocol before starting work. Verify live GitHub state and owner-approved decisions. At every session close, record material work, failures, fixes, evidence, and next steps. The memory records are merged into `main` through PR #8 (with final corrections from PR #10 and post-merge state correction PR #11). No background auto-recording is implied; coordinator/agent reports and explicit Git updates are still required.
 
 
 Additional Arena continuity controls:
