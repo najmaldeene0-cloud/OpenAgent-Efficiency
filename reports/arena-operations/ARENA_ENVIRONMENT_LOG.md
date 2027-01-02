@@ -81,3 +81,21 @@ Arena's current runtime availability cannot be inferred from GitHub. The last ve
 | ENV-017 | ChatGPT coordinator / MEM-COMPLETE corrective audit | NOT APPLICABLE (no Arena session) | GitHub connector-backed review and documentation inspection; no local Arena worktree used | agent/chatgpt/mem-final-closeout-pr20-2027-01-02 and agent/chatgpt/af07-align-playbook-gates | c7fbb7f7e9b09cb97c865d410fe1cde172b5291f | PR #21 HEAD b01b0087e48ca6b8f5fca7d052e6a9041009bf9e; PR #22 HEAD 45c0d2aad4aa7979e07e8e57898a3059ad16620c; PR #23 HEAD ad6827de49779cbba3c2399f044880871d67cc17 | PRs #21–#23 OPEN at audit; PR #23 mergeable=false; formal review endpoints empty | Arena runtime NOT VERIFIED; local git status NOT APPLICABLE / NOT OBSERVED; CI/product/security/benchmark NOT RUN |
 
 | ENV-018 | ChatGPT coordinator / MEM-COMPLETE correction follow-up | NOT APPLICABLE (no Arena session) | GitHub connector only; no local Arena runtime/worktree used | agent/chatgpt/mem-final-closeout-pr20-2027-01-02 | c7fbb7f7e9b09cb97c865d410fe1cde172b5291f | PR #21 c7c979f; PR #22 6dc5a1e; PR #23 ad6827d | All three PRs OPEN; GitHub currently mergeable=true; no formal review submissions/threads | Arena liveness NOT VERIFIED; local git status NOT OBSERVED; CI/product/security/benchmark NOT RUN |
+
+
+## تصحيح لقطة PR #21 وإعادة المزامنة — 2027-01-02 (لقطة ما قبل هذا التصحيح)
+
+**تنبيه تاريخي:** قبل بدء هذا التصحيح الإلحاقي مباشرة، أكد GitHub أن PR #21 عند HEAD `65068adb334ad6d1f06cacbda6650e939a53fbda`، والمقارنة 32 commits ahead / 0 behind، و10 ملفات. كانت بعض سجلات هذا الفرع لا تزال تشير إلى HEAD `c7c979f2e01ccffead6c3eb3591900a6a1ac45cd` و31/0؛ هذا هو التناقض الذي عالجه هذا التصحيح. commits هذا التصحيح نفسه تغيّر HEAD وعدد commits، لذلك **لا تستخدم 65068/32 كرأس حالي بعد هذا التصحيح**؛ خذ الرأس والعدد الحاليين من GitHub metadata بعد اكتمال commits أدناه، مع الاحتفاظ بهذه اللقطة كدليل تاريخي.
+
+- main المرجعي: `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`.
+- PR #21: قبل هذا التصحيح HEAD `65068adb...`, 32/0, 10 files.
+- PR #22: HEAD `6dc5a1e78d784d847a7246fa5300b332018d03d7`, 2/0, one file. Playbook now includes V2 exact-recovery and full OD-08 V4 controls; AF-07 remains OPEN pending A1 traceability and A5 re-review.
+- PR #23: HEAD `6253a7f5ab61ea7d3a840f6a8c613362431e4934`, 3/0, one file. Its errata corrects stale R21/R22 review snapshots and withdraws the categorical GOV-02 violation claim.
+- PR #24: HEAD `09c983632cc83e9c681c3e8928e70ae2e3e59454`, 32/0, four files. Its scope is now disjoint from PR #21; six shared continuity files were restored to base main on PR #24.
+- PR #2–#6 remain OPEN / NOT MERGED; compare ahead/behind: #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92.
+- Formal GitHub review arrays for PR #21–#24 were empty at this recheck. Mergeability is not approval.
+- main combined statuses and push workflow runs were empty. CI, Rust build, Cargo audit, product tests, runtime security, crash/concurrency, V4 benchmark = NOT RUN. Arena runtime/worktree = NOT VERIFIED.
+- **GOV-02 correction:** prior context contains the owner's broad conditional instruction (2027-01-02 17:03:51Z) to review and, if worthwhile, merge, followed by a general instruction to proceed without asking. This is not per-PR named approval, but it makes the earlier categorical statement of no authorization too strong. Correct classification: AUTHORIZATION SCOPE / EVIDENCE AMBIGUITY — NOT A CONFIRMED VIOLATION. No historical merge is reverted or rewritten.
+
+
+| ENV-019 | ChatGPT coordinator / MEM-002 correction | NOT APPLICABLE (no Arena session) | GitHub connector metadata and file reads only; no local worktree/Arena runtime | agent/chatgpt/mem-final-closeout-pr20-2027-01-02 | main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` | Pre-correction PR #21 65068adb / 32/0; PR #22 6dc5a1e / 2/0; PR #23 6253a7f / 3/0; PR #24 09c9836 / 32/0 | Runtime/worktree not verified; CI/build/product/security/benchmark NOT RUN. |
