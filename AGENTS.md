@@ -67,3 +67,12 @@ Stop and report instead of proceeding if:
 - Never rewrite failures as successes, infer unrun tests, or store secrets/raw sensitive data. Use UNKNOWN/NOT VERIFIED when evidence is absent.
 - These records do not override OD-01..OD-10. The owner alone approves merges to main.
 - The protocol is not an automatic background recorder: agents/coordinator must submit a completion report and the records must be updated in Git.
+
+
+## Required Arena prompt, environment, and evidence records
+- Archive every material instruction sent to Arena in reports/arena-operations/ARENA_PROMPT_ARCHIVE.md. Preserve verbatim text only when the source is available; otherwise label it SUMMARY and cite the source. Never reconstruct historical prompts by guessing.
+- Record each Arena session and observed environment in reports/arena-operations/ARENA_ENVIRONMENT_LOG.md. Keep role, task, session ID, environment, branch, base/head SHAs, local git status, push state, PR state, and runtime liveness separate.
+- A GitHub PR or pushed branch does not prove that an Arena process is currently running or that its local worktree is clean. Runtime state must be NOT VERIFIED unless a live environment signal and timestamp are supplied.
+- Require the report at reports/arena-operations/templates/ARENA_SESSION_REPORT.md at every session handoff, including failures and blocked work.
+- Link material claims to reports/arena-operations/ARENA_EVIDENCE_INDEX.md with exact refs and verification boundaries. A report is not independent proof of its own test claims.
+- Never store secrets, credentials, or raw sensitive output in prompts, reports, logs, or evidence records.
