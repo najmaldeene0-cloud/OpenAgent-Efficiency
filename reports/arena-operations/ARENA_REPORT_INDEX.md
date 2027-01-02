@@ -31,3 +31,7 @@
 
 
 | COORD-SYNC-2027-01-02 | ChatGPT coordinator | COORD-SYNC-2027-01-02 | reports/reviews/COORD-SYNC-2027-01-02.md | `agent/chatgpt/project-sync-2027-01-02-r2` / `ff02dedda31702828d791ba6e5af17f56160b8e0` | تقرير مزامنة V0؛ مبني على main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`؛ غير مدمج؛ لا يثبت product tests أو Arena runtime |
+
+
+| COORD-SYNC-2027-01-02-ERRATA | ChatGPT coordinator | COORD-SYNC-2027-01-02 | reports/reviews/COORD-SYNC-2027-01-02.md | PR #24 / branch `agent/chatgpt/project-sync-2027-01-02-r2` | نسخة مصححة بعد PR #21–#23؛ PR #24 scope narrowed إلى 4 ملفات غير متداخلة مع PR #21؛ غير مدمج |
+| REVIEW-PR21-PR22-ERRATA | ChatGPT coordinator | REVIEW-PR21-PR22-CORRECTIVE | reports/reviews/REVIEW-PR21-PR22-CORRECTIVE-2027-01-02.md | PR #23 / branch `agent/chatgpt/review-pr21-pr22-corrections` / commit `6253a7f5ab61ea7d3a840f6a8c613362431e4934` | إضافة errata: PR #21 سجلاته متأخرة عن metadata؛ PR #22 النصي corrected؛ GOV-02 ليس مخالفة مؤكدة؛ غير مدمج |
