@@ -134,3 +134,17 @@ The retrievable prior conversation contains a user/owner instruction at 2027-01-
 - AF-01..AF-17 remain OPEN until finding-specific implementation/document correction, verification and required review are recorded.
 - CI, build, product tests, runtime security, benchmark and Arena runtime remain NOT RUN / NOT VERIFIED.
 
+
+
+## Follow-up errata — MEM-002 closed after PR #21 correction
+
+The prior errata above described R21-01 as partially corrected because PR #21's continuity files still contained the 31/0 snapshot. That statement is now historical and superseded by the following verified update:
+
+- PR #21 appended corrections to all ten allowed continuity files, preserving the older snapshots and recording the pre-correction 32/0 state.
+- PR #21 current HEAD after the correction batch: `358ab505606f3c70a2bd99baddfa4d321fbff13b`; compare 42 ahead / 0 behind; exactly 10 changed files.
+- PR #21 description was amended to this post-batch live metadata. The mismatch is now **MEM-002 RESOLVED — DOCUMENTATION ONLY**.
+- PR #22 remains at HEAD `6dc5a1e78d784d847a7246fa5300b332018d03d7`, 2/0, one file. Its current Playbook includes the full V2/V4 OD-08 controls. AF-07 remains OPEN until A1 traceability and A5 independent review are completed.
+- GOV-02 remains corrected as authorization-scope/evidence ambiguity, not a confirmed violation.
+- This report's earlier 21/31/32 snapshots remain historical evidence; no historical row was deleted or silently rewritten.
+
+No CI, build, product, runtime security, benchmark or Arena runtime test was performed. No PR was merged.
