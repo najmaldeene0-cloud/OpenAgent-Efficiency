@@ -4,7 +4,7 @@ STATE_VERSION: 2.5
 LAST_UPDATED: 2027-01-02
 LAST_UPDATED_FIX02_UTC: 2027-01-02T15:31:42Z..15:31:58Z (historical FIX-02 recheck; see VER-029..VER-033)
 LAST_GITHUB_RECHECK_UTC: 2027-01-02T17:06:10Z (PR #16 merged; verified main HEAD 7648181d01fcb5dca8ed9e86a721534b5eb808c8)
-STATE_STATUS: MERGED — MEM-001 and PR #14/#15/#16 closeout are in main; PR #17 remains open as a documentation-only follow-up awaiting owner review
+STATE_STATUS: MERGED — MEM-001 and PR #14/#15/#16 closeout are in main; PR #17 and PR #18 remain open as documentation-only follow-ups awaiting owner review
 REPOSITORY: najmaldeene0-cloud/OpenAgent-Efficiency
 MAIN_BRANCH: main
 VERIFIED_MAIN_COMMIT: 7648181d01fcb5dca8ed9e86a721534b5eb808c8
@@ -38,6 +38,7 @@ CURRENT_STEP: 0.3 — بعد اعتماد نظام الذاكرة في main، ا
 | #15 | MEM-001-PR15-INTEGRITY-REPAIR | MERGED | agent/chatgpt/mem-001-merge-closeout | bb83a9336593ff43e9bf80743d44799d9d990a91 | 00767b6238b4818797c80c8e3342a1e8a82ade4d | merge commit `af73e9cacad012cb25cf2c377b1813405a5c7b79`; 9 ملفات وثائقية وفق المراجعة السابقة؛ لا CI أو اختبارات منتج مثبتة |
 | #16 | MEM-001-PR15-INTEGRITY-REPAIR | MERGED | agent/chatgpt/mem-001-pr15-integrity-repair | af73e9cacad012cb25cf2c377b1813405a5c7b79 | 3737cb0109830065a92ec3cd54aff6bacbb5eb67 (HEAD عند الدمج) | 10 ملفات وثائقية؛ merge commit `7648181d01fcb5dca8ed9e86a721534b5eb808c8` بتاريخ 2027-01-02T17:06:10Z؛ لا CI أو اختبارات منتج |
 | #17 | DOC-OD-ALIGN-001 | OPEN | agent/chatgpt/od-01-od-06-doc-alignment | af73e9cacad012cb25cf2c377b1813405a5c7b79 | 707af6279aef0573c58ff45305df8a19ee6eed30 | 5 ملفات وثائقية فقط؛ 5 commits ahead / 1 behind بعد دمج PR #16؛ يصحح تعارضات README والرؤية والخارطة والمعمارية ومصفوفة الميزات مع OD المعتمدة؛ لا دمج ولا اختبارات منتج |
+| #18 | MEM-001-PR17-CONTINUITY-CLOSEOUT | OPEN | agent/chatgpt/mem-001-pr17-continuity-closeout | 7648181d01fcb5dca8ed9e86a721534b5eb808c8 | 0df64d0b2537308972c5230ff8af1460089658ac (HEAD عند فتح PR) | 10 ملفات استمرارية فقط؛ 10 commits ahead / 0 behind عند فتح PR؛ يوثق دمج PR #16 وحالة PR #17؛ لا تعديل على OD أو المنتج؛ لا CI أو اختبارات منتج |
 
 ## القرارات والقيود
 OD-01 إلى OD-10 في docs/OWNER-DECISIONS.md معتمدة ولا يغيرها هذا التحديث. لا يبدأ تنفيذ Rust قبل إغلاق بوابات المتطلبات والاعتماديات والخصوصية والتخزين والمحللات وعقد التنفيذ. لا دمج إلا بقرار المالك. لا rebase أو force-push للفروع المتباعدة تلقائياً.
