@@ -35,7 +35,7 @@
 ## سجل فحوص سلامة الذاكرة
 | Check ID | Date | Scope | Result | Evidence | Limitations |
 |---|---|---|---|---|---|
-| MEMCHK-001 | 2027-01-02 | GitHub tree + selected internal links in README and four new Arena files | PASS | PR #8 branch tree; 28 internal links checked, 0 broken | Not a full repository-wide link audit; no local backup integrity test |
+| MEMCHK-001 | 2027-01-02 | GitHub tree + selected internal links in README and four new Arena files | PASS | PR #8 branch tree; 30 internal links checked across 7 files, 0 broken | Not a full repository-wide link audit; no local backup integrity test |
 
 ## حدود مهمة
 - لا توجد عملية خلفية تلقائية تضمن كتابة كل حدث؛ يجب أن يرسل Arena تقرير الجلسة ويحدّث المنسق السجلات.
