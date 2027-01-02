@@ -4,11 +4,12 @@
 |---|---|---|---|---|---|---|---|---|
 | TASK-001 | A1 | المتطلبات + مواصفة Stage 1 + traceability | arena/907d5a0e-openagent-efficiency | #2 | f5b970991e9315a332b594ce5303e451f5f93236 | 96dceebed524e15ee5e365231bf366eb679e1c9a | OPEN; ahead 3 / behind 0 | 3 ملفات: docs/MVP_FOUNDATION_SPEC.md؛ docs/REQUIREMENTS_TRACEABILITY.md؛ reports/discovery/A1-requirements-map.md |
 | TASK-002 | A2 | تدقيق النظام البيئي والاعتماديات والتراخيص | arena/de1684f5-openagent-efficiency | #3 | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | d11303e6bc4286511aae90f9a7809f04cc50f6fd | OPEN; ahead 3 / behind 1 | ملفان: reports/discovery/A2-ecosystem-audit.md؛ reports/foundation/A2-dependency-review.md؛ توصيات فقط، لا اعتماد فعلي |
-| TASK-003 | A3 | استطلاع جاهزية المستودع + وثيقة معمارية Stage 1 | arena/1746d88f-openagent-efficiency | #4 | f5b970991e9315a332b594ce5303e451f5f93236 | 350f97e8de3bbe69ff0c03f828a450431dddc5fe | OPEN; ahead 3 / behind 0 | مخرجان: reports/discovery/A3-implementation-recon.md وreports/foundation/A3-rust-architecture.md؛ PR #4 يجمعهما في فرع واحد، ولا يُفصل أو يُعاد تأسيسه تلقائياً |
+| TASK-003 | A3 | استطلاع جاهزية المستودع + وثيقة معمارية Stage 1 | arena/1746d88f-openagent-efficiency | #4 | f5b970991e9315a332b594ce5303e451f5f93236 | 350f97e8de3bbe69ff0c03f828a450431dddc5fe | OPEN; ahead 3 / behind 0 | مخرجان مع نسب commit صريح (F-04): Exploration ‏reports/discovery/A3-implementation-recon.md في commit ‏beb0036ac30747b02668fe9b183898c1056163ed؛ Architecture ‏reports/foundation/A3-rust-architecture.md في commit ‏350f97e8de3bbe69ff0c03f828a450431dddc5fe؛ PR #4 يجمعهما في فرع واحد، ولا يُفصل أو يُعاد تأسيسه تلقائياً |
 | TASK-004 | A4 | استراتيجية الاختبار والقياس V0–V4 | arena/92b5974a-openagent-efficiency | #5 | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | 2989257c791d437e79a977cf062d1d1921a2d27f | OPEN; ahead 1 / behind 1 | ملف واحد: reports/discovery/A4-test-strategy.md؛ لا اختبارات منتج منفذة |
 | TASK-005 | A5 | مراجعة الأمن والخصوصية V0 | arena/d9e0d6eb-openagent-efficiency | #6 | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | 5d3105e8e985d66e31533d1548ae9d258c457d90 | OPEN; part of PR #6, ahead 2 / behind 1 (vs current main) | reports/discovery/A5-security-review.md؛ مراجعة وثائقية. (حُلّ الـSHA القصير 5d3105e عبر GitHub API في التدقيق المستقل 2027-01-02) |
 | TASK-A5-STAGE1-REVIEW | A5 | مراجعة تأسيس Stage 1 | arena/d9e0d6eb-openagent-efficiency | #6 | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | 65912e2d336b222f1099923ad063adca28852780 | CHANGES REQUESTED (issue comment); PR #6 OPEN | reports/foundation/A5-foundation-review.md؛ 3 BLOCKER و6 HIGH و7 MEDIUM و1 LOW وفق تعليق A5؛ لا formal GitHub review record في endpoint الذي فُحص |
 | MEM-001 | ChatGPT / coordinator | نظام ذاكرة المشروع + سجلات Arena | agent/chatgpt/mem-001-project-memory-system | #8 | f5b970991e9315a332b594ce5303e451f5f93236 | 26335fa788db2b6c99bd01c0e5cc4a4046305e28 (رأس PR #8 عند بدء التدقيق المستقل 2027-01-02؛ القيمة السابقة 5f0e6f6c… تخص فحصاً سابقاً) | OPEN; 63 commits / 27 files at audit start | توثيق مقترح؛ لا دمج؛ تصحيحات التدقيق المستقل في PR تصحيحي على فرع arena/3366af96-openagent-efficiency يستهدف فرع PR #8 |
+| MEM-001-AUDIT (+FIX-02) | UNKNOWN (identity/independence NOT VERIFIED) | تدقيق وتصحيح سجلات PR #8 ومتابعة F-01..F-08 على PR #9 | arena/3366af96-openagent-efficiency | #9 targeting agent/chatgpt/mem-001-project-memory-system | 26335fa788db2b6c99bd01c0e5cc4a4046305e28 | ecf57eb2a7c7cd8c4dd20b0e857c848facd16fdf (PR #9 head at FIX-02 start 2027-01-02T15:31:42Z; FIX-02 final SHA read from GitHub after push) | PR #9 OPEN; AF-01..AF-17 remain OPEN | تسجيل كامل F-06: REV-007/REV-008 في REVIEW_LEDGER؛ EVD-011/EVD-012 في EVIDENCE_INDEX؛ صفا ACTIVITY/HANDOVER؛ VER-022..VER-033 |
 
 ## مصدر المقارنة
 تمت مقارنة رؤوس PR #2–#6 مع main SHA f5b970991e9315a332b594ce5303e451f5f93236 في 2027-01-02:
@@ -18,7 +19,8 @@
 - #5: ahead_by=1, behind_by=1.
 - #6: ahead_by=2, behind_by=1.
 - #7: MERGED في 2027-01-01T19:49:00Z (merge commit f5b970991e9315a332b594ce5303e451f5f93236).
-- #8 (عند بدء التدقيق المستقل): ahead_by=63, behind_by=0 مقابل main الحالي.
+- #8 (عند بدء التدقيق الأول): ahead_by=63, behind_by=0 مقابل main الحالي.
+- #9 (عند بدء FIX-02 ‏2027-01-02T15:31:42Z): head ‏ecf57eb2a7c7cd8c4dd20b0e857c848facd16fdf على base ‏26335fa788db2b6c99bd01c0e5cc4a4046305e28، commit واحد/14 ملفاً قبل FIX-02.
 هذه أعداد مقارنة GitHub عند الفحص، وليست حكماً على صحة المحتوى أو قابلية الدمج.
 
 ## الحقول الإلزامية لكل مهمة جديدة
