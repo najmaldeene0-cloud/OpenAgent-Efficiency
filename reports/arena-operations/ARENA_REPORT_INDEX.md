@@ -17,3 +17,8 @@
 
 ## متطلبات تسجيل أي تقرير جديد
 العنوان والكاتب والمهمة والفرع وcommit SHA الكامل وPR والمسار وتاريخ الإنشاء/التحديث والملخص والأدلة والقيود وحالة المراجعة وما الذي حل محله إن كان superseded.
+
+| Arena Prompt Archive | Coordinator | MEM-001 | reports/arena-operations/ARENA_PROMPT_ARCHIVE.md | #8 / latest branch head | سجل تعليمات؛ التاريخ الحرفي غير مكتمل وموسوم بوضوح |
+| Arena Environment Log | Coordinator | MEM-001 | reports/arena-operations/ARENA_ENVIRONMENT_LOG.md | #8 / latest branch head | سجل جلسات وبيئات؛ runtime الحالي NOT VERIFIED |
+| Arena Session Report Template | Coordinator | MEM-001 | reports/arena-operations/templates/ARENA_SESSION_REPORT.md | #8 / latest branch head | قالب تسليم إلزامي؛ لم يثبت استخدامه بعد |
+| Arena Evidence Index | Coordinator | MEM-001 | reports/arena-operations/ARENA_EVIDENCE_INDEX.md | #8 / latest branch head | فهرس أدلة وحدودها؛ تاريخي/وثائقي |
