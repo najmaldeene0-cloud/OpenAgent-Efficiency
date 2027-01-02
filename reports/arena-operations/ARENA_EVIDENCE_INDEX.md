@@ -124,3 +124,5 @@ Use sequential EVD-NNN. Each Arena completion report must cite evidence IDs and 
 
 
 | EVD-048 | تصحيح فقرة حالة تاريخية غير موسومة بعد دمج PR #21/#25 | GITHUB_FILE / GITHUB_PR | فحص PROJECT_MEMORY_SYSTEM.md على فرع PR #26 كشف فقرة «تحديث الاستئناف بعد MEM-TRACE-001» تقول إن PR #21–#25 كلها مفتوحة، رغم وجود تحديث لاحق موثق لدمج #21/#25. عُدّل عنوان الفقرة إلى لقطة تاريخية قبل الدمج؛ blob قبل التصحيح `a3dfec5a68aece25f36cd58539d99b85279db239`. | يثبت تصحيح وسم فقرة تاريخية واحدة فقط؛ لا يثبت استقلالية المراجعة أو دمج PR #26 أو CI/product/Arena runtime. |
+
+| EVD-049 | توضيح تاريخية ثلاث لقطات إضافية في بروتوكول الذاكرة | GITHUB_FILE | في PROJECT_MEMORY_SYSTEM.md على فرع PR #26، كانت أقسام «معيار الاعتماد والتشغيل» و«MEM-COMPLETE audit update» و«Latest recheck correction» تعرض رؤوساً وحالات PR سابقة دون وسم تاريخي كافٍ؛ وُسمت بأنها حتى PR #20/قبل دمج #21 و#25 ومتجاوزة بالتحديث اللاحق. | يثبت تحسين وضوح التسلسل التاريخي في الملف المحدد؛ لا يثبت استقلالية المراجعة أو دمج PR #26 أو CI/product/Arena runtime. |
