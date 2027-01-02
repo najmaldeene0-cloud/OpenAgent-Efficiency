@@ -39,7 +39,10 @@ PR #4 لا يقتصر على استطلاع A3؛ يحتوي أيضاً وثيق�
 
 
 ## تحديث ما بعد الدمج — 2027-01-02
-| MEM-001-POST-MERGE-HARDENING | ChatGPT coordinator | تصحيح مراجع الحالة القديمة بعد دمج الذاكرة | agent/chatgpt/mem-001-post-merge-hardening | #14 | 407ba26594c3076cb26c7d7087b5cd65825550fd | 089c70f19316051b39de91ffd13e60784a9b2d76 (HEAD at PR creation; refresh live) | READY FOR OWNER REVIEW | 13 ملفات وثائقية؛ 30 رابط Markdown داخلياً فُحصت، 0 مكسور؛ لا تعديل على OD أو المنتج؛ CI/product NOT RUN |
+| MEM-001-POST-MERGE-HARDENING | ChatGPT coordinator | تصحيح مراجع الحالة القديمة بعد دمج الذاكرة | agent/chatgpt/mem-001-post-merge-hardening | #14 | 407ba26594c3076cb26c7d7087b5cd65825550fd | ff6c9418229c5b2a5d64adb6458153300ca2e965 | MERGED via squash; merge/main `bb83a9336593ff43e9bf80743d44799d9d990a91` | 13 ملفات وثائقية؛ 30 رابطاً داخلياً فُحصت في الفحص السابق؛ لا تعديل على OD أو المنتج؛ CI/product NOT RUN |
 
 
 **MEM-001-POST-MERGE-HARDENING live update:** PR #14 remains OPEN at remote HEAD `1eaec56711d4349d570c9e5ba47a2bf196c6e2d4`; 23 commits / 13 files. Current mergeability is UNKNOWN during GitHub recalculation. No CI/check runs or commit statuses were returned.
+
+
+**Closeout update 2027-01-02T16:35:59Z:** PR #14 is MERGED; squash merge and current main HEAD `bb83a9336593ff43e9bf80743d44799d9d990a91`. CI/product checks NOT RUN.
