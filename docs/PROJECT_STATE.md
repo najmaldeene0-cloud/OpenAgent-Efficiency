@@ -1,18 +1,18 @@
 # PROJECT_STATE — OpenAgent-Efficiency
 
-STATE_VERSION: 2.3
+STATE_VERSION: 2.4
 LAST_UPDATED: 2027-01-02
 LAST_UPDATED_FIX02_UTC: 2027-01-02T15:31:42Z..15:31:58Z (historical FIX-02 recheck; see VER-029..VER-033)
-LAST_GITHUB_RECHECK_UTC: 2027-01-02T16:35:59Z (PR #14 merged; main HEAD bb83a9336593ff43e9bf80743d44799d9d990a91)
-STATE_STATUS: MERGED — MEM-001 and post-merge hardening PR #14 are in main
+LAST_GITHUB_RECHECK_UTC: 2027-01-02T16:38:20Z (PR #15 merged; verified main HEAD af73e9cacad012cb25cf2c377b1813405a5c7b79)
+STATE_STATUS: MERGED — MEM-001 and PR #14/#15 closeout are in main; PR #15 integrity corrections are recorded in this snapshot
 REPOSITORY: najmaldeene0-cloud/OpenAgent-Efficiency
 MAIN_BRANCH: main
-VERIFIED_MAIN_COMMIT: bb83a9336593ff43e9bf80743d44799d9d990a91
+VERIFIED_MAIN_COMMIT: af73e9cacad012cb25cf2c377b1813405a5c7b79
 PROJECT_STAGE: مرحلة التأسيس الهندسي — ما قبل التنفيذ البرمجي
 CURRENT_PHASE: المرحلة 0 — الاستلام ومراجعة التكامل الوثائقي
 CURRENT_STEP: 0.3 — بعد اعتماد نظام الذاكرة في main، استكمال مراجعة محتوى PR #2–#6 ومعالجة AF-01..AF-17 بعقود مستقلة قبل أي تنفيذ.
 
-هذه اللقطة محدثة بعد دمج PR #10 في فرع PR #8، ثم دمج PR #8 في main، ثم دمج PR #11 لتحديث الحالة. commit `bb83a9336593ff43e9bf80743d44799d9d990a91` هو رأس main بعد دمج PR #14 بتاريخ 2027-01-02T16:35:59Z.
+هذه اللقطة تسجل آخر رأس main تم التحقق منه عند إعدادها: `af73e9cacad012cb25cf2c377b1813405a5c7b79`، وهو commit دمج PR #15 بتاريخ 2027-01-02T16:38:20Z. أي دمج لاحق يقتضي إعادة التحقق من main وتحديث هذه القيمة في سجل تالٍ؛ لا يمكن لطلب PR مفتوح أن يتنبأ برأس الدمج المستقبلي.
 
 ## ملخص الاستئناف
 المشروع ما زال قبل التنفيذ البرمجي. لا يوجد في خط الأساس المعتمد تطبيق Rust أو Cargo manifest أو اختبارات منتج أو CI أو LICENSE رسمي وفق الاستطلاع الموثق. تقارير A1–A5 ما زالت في PRs مفتوحة وليست جزءاً من main.
@@ -35,6 +35,7 @@ CURRENT_STEP: 0.3 — بعد اعتماد نظام الذاكرة في main، ا
 | #10 | MEM-001-AUDIT-FINAL-RECHECK | MERGED | agent/chatgpt/mem-001-final-review | 26335fa788db2b6c99bd01c0e5cc4a4046305e28 | ea34cf8f2b97b98d13ceb696d14c6f7fc8a0d5e0 | merge commit `c83faffd7d906f67bace5a6b6743c2c46ddf33f9`; 7 commits / 14 files |
 | #11 | توثيق حالة الدمج بعد MEM-001 | MERGED | docs/mem001-post-merge-state | cdc62a99a0f3a35ffd65fcd578f19c02a0c3a936 | b431d7da1090c396aec733e2cbaa5264634b29ea | merge commit `482304712d2b9455e3be839a453900f61ae17497`; state-only correction |
 | #14 | MEM-001-POST-MERGE-HARDENING | MERGED | agent/chatgpt/mem-001-post-merge-hardening | 407ba26594c3076cb26c7d7087b5cd65825550fd | ff6c9418229c5b2a5d64adb6458153300ca2e965 | 13 وثائق؛ squash merge `bb83a9336593ff43e9bf80743d44799d9d990a91` إلى main؛ 83 إضافة و24 حذفاً؛ لا CI/checks أو اختبارات منتج منفذة |
+| #15 | MEM-001-PR15-INTEGRITY-REPAIR | MERGED | agent/chatgpt/mem-001-merge-closeout | bb83a9336593ff43e9bf80743d44799d9d990a91 | 00767b6238b4818797c80c8e3342a1e8a82ade4d | merge commit `af73e9cacad012cb25cf2c377b1813405a5c7b79`; 9 ملفات وثائقية وفق المراجعة السابقة؛ لا CI أو اختبارات منتج مثبتة |
 
 ## القرارات والقيود
 OD-01 إلى OD-10 في docs/OWNER-DECISIONS.md معتمدة ولا يغيرها هذا التحديث. لا يبدأ تنفيذ Rust قبل إغلاق بوابات المتطلبات والاعتماديات والخصوصية والتخزين والمحللات وعقد التنفيذ. لا دمج إلا بقرار المالك. لا rebase أو force-push للفروع المتباعدة تلقائياً.
@@ -68,3 +69,10 @@ MEM-001 مدمج في main. الخطوة التالية هي مراجعة محت
 - GitHub أكد الدمج عبر squash merge؛ merge commit `bb83a9336593ff43e9bf80743d44799d9d990a91`، وأصبح رأس `main` عند SHA نفسه. PR #14 حالته MERGED/CLOSED.
 - لا توجد GitHub Actions runs أو commit statuses لهذا الرأس وقت التحقق؛ CI والبناء واختبارات المنتج والأمن التنفيذي وBenchmark NOT RUN.
 - استمر العمل التالي عند مراجعة محتوى PR #2–#6 ومعالجة AF-01..AF-17 بعقود مستقلة؛ لا rebase أو merge تلقائي.
+
+## إغلاق PR #15 وتصحيح اتساق السجلات — 2027-01-02T16:38:20Z
+- GitHub reports PR #15 MERGED/CLOSED; head branch `agent/chatgpt/mem-001-merge-closeout`, head `00767b6238b4818797c80c8e3342a1e8a82ade4d`, base SHA `bb83a9336593ff43e9bf80743d44799d9d990a91`.
+- Verified merge commit and main HEAD at the recorded check: `af73e9cacad012cb25cf2c377b1813405a5c7b79`.
+- This follow-up corrects the stale main SHA and historical PR #14 wording and adds explicit PR #15 records. It is documentation-only; no OD or product-code change.
+- GitHub Actions push workflow runs for `af73e9c`: 0 returned. Product build/tests, security runtime tests and benchmark remain NOT RUN.
+- The next integrity repair is proposed on a separate branch; this file records the last verified main snapshot, not a predicted future merge SHA.
