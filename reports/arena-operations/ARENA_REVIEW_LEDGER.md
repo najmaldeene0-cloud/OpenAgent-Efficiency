@@ -54,3 +54,12 @@
 
 
 | REV-011 | 2027-01-02 | MEM-001-POST-MERGE-HARDENING | ChatGPT coordinator (self-check; not independent) | main `407ba26594c3076cb26c7d7087b5cd65825550fd` plus review branch `agent/chatgpt/mem-001-post-merge-hardening` | V0 post-merge status/continuity review | Detected stale pre-merge labels in memory protocol, README, checklist and Arena ledgers; corrections made on isolated branch. PR #2–#6 remain OPEN; AF-01..AF-17 remain OPEN. CI/product NOT RUN. | SELF-CHECK ONLY — ready for owner review; no independent review claim |
+
+
+| REV-012 | 2027-01-02 | TASK-001-FOLLOWUP-04 / A1 reconciliation branch | ChatGPT coordinator (same executor; self-check only, not independent) | 2a71b492de758605deb3c5634090146414dfae29 | V0 focused documentary consistency review | Corrected relation labels and U-13 cross-reference; verified ten rows in each of three documents, identical canonical gate sets, 79 local inline links with zero broken, no table pipe-count inconsistencies; source index includes REQ-11/REQ-29. | SELF-CHECK ONLY — not independent A5 review; AF-02 OPEN; owner review/merge decision pending. |
+
+
+| REV-013 | 2027-01-02 | TASK-001-FOLLOWUP-05 / project memory closeout | ChatGPT coordinator (same executor; self-check only, not independent) | main b51d2c319e528867600d1e87615f876406a7e31d plus live PR metadata at the check | V0 GitHub-state and continuity-document review | Found stale PROJECT_STATE assertions that PR #21 and #25 were open; corrected top-level and appended authoritative snapshot. Verified PR #21/#25 merged and PR #22–#24/#2–#6 open/unmerged; appended continuity records. | SELF-CHECK ONLY — no independent review; memory branch not merged; owner review pending. |
+
+
+| REV-014 | 2027-01-02 | PR #29 / TASK-001-FOLLOWUP-05 | ChatGPT coordinator (self-check; not independent) | 863d0782c2e3d541e8fd336ecd218b064a5df9da | V0 metadata and continuity review | PR #29 contains eight allowlisted memory files, targets current main b51d2c3, and REST reports mergeable_state=clean. | READY FOR OWNER REVIEW — no independent review or merge claimed. |

@@ -107,3 +107,11 @@ Latest PR #2–#6 comparisons against main c7fbb7f: #2 3/91; #3 3/92; #4 3/91; #
 
 
 | MEM-TRACE-001 | ChatGPT coordinator | Conversation-to-Arena traceability and exchange status normalization | agent/chatgpt/conversation-arena-traceability-v1 | PR #25 OPEN / NOT MERGED | main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` | corrected head `2345817ffc993ae0cb73049fa0a04e9030e5ddb4` | 6 files; 9 commits ahead / 0 behind at check; added canonical definitions for RESPONSE_REPORTED, CHANGES_REQUESTED_REPORTED, and COMPLETE vs VERIFIED; CI/product/Arena runtime NOT RUN/NOT VERIFIED; mergeability false requires diagnosis before owner review. |
+
+
+## TASK-001 follow-up reconciliation and memory closeout — 2027-01-02
+
+| Task ID | Owner | Branch | Base | Current state | Evidence / next action |
+|---|---|---|---|---|---|
+| TASK-001-FOLLOWUP-04 | ChatGPT coordinator | agent/chatgpt/a1-reconciliation-20270102 | main b51d2c319e528867600d1e87615f876406a7e31d via clean-base integration branch | READY FOR INDEPENDENT REVIEW; no PR; not merged | HEAD 2a71b492de758605deb3c5634090146414dfae29; 12/0; four paths. Focused mapping/link/table checks recorded in VER-076 / EVD-041. A5 re-review required; AF-02 OPEN. |
+| TASK-001-FOLLOWUP-05 | ChatGPT coordinator | agent/chatgpt/a1-reconciliation-memory-20270102 | main b51d2c319e528867600d1e87615f876406a7e31d | PR #29 OPEN / READY FOR OWNER REVIEW; NOT MERGED | PR #29 opening HEAD 863d0782c2e3d541e8fd336ecd218b064a5df9da; eight allowed paths. Subsequent log-only commits are on the same branch; use live GitHub metadata for its current HEAD/compare. PR #24-owned paths excluded; no merge performed. |

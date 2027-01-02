@@ -92,3 +92,19 @@
 | 2027-01-02 | MEM-TRACE-001 status-vocabulary correction and PR state reconciliation | أُعيد فحص main وPR #21–#25؛ أُصلح قاموس حالات التبادلات في فرع PR #25 بإضافة تعريفات RESPONSE_REPORTED وCHANGES_REQUESTED_REPORTED وفصل COMPLETE عن VERIFIED. لقطات PRs محفوظة في PROJECT_STATE وVERIFICATION_LOG؛ PR #25 ما زال OPEN وmergeable=false عند الفحص. | PR #21 / PR #25؛ commits f5663a223e4ed5b5f21370e1228a57f5543b675a و2345817ffc993ae0cb73049fa0a04e9030e5ddb4؛ VER-074؛ EVD-039 |
 
 | 2027-01-02 | تحديث رأس PROJECT_STATE إلى الإصدار 3.0 وتدقيق الروابط الداخلية | مزامنة STATE_STATUS وCURRENT_STEP مع PR #21–#25 المفتوحة، ثم فحص 10 ملفات PR #21 و6 ملفات PR #25 مقابل Git trees الخاصة بها؛ لم تُكتشف روابط ملفات داخلية مكسورة. | PR #21 / PR #25؛ VER-075؛ EVD-040 |
+
+
+## 2027-01-02 — A1/A3 reconciliation correction and memory resynchronization
+
+- GitHub live state was rechecked: main is b51d2c319e528867600d1e87615f876406a7e31d. PR #21 is MERGED (merge commit ab573f376516b028a0b8a1b0124d237717c5f8bb); PR #25 is MERGED and its merge commit is the current main head b51d2c319e528867600d1e87615f876406a7e31d. PR #22–#24 and PR #2–#6 remain OPEN / NOT MERGED at their checked heads.
+- Created the owner-authorized isolated A1 reconciliation branch agent/chatgpt/a1-reconciliation-20270102 from the clean-base A1 integration branch, based on main b51d2c3. Task contract TASK-001-FOLLOWUP-04 is commit 5939eb6b43082f1d0436a7e3952670d863bf85ab.
+- Corrected A1/A3 scope dispositions across MVP_FOUNDATION_SPEC.md, REQUIREMENTS_TRACEABILITY.md and A1-requirements-map.md: no false EQUIVALENT labels remain; A3-U-03 is SPLIT; A3-U-01/U-04/U-05/U-06/U-09/U-10 are SUBSET; A3-U-02/U-08 are PARTIAL; A3-U-07 remains a non-gate sub-question. U-13 is only a test-command cross-reference for A3-U-09, not its primary mapping.
+- Corrected the source reverse index for REQ-11 and REQ-29, clarified the prior Arena branch-history statement, and recorded focused evidence. Current A1 branch head at this record: 2a71b492de758605deb3c5634090146414dfae29; compare to main 12 ahead / 0 behind; exactly four allowed paths; no PR opened or merge performed.
+- Focused checks: ten A3 rows in each of three documents; identical canonical gate sets; 79 relative inline Markdown links checked in those three documents with zero broken; no inconsistent table pipe counts. Repository-wide link check, git diff --check, V1–V4, build/product/security/benchmark tests NOT RUN.
+- Arena execution/runtime was not available or verified; no Arena session is claimed. AF-02 remains OPEN pending independent A5 re-review of the corrected commit. PR #24 owns docs/ISSUES_SOLUTIONS.md and ARENA_INTEGRATION_LOG.md; those paths were intentionally excluded from this task.
+
+
+| 2027-01-02 | TASK-001-FOLLOWUP-05 memory synchronization completed | PROJECT_STATE top-level and appended snapshot now use main b51d2c319e528867600d1e87615f876406a7e31d; PR #21/#25 marked merged; PR #22–#24 and #2–#6 marked open/unmerged at live heads. Memory branch agent/chatgpt/a1-reconciliation-memory-20270102 HEAD f8c45214fe714a40c1c4affce007bb27ac711ad7; 8/0; eight paths; no PR/merge. | VER-077; EVD-042 |
+
+
+| 2027-01-02 | فتح PR #29 لمزامنة ذاكرة المشروع | تم فتح PR #29 من agent/chatgpt/a1-reconciliation-memory-20270102 إلى main؛ HEAD 863d0782c2e3d541e8fd336ecd218b064a5df9da؛ 18/0؛ 8 ملفات. GitHub REST أعاد mergeable_state=clean بعد إعادة القراءة. PR مفتوح وغير مدمج؛ لا موافقة دمج مدعاة. | PR #29؛ TASK-001-FOLLOWUP-05 |

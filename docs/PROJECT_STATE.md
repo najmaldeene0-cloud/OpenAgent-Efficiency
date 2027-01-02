@@ -1,18 +1,18 @@
 # PROJECT_STATE — OpenAgent-Efficiency
 
-STATE_VERSION: 3.1
+STATE_VERSION: 3.2
 LAST_UPDATED: 2027-01-02
 LAST_UPDATED_FIX02_UTC: 2027-01-02T15:31:42Z..15:31:58Z (historical FIX-02 recheck; see VER-029..VER-033)
-LAST_GITHUB_RECHECK_UTC: 2027-01-02T18:07:41Z (live GitHub recheck; main c7fbb7f; PR #21–#25 and #2–#6; see authoritative snapshot appended below)
-STATE_STATUS: PR #16/#17/#19/#20 merged; PR #13/#18 closed unmerged; PR #21–#25 open/unmerged; PR #2–#6 open/unmerged and diverged; AF-01..AF-17 remain open; no product build/tests/CI/runtime security/V4 benchmark executed
+LAST_GITHUB_RECHECK_UTC: NOT PROVIDED BY CONNECTOR (direct live GitHub recheck; main b51d2c3; see latest corrective snapshot appended below)
+STATE_STATUS: PR #16/#17/#19/#20/#21/#25 merged; PR #13/#18 closed unmerged; PR #22–#24 and #29 open/unmerged; PR #2–#6 open/unmerged and diverged; AF-01..AF-17 remain OPEN; product build/tests/CI/runtime security/V4 benchmark NOT RUN
 REPOSITORY: najmaldeene0-cloud/OpenAgent-Efficiency
 MAIN_BRANCH: main
-VERIFIED_MAIN_COMMIT: c7fbb7f7e9b09cb97c865d410fe1cde172b5291f
+VERIFIED_MAIN_COMMIT: b51d2c319e528867600d1e87615f876406a7e31d
 PROJECT_STAGE: مرحلة التأسيس الهندسي — ما قبل التنفيذ البرمجي
 CURRENT_PHASE: المرحلة 0 — الاستلام ومراجعة التكامل الوثائقي
-CURRENT_STEP: 0.9 — مراجعة وتوحيد PR #21–#25 وفق الحالة الحية؛ ثم استكمال معالجة AF-01..AF-17 بعقود وملكية ملفات حصرية، بدءاً بتبعيات A1/A5؛ لا تنفيذ منتج قبل إغلاق بوابات المتطلبات والأمن والاعتماديات.
+CURRENT_STEP: 0.11 — مراجعة مستقلة لفرع A1/A3 reconciliation TASK-001-FOLLOWUP-04 (HEAD 2a71b492)؛ ثم مراجعة PR #22–#24 وحسم AF-01..AF-17 بعقود وملكية ملفات حصرية. لا تنفيذ منتج قبل إغلاق بوابات المتطلبات والأمن والاعتماديات.
 
-الفقرة التالية تاريخية وتصف لقطة PR #15 فقط؛ لم تعد تمثل رأس main الحالي. آخر رأس main تم التحقق منه في هذه المراجعة هو `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` بعد دمج PR #20. أي دمج لاحق يقتضي إعادة التحقق من main وتحديث القيمة في سجل تالٍ.
+الفقرة التالية تاريخية وتصف لقطة PR #15 فقط؛ لم تعد تمثل رأس main الحالي. أحدث رأس main تم التحقق منه في هذه المراجعة هو `b51d2c319e528867600d1e87615f876406a7e31d` بعد دمج PR #25. أي دمج لاحق يقتضي إعادة التحقق من main وتحديث القيمة في سجل تالٍ.
 
 ## ملخص الاستئناف
 المشروع ما زال قبل التنفيذ البرمجي. لا يوجد في خط الأساس المعتمد تطبيق Rust أو Cargo manifest أو اختبارات منتج أو CI أو LICENSE رسمي وفق الاستطلاع الموثق. تقارير A1–A5 ما زالت في PRs مفتوحة وليست جزءاً من main.
@@ -238,3 +238,61 @@ CI/build/product/security/benchmark NOT RUN؛ Arena runtime/local worktrees NOT 
 4. الخطوة التالية: مراجعة PR #21–#25 على رؤوسها الحية؛ معالجة أي تعارضات وملكية الملفات؛ ثم معالجة AF-01..AF-17 بعقود منفصلة وتبعيات واضحة. يجب عدم بدء التنفيذ البرمجي قبل إغلاق البوابات ذات الصلة.
 5. **حدود هذا التحديث:** تم تحديث PROJECT_STATE.md فقط على فرع PR #21 لأنه الملف المملوك لهذا PR. لم يتم الدمج إلى main. لم تُشغّل Arena أو بناء Rust أو اختبارات المنتج أو الأمن التنفيذي أو Benchmark.
 
+
+
+## أحدث لقطة حالة مصححة — 2027-01-02 (إعادة تحقق GitHub مباشرة)
+
+هذه اللقطة تتقدم على جميع لقطات PR الأقدم في هذا الملف. رأس main الحالي وقت التحقق: b51d2c319e528867600d1e87615f876406a7e31d.
+
+### PRs وحالة الفروع
+| PR | الحالة | HEAD | Ahead / Behind مقابل main | الملفات | ملاحظة |
+|---|---|---|---:|---:|---|
+| #2 | OPEN / NOT MERGED | 96dceebed524e15ee5e365231bf366eb679e1c9a | 3 / 93 | 3 | A1 الأصلي؛ متباعد عن main |
+| #3 | OPEN / NOT MERGED | d11303e6bc4286511aae90f9a7809f04cc50f6fd | 3 / 94 | 2 | A2؛ متباعد عن main |
+| #4 | OPEN / NOT MERGED | 350f97e8de3bbe69ff0c03f828a450431dddc5fe | 3 / 93 | 2 | A3؛ متباعد عن main |
+| #5 | OPEN / NOT MERGED | 2989257c791d437e79a977cf062d1d1921a2d27f | 1 / 94 | 1 | A4؛ متباعد عن main |
+| #6 | OPEN / NOT MERGED | 65912e2d336b222f1099923ad063adca28852780 | 2 / 94 | 2 | A5؛ متباعد عن main |
+| #21 | MERGED | 6c770173971dc341d7e679be923b6ec1d7aa52bf | — | 10 | merge commit ab573f376516b028a0b8a1b0124d237717c5f8bb |
+| #22 | OPEN / NOT MERGED | 6dc5a1e78d784d847a7246fa5300b332018d03d7 | 2 / 2 | 1 | mergeable=true لا يعني موافقة أو اعتماداً |
+| #23 | OPEN / NOT MERGED | c662c5d8ecb31314aea9b1e916122037f4869a0b | 4 / 2 | 1 | تقرير مراجعة منسق؛ ليس مراجعة مستقلة |
+| #24 | OPEN / NOT MERGED | aa911d2da2207c34764986691e52c6c342ca27d4 | 38 / 2 | 4 | يملك docs/ISSUES_SOLUTIONS.md وARENA_INTEGRATION_LOG.md؛ لا تكتب فيهما من مهمة أخرى |
+| #25 | MERGED | deb560107fa9b59cf3c74422d2f275573f71c928 | — | 6 | merge commit هو رأس main b51d2c319e528867600d1e87615f876406a7e31d |
+| #29 | OPEN / NOT MERGED | 863d0782c2e3d541e8fd336ecd218b064a5df9da (opening HEAD) | — | 8 | Memory closeout; subsequent log-only commits on same branch; check live metadata for current HEAD; no merge |
+
+### فرع تصحيح A1/A3
+- TASK-001-FOLLOWUP-04: agent/chatgpt/a1-reconciliation-20270102.
+- HEAD: 2a71b492de758605deb3c5634090146414dfae29.
+- Base: main b51d2c319e528867600d1e87615f876406a7e31d؛ compare 12 ahead / 0 behind.
+- النطاق: TASKS/TASK-001-FOLLOWUP-04-a1-reconciliation.md وdocs/MVP_FOUNDATION_SPEC.md وdocs/REQUIREMENTS_TRACEABILITY.md وreports/discovery/A1-requirements-map.md فقط.
+- لا PR مفتوح لهذا الفرع، ولا دمج. التغييرات مقترحة وغير مقبولة في main حتى مراجعة مستقلة وقرار المالك.
+- فحوص مركزة: 10 mapping rows في كل وثيقة، تطابق مجموعات gate IDs، 79 رابطاً داخلياً في الوثائق الثلاث دون كسر، و0 اختلافات في عدد أعمدة جداول Markdown. لم يُعد فحص جميع روابط المستودع؛ git diff --check وV1–V4 NOT RUN.
+
+### البوابات والاختبارات
+- AF-01..AF-17 ما زالت OPEN؛ AF-02 خصوصاً لا تُغلق قبل مراجعة A5 مستقلة على commit التصحيح ودليلها.
+- PR #21 و#25 مدمجان؛ PR #22–#24 مفتوحة وغير مدمجة؛ PR #2–#6 مفتوحة ومتباعدة عن main.
+- Rust build، Cargo tests، product/integration tests، CI، runtime security، V4 benchmark = NOT RUN.
+- Arena runtime/session liveness = NOT VERIFIED. لم تُنفّذ هذه المهمة داخل Arena ولم يُدّعَ ذلك.
+
+### حدود هذه اللقطة
+- تم التحقق من PR metadata وbranch comparisons مباشرة من GitHub؛ لا يُستنتج من mergeability أن PR تمت مراجعته أو اعتماده.
+- PR #24 يملك مساري ISSUES_SOLUTIONS وARENA_INTEGRATION_LOG؛ لم يتم تعديلهما.
+- لا دمج أو إغلاق PR أو تعديل main في مهمة المزامنة الحالية.
+
+
+### إغلاق مزامنة الذاكرة — 2027-01-02
+- TASK-001-FOLLOWUP-05 على الفرع agent/chatgpt/a1-reconciliation-memory-20270102؛ HEAD f8c45214fe714a40c1c4affce007bb27ac711ad7؛ مبني على main b51d2c319e528867600d1e87615f876406a7e31d؛ compare 8 ahead / 0 behind؛ ثمانية مسارات مسموحة فقط؛ لا PR ولا دمج.
+- تم تصحيح top-level PROJECT_STATE وإضافة سجل محدث لحالة PR #21/#25 المدمجين وPR #22–#24 و#2–#6 المفتوحة، وإلحاق أحداث المهمة والأدلة والتحقق والمراجعة في السجلات المحددة.
+- لم يُعدل docs/ISSUES_SOLUTIONS.md أو ARENA_INTEGRATION_LOG.md لأن PR #24 يملكهما. AF-01..AF-17 تبقى OPEN؛ AF-02 بانتظار مراجعة A5 مستقلة. Arena runtime NOT VERIFIED.
+
+
+
+### لقطة إغلاق فرع مزامنة الذاكرة — 2027-01-02
+- آخر قراءة قبل إلحاق سجل الإغلاق: branch head 4c69bdb2dfdea8b2b6a6f642b454338f935bc73b؛ compare مع main = 15 ahead / 0 behind؛ المسارات الثمانية هي نفسها في عقد TASK-001-FOLLOWUP-05.
+- أضيف VER-077 وEVD-042 وREV-013؛ هذه سجلات تحقق/أدلة ومراجعة ذاتية فقط، وليست مراجعة مستقلة أو موافقة دمج.
+- لا يزال فرع الذاكرة منفصلاً وغير مدمج؛ لا تُعامل محتوياته كحالة main معتمدة حتى قرار المالك.
+
+
+### PR #29 — مزامنة الذاكرة بعد دمج PR #21 و#25
+- PR #29 مفتوح وغير مدمج: https://github.com/najmaldeene0-cloud/OpenAgent-Efficiency/pull/29.
+- الفرع agent/chatgpt/a1-reconciliation-memory-20270102؛ HEAD عند فتح PR 863d0782c2e3d541e8fd336ecd218b064a5df9da؛ base main b51d2c319e528867600d1e87615f876406a7e31d؛ 18 ahead / 0 behind؛ ثمانية ملفات.
+- استعلام GitHub REST المباشر بعد الاستجابة الأولية أكد mergeable=true وmergeable_state=clean. لم يتم الدمج؛ القرار للمالك.
