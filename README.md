@@ -59,3 +59,17 @@ The intended project license is Apache-2.0, subject to adding the official licen
 ## Contributing
 
 The project is in discovery. Please open an issue before proposing large implementation changes.
+
+
+## Project memory and continuity
+
+The project continuity records are maintained in Git:
+- [Current project state](docs/PROJECT_STATE.md)
+- [Project history](docs/PROJECT_HISTORY.md)
+- [Decision log](docs/DECISION_LOG.md)
+- [Issues and solutions](docs/ISSUES_SOLUTIONS.md)
+- [Execution plan](docs/EXECUTION_PLAN.md)
+- [Verification log](docs/VERIFICATION_LOG.md)
+- [Project memory protocol](docs/PROJECT_MEMORY_SYSTEM.md)
+
+Read the state and memory protocol before starting work. Verify the live repository state and owner-approved decisions; conversational summaries are not authoritative.
