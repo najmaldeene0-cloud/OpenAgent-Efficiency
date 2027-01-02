@@ -1,8 +1,8 @@
 # OpenAgent Efficiency
 
-**Open-source AI resource optimization and local task execution engine.**
+**Open-source, local-first AI workflow resource-optimization engine.**
 
-OpenAgent Efficiency (working name) is a local-first project exploring how to reduce the total cost and unnecessary work involved in AI-assisted tasks without silently sacrificing correctness, traceability, privacy, or user control.
+OpenAgent Efficiency (working name) explores how to reduce unnecessary computation, repeated context, and oversized tool-output transfer in AI-assisted workflows without silently sacrificing correctness, traceability, privacy, or user control.
 
 ## Project status
 
@@ -12,24 +12,38 @@ OpenAgent Efficiency (working name) is a local-first project exploring how to re
 ## Goals
 
 - Reduce redundant context, repeated file reads, and unnecessary tool-output transfer.
-- Keep original tool outputs available and retrieve details on demand.
+- Keep the redacted representation and its source references available for targeted retrieval.
+- Preserve unredacted original bytes only for explicitly opted-in scopes in a local encrypted vault, after the required security and lifecycle controls are specified and implemented.
 - Prefer deterministic local operations when they are sufficient.
-- Support optional local and external model providers through replaceable interfaces.
-- Require explicit approval for sensitive actions.
+- Keep the Stage 1 core offline, local-only, and independent of model-provider services.
 - Measure total task cost, latency, and quality—not just shortened text.
 - Remain usable without a paid AI API for core local functions.
 
 ## Non-goals for the first milestone
 
 - Building a general-purpose autonomous agent.
-- Replacing existing coding assistants.
+- Executing arbitrary shell commands, processes, or external actions.
+- Sending captured content, summaries, diagnostics, or telemetry to external services.
+- Provider integrations, remote synchronization, or a cloud service.
 - Guaranteeing a fixed token or cost reduction.
 - Running large local models on every device.
-- Shipping a cloud service or requiring a central server.
 
-## Initial MVP
+## Stage 1 MVP boundary
 
-A small local engine that captures tool output, stores the full original, creates a structured and reversible summary, and supports targeted retrieval. It will be tested first with deterministic fixtures and then with real development tasks.
+The approved MVP is Stage 1 only: a Rust, local-first standalone CLI, with Linux as the first validated target. Its intended core lifecycle is:
+
+1. Capture tool output and the minimum required metadata.
+2. Detect and redact likely secrets before persistence. Detection and redaction are imperfect and must not be described as a guarantee.
+3. Persist the redacted representation by default using local storage.
+4. Preserve original bytes only when the user explicitly opts in for a defined scope and the local encrypted-vault, key-handling, access, retention, and deletion requirements are met.
+5. Process supported formats deterministically, create traceable summaries, and retrieve bounded source ranges.
+6. Fail closed when safe processing or retrieval cannot be established; never bypass redaction by silently falling back to unredacted content.
+
+Stage 1 does not execute commands or processes, access external networks, send telemetry, integrate model providers, or synchronize remotely. Exact-recovery behavior is not available for content that was not explicitly opted in and safely stored in the encrypted vault.
+
+## Later phases
+
+CLI integrations beyond the standalone Stage 1 core, model adapters, provider routing, and platform expansion are later-phase work. They are not part of the approved Stage 1 MVP and require their applicable design, privacy, security, and owner-approval gates.
 
 ## Planned documents
 
@@ -45,12 +59,13 @@ A small local engine that captures tool output, stores the full original, create
 
 ## Principles
 
-1. Preserve originals; summaries must be traceable and recoverable.
-2. Optimize only when evidence shows it is safe and useful.
-3. Never confuse fewer visible characters with lower total model cost.
-4. Keep provider credentials out of logs and source control.
-5. Make network use and sensitive actions explicit.
-6. Report test evidence honestly.
+1. Redacted output is the default persisted representation; raw preservation is a narrowly scoped, explicit opt-in through a local encrypted vault.
+2. Secret detection and redaction are imperfect; never claim that they guarantee removal of every secret.
+3. Summaries must be traceable to stored source ranges. Traceability does not imply byte-for-byte recovery of unredacted input.
+4. Optimize only when evidence shows it is safe and useful.
+5. Never confuse fewer visible characters with lower total model cost.
+6. Stage 1 has no command/process execution, outbound network traffic, provider integration, telemetry, or remote sync.
+7. Report test evidence honestly; do not claim implementation or validation from specifications alone.
 
 ## License
 
@@ -71,6 +86,8 @@ The project continuity records are maintained in Git:
 - [Verification log](docs/VERIFICATION_LOG.md)
 - [Project memory protocol](docs/PROJECT_MEMORY_SYSTEM.md)
 
+Read the state and memory protocol before starting work. Verify live GitHub state and owner-approved decisions. At every session close, record material work, failures, fixes, evidence, and next steps. The continuity system is maintained through explicit reports and Git updates; no background auto-recording is implied. Open PRs are proposals, not accepted project state.
+
 ## Arena operations and agent continuity
 
 The five Arena roles A1–A5 are tracked separately from session IDs and actual branch names. The records preserve historical branch/PR evidence; they do not prove that any Arena runtime is currently alive:
@@ -82,16 +99,13 @@ The five Arena roles A1–A5 are tracked separately from session IDs and actual 
 - [Report index](reports/arena-operations/ARENA_REPORT_INDEX.md)
 - [Failures and recoveries](reports/arena-operations/ARENA_FAILURES_AND_RECOVERIES.md)
 
-Read the state and memory protocol before starting work. Verify live GitHub state and owner-approved decisions. At every session close, record material work, failures, fixes, evidence, and next steps. The memory records are merged into `main` through PR #8 (with final corrections from PR #10 and post-merge state correction PR #11). No background auto-recording is implied; coordinator/agent reports and explicit Git updates are still required.
-
-
 Additional Arena continuity controls:
 - [Arena prompt archive](reports/arena-operations/ARENA_PROMPT_ARCHIVE.md)
 - [Arena environment and session log](reports/arena-operations/ARENA_ENVIRONMENT_LOG.md)
 - [Required Arena session report template](reports/arena-operations/templates/ARENA_SESSION_REPORT.md)
 - [Evidence index](reports/arena-operations/ARENA_EVIDENCE_INDEX.md)
 
-
 ## Integrity and independent review
+
 - [Memory integrity checklist](docs/MEMORY_INTEGRITY_CHECKLIST.md)
 - [Arena independent review ledger](reports/arena-operations/ARENA_REVIEW_LEDGER.md)
