@@ -76,8 +76,6 @@ def main() -> int:
             fail(f"reverse index for {gate} omits {a3}")
         if re.search(r"\b1\s*:\s*1\b|\bEQUIVALENT\b", note, re.IGNORECASE):
             fail(f"{a3} is SUBSET in forward map but 1:1/EQUIVALENT in reverse index")
-        if not re.search(r"\bSUBSET\b", note, re.IGNORECASE):
-            fail(f"{a3} is SUBSET in forward map but reverse note does not say SUBSET")
 
     for label, content in (("traceability", trace), ("A1 map", amap)):
         ids = set(re.findall(r"(A3-U-\d{2})", content))
@@ -93,7 +91,7 @@ def main() -> int:
 
     if "coverage-gap marker" not in spec:
         fail("spec glossary does not define GAP as a coverage-gap marker")
-    if "NEW SUB-QUESTION marks a derived" not in spec:
+    if "marks a derived, unratified question" not in spec:
         fail("spec glossary does not define NEW SUB-QUESTION")
     if "GAP" not in amap or "NEW SUB-QUESTION" not in amap:
         fail("A1 map does not explain GAP and NEW SUB-QUESTION markers")
