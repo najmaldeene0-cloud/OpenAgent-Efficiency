@@ -315,20 +315,22 @@ These correspond to OWNER-DECISIONS.md §3 ("Implementation gates and deferred d
 | R5 | A1 gates are never renumbered. Splitting or superseding a gate requires a new owner-approved ID with an explicit `supersedes` reference (OD-10). Reserving new top-level IDs (`U-16`…) is an owner decision and is **not** done here. |
 | R6 | The two registers are related, not merged. An A3 item may map to one gate, to part of one, to several, or to none. The rows below carry a disposition, never a resolution. |
 
+**Disposition vocabulary:** `EQUIVALENT` means both scopes match in both directions; `SUBSET` means the A3 item is narrower than the canonical A1 gate; `PARTIAL` means the A3 item overlaps only part of one or more A1 gates; `SPLIT` means one A3 item decomposes across multiple canonical A1 gates; `RELATED` means thematic relation without scope equivalence; `NONE` means no mapping. A cross-reference to another gate does not change the primary disposition.
+
 #### 8.1.2 A3 → A1 crosswalk (disposition only)
 
 | A3 ID | A3's item (A3 §2.3, read at `350f97e8`) | Canonical A1 ID | Disposition | What the owner still has to freeze |
 |---|---|---|---|---|
-| `A3-U-01` | Vault encryption details and key lifecycle (algorithm/layout, generation, storage, derivation, rotation, key loss) | `U-04` | EQUIVALENT | `U-04` crypto and key lifecycle (owner + security review); `U-03` opt-in boundary remains separately open |
-| `A3-U-02` | Exact capture/redaction semantics: pattern categories, false-positive/negative behaviour, opt-in scope, mandatory limitation wording | `U-02`, partly `U-03` | EQUIVALENT + PARTIAL | one approved security spec covering `U-02`; A3's opt-in-scope clause is `U-03`, not `U-02` |
-| `A3-U-03` | Operational storage values: Linux file/directory permissions, default retention, payload/input size limits, range limits, detailed orphan-reconciliation behaviour | `U-08` + `U-06` + `U-07` (range limits) + `U-12` | SPLIT (1→4) | four separate freezes, one contract row per canonical gate |
-| `A3-U-04` | Guaranteed deterministic parser allowlist | `U-05` | EQUIVALENT | `U-05` allowlist and grammars |
-| `A3-U-05` | Summary schema, range unit/encoding (byte vs line), exact fallback condition | `U-07` | EQUIVALENT (A1 is wider: adds fallback record format and trigger taxonomy) | `U-07` once |
-| `A3-U-06` | How the CLI obtains input: stdin only, or stdin + a user-named file | `U-09` | SUBSET (fully inside `U-09`, which already names stdin/file input mode) | `U-09` as a whole |
+| `A3-U-01` | Vault encryption details and key lifecycle (algorithm/layout, generation, storage, derivation, rotation, key loss) | `U-04` | SUBSET | A3 covers crypto and key lifecycle but not the full narrow-access-control scope of `U-04`; `U-03` opt-in boundary remains separate |
+| `A3-U-02` | Exact capture/redaction semantics: pattern categories, false-positive/negative behaviour, opt-in scope, mandatory limitation wording | `U-02` (partial) + `U-03` (opt-in scope only) | PARTIAL | A3 overlaps parts of two gates; it does not fully cover the full `U-02` pattern/marker/metadata scope or the `U-03` consent boundary |
+| `A3-U-03` | Operational storage values: Linux file/directory permissions, default retention, payload/input size limits, range limits, detailed orphan-reconciliation behaviour | `U-08` + `U-06` + `U-07` (range limits only) + `U-12` | SPLIT (1→4) | one A3 item decomposes across four gates; A3 covers only the range-limit portion of `U-07` |
+| `A3-U-04` | Guaranteed deterministic parser allowlist | `U-05` | SUBSET | A3 names the allowlist but not the exact grammars required by `U-05` |
+| `A3-U-05` | Summary schema, range unit/encoding (byte vs line), exact fallback condition | `U-07` | SUBSET | A3 omits the full fallback-trigger taxonomy and fallback-record format in `U-07` |
+| `A3-U-06` | How the CLI obtains input: stdin only, or stdin + a user-named file | `U-09` | SUBSET | input-source choice is narrower than the full CLI syntax, flags, output encoding and exit-code scope of `U-09` |
 | `A3-U-07` | Whether the summary is persisted or recomputed per request, and where | `U-07.a` — **no §8 gate** covers persistence | GAP → sub-item | ratify whether `U-07.a` folds into `U-07` or is promoted to its own ID; not decided here |
 | `A3-U-08` | Timestamp precision/source, and representation of the working-directory identifier | `U-11`; the timestamp half is `U-11.a` (**no §8 gate**) | PARTIAL + GAP → sub-item | working-directory minimization is `U-11`; timestamp precision/source is not enumerated in §8 and needs ratification |
-| `A3-U-09` | Crate/binary names, Rust edition, chosen dependency names | `U-10` (its A3 §8 use for "exact test commands" also reaches `U-13`) | SUBSET, with one cross-over | `U-10`; the test-command half is `U-13` under A4 ownership |
-| `A3-U-10` | CLI output shape (text/JSON), exit codes, user-facing error map | `U-09` | SUBSET | `U-09` once |
+| `A3-U-09` | Crate/binary names, Rust edition, chosen dependency names | `U-10` (primary); A3 §8/§9 test-command references also point to `U-13` | SUBSET (primary) + cross-reference only | primary scope is narrower than `U-10`; the test-command reference is not part of A3-U-09's primary scope and remains under A4-owned `U-13` |
+| `A3-U-10` | CLI output shape (text/JSON), exit codes, user-facing error map | `U-09` | SUBSET | output/error details are narrower than the full CLI syntax and input-mode scope of `U-09` |
 
 #### 8.1.3 A1 → A3 reverse index
 
@@ -341,12 +343,12 @@ These correspond to OWNER-DECISIONS.md §3 ("Implementation gates and deferred d
 | `U-05` | `A3-U-04` | 1:1 |
 | `U-06` | `A3-U-03` (part) | A3 folds size limits into a storage-values item |
 | `U-07` | `A3-U-05`, `A3-U-03` (part), new `U-07.a` | A3 splits range limits out and adds persistence |
-| `U-08` | `A3-U-03` (part) | 1:1 inside a split item |
+| `U-08` | `A3-U-03` (part) | part of the `A3-U-03` → four-gate SPLIT |
 | `U-09` | `A3-U-06`, `A3-U-10` | many-to-one: two A3 items, one A1 gate |
 | `U-10` | `A3-U-09` | A3 narrower than A1 (no module layout, trait signatures or pinned build commands) |
 | `U-11` | `A3-U-08` (part), new `U-11.a` | the timestamp half has no §8 gate |
 | `U-12` | `A3-U-03` (part) | A3 folds orphan reconciliation into storage values |
-| `U-13` | **none** | A1-only: test runner, fixtures, V1–V3 commands (A4 ownership) |
+| `U-13` | `A3-U-09` (A3 §8/§9 test-command cross-reference only) | Test runner, fixtures and V1–V3 commands remain A1/A4-owned; this cross-reference is not A3-U-09's primary mapping. |
 | `U-14` | **none** | A1-only: V4 corpus and thresholds (deferred by OD-08) |
 | `U-15` | **none** | A1-only: PR #2 separation and the repository-history record. Its *diagnosis* is contested by `AF-10`; that dispute is out of scope here and is not restated as fact. |
 
@@ -358,7 +360,7 @@ Reading a bare A3 `U-nn` as a §8 gate silently freezes the wrong decision. Thes
 |---|---|---|---|---|
 | §9 stop conditions | `U-04` | parser allowlist | `U-05` | vault crypto (`U-04`) treated as frozen while the parser list is not |
 | §9 stop conditions | `U-09` | crate/edition/dependency names | `U-10` | CLI surface (`U-09`) treated as frozen while the toolchain is not |
-| §8, §9 | `U-09` | exact test commands / fixture identity | `U-10` + `U-13` | test-command ownership (`U-13`, A4) silently reassigned |
+| §8, §9 | `U-09` | exact test commands / fixture identity | `U-10` (primary A3-U-09 scope) + `U-13` (test-command cross-reference only) | test-command ownership (`U-13`, A4) must not be inferred from A3-U-09's primary dependency mapping |
 | §5.4, §6.1, §6.2, §6.3 | `U-03` | permissions, retention, limits, orphan behaviour | `U-08`/`U-06`/`U-12` | opt-in boundary (`U-03`) treated as frozen |
 | §5.1, §6.6 | `U-08` | timestamps / working-directory id | `U-11` | permission bits and retention (`U-08`) treated as frozen |
 | §5.2, §6.1, §9 | `U-02` | redaction semantics **and** opt-in scope | `U-02` + `U-03` | `U-03` treated as covered by `U-02` |
@@ -501,4 +503,4 @@ This subsection verifies **only** the identifier reconciliation added on 2027-01
 - The disposition labels and confidence ratings in §8.1.2 and map §11.2 are **semantic judgements from reading both documents**; no mechanical proof of equivalence exists, so an independent reviewer must confirm them.
 - `AF-02` remains `OPEN`. A PR was **not** opened and nothing was merged, by owner instruction: this branch's base predates four files now on `main` (`docs/CONVERSATION_ARENA_TRACEABILITY.md`, `reports/arena-operations/ARENA_EXCHANGE_LEDGER.md`, `reports/arena-operations/CONVERSATION_EVENT_LEDGER.md`, `reports/arena-operations/templates/ARENA_EXCHANGE_RECORD.md`), so a PR opened now would show unrelated removals. Review is deferred until the base is realigned.
 - Untouched by this addendum: `reports/foundation/A3-rust-architecture.md`, `reports/discovery/A3-implementation-recon.md`, `docs/OWNER-DECISIONS.md`, `docs/ISSUES_SOLUTIONS.md`, `main`, and every PR (#2, #4 included).
-- **Update 2027-01-02 — TASK-001-FOLLOWUP-03 (safe base realignment):** the base gap described in the previous bullet is now closed. `main` at `b51d2c319e528867600d1e87615f876406a7e31d` was merged into this branch **non-destructively** in merge commit `21c4bbe51bf44cfd95f36a845554b51b6a5b5d25`; the four conversation/Arena memory paths named above are present on this branch and byte-identical to `main`. The reconciliation content of §8.1 was carried forward unchanged (blob-identical to `c64aede`). Nothing was rebased, force-pushed, merged into `main`, or opened as a PR, and `AF-02` is still `OPEN`.
+- **Historical clarification — TASK-001-FOLLOWUP-03:** an earlier Arena-session report recorded merge commit `21c4bbe51bf44cfd95f36a845554b51b6a5b5d25` on the separate branch `arena/080dbb56-openagent-efficiency`. That history does **not** belong to this integration branch. GitHub comparison confirms this branch is based directly on `main` at `b51d2c319e528867600d1e87615f876406a7e31d`; comparison against `21c4bbe51bf44cfd95f36a845554b51b6a5b25` is `diverged` (5 ahead / 5 behind), so the merge commit is not in this branch's ancestry. The earlier whole-file byte-identity assertion is not relied upon here; no whole-file identity is asserted. No rebase, force-push, merge to `main`, or PR creation is performed by this task; `AF-02` remains `OPEN`.
