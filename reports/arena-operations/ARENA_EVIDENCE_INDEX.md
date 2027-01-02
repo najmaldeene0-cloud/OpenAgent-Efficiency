@@ -113,3 +113,6 @@ Use sequential EVD-NNN. Each Arena completion report must cite evidence IDs and 
 
 
 | EVD-042 | TASK-001-FOLLOWUP-05 project memory closeout | GITHUB_REF / GITHUB_PR / GITHUB_COMPARE / GITHUB_FILE | main b51d2c319e528867600d1e87615f876406a7e31d; PR #21 merged (ab573f376516b028a0b8a1b0124d237717c5f8bb); PR #25 merged (b51d2c319e528867600d1e87615f876406a7e31d); PR #22–#24 and #2–#6 open/unmerged. PROJECT_STATE, PROJECT_HISTORY, VERIFICATION_LOG, ARENA_ACTIVITY_LOG, ARENA_TASK_LEDGER, ARENA_EVIDENCE_INDEX and ARENA_REVIEW_LEDGER updated on isolated memory branch. | Memory branch remains unmerged; task is documentation-only; no Arena runtime, build, CI, product/security/benchmark test, PR creation or merge is claimed. PR #24-owned paths excluded. |
+
+
+| EVD-043 | PR #29 memory synchronization submission | GITHUB_PR / GITHUB_COMPARE / GITHUB_REST | PR #29 OPEN / NOT MERGED; base b51d2c319e528867600d1e87615f876406a7e31d; head 863d0782c2e3d541e8fd336ecd218b064a5df9da; 18/0; 8 files; mergeable=true, mergeable_state=clean on direct REST recheck. | Mergeability is not approval; no merge or runtime/build/test claim. Owner review required. |
