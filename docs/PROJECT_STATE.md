@@ -1,13 +1,13 @@
 # PROJECT_STATE — OpenAgent-Efficiency
 
-STATE_VERSION: 2.3
+STATE_VERSION: 2.4
 LAST_UPDATED: 2027-01-02
 LAST_UPDATED_FIX02_UTC: 2027-01-02T15:31:42Z..15:31:58Z (historical FIX-02 recheck; see VER-029..VER-033)
-LAST_GITHUB_RECHECK_UTC: 2027-01-02T16:35:59Z (PR #14 merged; main HEAD bb83a9336593ff43e9bf80743d44799d9d990a91)
+LAST_GITHUB_RECHECK_UTC: 2027-01-02T16:38:49.459Z (main verified after PR #15 merge; HEAD af73e9cacad012cb25cf2c377b1813405a5c7b79)
 STATE_STATUS: MERGED — MEM-001 and post-merge hardening PR #14 are in main
 REPOSITORY: najmaldeene0-cloud/OpenAgent-Efficiency
 MAIN_BRANCH: main
-VERIFIED_MAIN_COMMIT: bb83a9336593ff43e9bf80743d44799d9d990a91
+VERIFIED_MAIN_COMMIT: af73e9cacad012cb25cf2c377b1813405a5c7b79
 PROJECT_STAGE: مرحلة التأسيس الهندسي — ما قبل التنفيذ البرمجي
 CURRENT_PHASE: المرحلة 0 — الاستلام ومراجعة التكامل الوثائقي
 CURRENT_STEP: 0.3 — بعد اعتماد نظام الذاكرة في main، استكمال مراجعة محتوى PR #2–#6 ومعالجة AF-01..AF-17 بعقود مستقلة قبل أي تنفيذ.
@@ -22,11 +22,11 @@ CURRENT_STEP: 0.3 — بعد اعتماد نظام الذاكرة في main، ا
 ## حالة PRs الحية — فحص 2027-01-02
 | PR | المهمة | الحالة | الفرع | Base SHA | HEAD SHA | ملاحظات |
 |---|---|---|---|---|---|---|
-| #2 | A1 TASK-001 | OPEN | arena/907d5a0e-openagent-efficiency | f5b970991e9315a332b594ce5303e451f5f93236 | 96dceebed524e15ee5e365231bf366eb679e1c9a | 3 ملفات؛ ahead 3 / behind 76 مقابل main الحالي |
-| #3 | A2 TASK-002 | OPEN | arena/de1684f5-openagent-efficiency | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | d11303e6bc4286511aae90f9a7809f04cc50f6fd | ملفان؛ ahead 3 / behind 77 مقابل main الحالي؛ توصيات اعتماديات فقط |
-| #4 | A3 TASK-003 | OPEN | arena/1746d88f-openagent-efficiency | f5b970991e9315a332b594ce5303e451f5f93236 | 350f97e8de3bbe69ff0c03f828a450431dddc5fe | ملفان؛ استطلاع (Exploration) commit ‏beb0036ac30747b02668fe9b183898c1056163ed + معمارية (Architecture) commit ‏350f97e8de3bbe69ff0c03f828a450431dddc5fe؛ ahead 3 / behind 76 مقابل main الحالي |
-| #5 | A4 TASK-004 | OPEN | arena/92b5974a-openagent-efficiency | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | 2989257c791d437e79a977cf062d1d1921a2d27f | ملف واحد؛ ahead 1 / behind 77 مقابل main الحالي |
-| #6 | A5 TASK-005 + مراجعة Stage 1 | OPEN | arena/d9e0d6eb-openagent-efficiency | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | 65912e2d336b222f1099923ad063adca28852780 | ملفان؛ ahead 2 / behind 77 مقابل main الحالي؛ تعليق A5 يطلب تغييرات |
+| #2 | A1 TASK-001 | OPEN | arena/907d5a0e-openagent-efficiency | f5b970991e9315a332b594ce5303e451f5f93236 | 96dceebed524e15ee5e365231bf366eb679e1c9a | 3 ملفات؛ ahead 3 / behind 87 مقابل main الحالي |
+| #3 | A2 TASK-002 | OPEN | arena/de1684f5-openagent-efficiency | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | d11303e6bc4286511aae90f9a7809f04cc50f6fd | ملفان؛ ahead 3 / behind 88 مقابل main الحالي؛ توصيات اعتماديات فقط |
+| #4 | A3 TASK-003 | OPEN | arena/1746d88f-openagent-efficiency | f5b970991e9315a332b594ce5303e451f5f93236 | 350f97e8de3bbe69ff0c03f828a450431dddc5fe | ملفان؛ استطلاع (Exploration) commit ‏beb0036ac30747b02668fe9b183898c1056163ed + معمارية (Architecture) commit ‏350f97e8de3bbe69ff0c03f828a450431dddc5fe؛ ahead 3 / behind 87 مقابل main الحالي |
+| #5 | A4 TASK-004 | OPEN | arena/92b5974a-openagent-efficiency | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | 2989257c791d437e79a977cf062d1d1921a2d27f | ملف واحد؛ ahead 1 / behind 88 مقابل main الحالي |
+| #6 | A5 TASK-005 + مراجعة Stage 1 | OPEN | arena/d9e0d6eb-openagent-efficiency | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | 65912e2d336b222f1099923ad063adca28852780 | ملفان؛ ahead 2 / behind 88 مقابل main الحالي؛ تعليق A5 يطلب تغييرات |
 | #7 | قرارات المالك | MERGED | docs/owner-decisions-phase2 | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | bf1968d6716af3b12a45ceca62803ea816880e67 | OD-01..OD-10؛ merge commit f5b970991e9315a332b594ce5303e451f5f93236 في 2027-01-01T19:49:00Z؛ main عند f5b9709 |
 | #8 | MEM-001 + Arena operations | MERGED | agent/chatgpt/mem-001-project-memory-system | f5b970991e9315a332b594ce5303e451f5f93236 | c83faffd7d906f67bace5a6b6743c2c46ddf33f9 | merge commit `cdc62a99a0f3a35ffd65fcd578f19c02a0c3a936`; includes PR #10 corrections |
 
@@ -34,7 +34,8 @@ CURRENT_STEP: 0.3 — بعد اعتماد نظام الذاكرة في main، ا
 
 | #10 | MEM-001-AUDIT-FINAL-RECHECK | MERGED | agent/chatgpt/mem-001-final-review | 26335fa788db2b6c99bd01c0e5cc4a4046305e28 | ea34cf8f2b97b98d13ceb696d14c6f7fc8a0d5e0 | merge commit `c83faffd7d906f67bace5a6b6743c2c46ddf33f9`; 7 commits / 14 files |
 | #11 | توثيق حالة الدمج بعد MEM-001 | MERGED | docs/mem001-post-merge-state | cdc62a99a0f3a35ffd65fcd578f19c02a0c3a936 | b431d7da1090c396aec733e2cbaa5264634b29ea | merge commit `482304712d2b9455e3be839a453900f61ae17497`; state-only correction |
-| #14 | MEM-001-POST-MERGE-HARDENING | MERGED | agent/chatgpt/mem-001-post-merge-hardening | 407ba26594c3076cb26c7d7087b5cd65825550fd | ff6c9418229c5b2a5d64adb6458153300ca2e965 | 13 وثائق؛ squash merge `bb83a9336593ff43e9bf80743d44799d9d990a91` إلى main؛ 83 إضافة و24 حذفاً؛ لا CI/checks أو اختبارات منتج منفذة |
+| #14 | MEM-001-POST-MERGE-HARDENING | MERGED | agent/chatgpt/mem-001-post-merge-hardening | 407ba26594c3076cb26c7d7087b5cd65825550fd | ff6c9418229c5b2a5d64adb6458153300ca2e965 | squash merge `bb83a9336593ff43e9bf80743d44799d9d990a91`; 13 وثيقة؛ CI/product NOT RUN |
+| #15 | MEM-001-MERGE-CLOSEOUT | MERGED | agent/chatgpt/mem-001-merge-closeout | bb83a9336593ff43e9bf80743d44799d9d990a91 | 00767b6238b4818797c80c8e3342a1e8a82ade4d | merge commit `af73e9cacad012cb25cf2c377b1813405a5c7b79`; state/protocol/ledgers synchronized |
 
 ## القرارات والقيود
 OD-01 إلى OD-10 في docs/OWNER-DECISIONS.md معتمدة ولا يغيرها هذا التحديث. لا يبدأ تنفيذ Rust قبل إغلاق بوابات المتطلبات والاعتماديات والخصوصية والتخزين والمحللات وعقد التنفيذ. لا دمج إلا بقرار المالك. لا rebase أو force-push للفروع المتباعدة تلقائياً.
@@ -45,7 +46,7 @@ OD-01 إلى OD-10 في docs/OWNER-DECISIONS.md معتمدة ولا يغيرها
 3. مراجعة قرار A5 REQUEST CHANGES: 3 BLOCKER و6 HIGH و7 MEDIUM و1 LOW، ومعالجة كل finding بعقد مستقل وملكية ملفات صريحة قبل التنفيذ.
 4. حسم A4-mvp-test-plan.md بعقد مستقل؛ لا تنشئه من دون عقد وallowlist.
 5. لا توجد اختبارات منتج أو بناء Rust منفذ في هذه المرحلة.
-6. فروع PR #2–#6 متباعدة عن main الحالي (behind 76–77 وفق مقارنة الرؤوس الحية بتاريخ هذه المراجعة). لا تنفذ rebase أو merge تلقائياً؛ يلزم فحص محتوى كل PR وعقد تكامل وقرار المالك.
+6. فروع PR #2–#6 متباعدة عن main الحالي (behind 87–88 وفق مقارنة الرؤوس الحية بتاريخ 2027-01-02T16:38:49.459Z). لا تنفذ rebase أو merge تلقائياً؛ يلزم فحص محتوى كل PR وعقد تكامل وقرار المالك.
 7. (أُنجز تدقيق سجلات الـ27 ملفاً وأُعيد فحصه في FIX-02 — لا يبقى خطوة تالية) اكتمل فحص الروابط الشامل وفحص الاتساق/المراجع (VER-022 تاريخي + VER-029..VER-033 جديد بتوقيت 2027-01-02T15:31:42Z..15:31:58Z)؛ بقيت أخطاء A5 السبعة عشر (AF-01..AF-17) مفتوحة دون معالجة مثبتة، وتحتاج قرار المالك وعقوداً مستقلة.
 
 ## نتيجة التدقيق التصحيحي
@@ -60,7 +61,7 @@ OD-01 إلى OD-10 في docs/OWNER-DECISIONS.md معتمدة ولا يغيرها
 MEM-001 مدمج في main. الخطوة التالية هي مراجعة محتوى PR #2–#6 ومتابعة AF-01..AF-17 بعقود مستقلة، دون اعتبار أي finding مغلقاً قبل دليل.
 
 ## حالة الذاكرة
-تم دمج PR #10 أولاً في فرع PR #8 (merge commit `c83faffd7d906f67bace5a6b6743c2c46ddf33f9`)، ثم دمج PR #8 في main (merge commit `cdc62a99a0f3a35ffd65fcd578f19c02a0c3a936`). PR #9 أصبح MERGED عبر وصول تاريخه إلى main ضمن PR #8، ولم ينفذ له دمج منفصل. أصبح نظام ذاكرة MEM-001 معتمداً في main. لا يعني ذلك إغلاق AF-01..AF-17 أو تنفيذ CI/اختبارات المنتج.
+تم دمج PR #10 أولاً في فرع PR #8 (merge commit `c83faffd7d906f67bace5a6b6743c2c46ddf33f9`)، ثم دمج PR #8 في main (merge commit `cdc62a99a0f3a35ffd65fcd578f19c02a0c3a936`). PR #9 أصبح MERGED عبر وصول تاريخه إلى main ضمن PR #8، ولم ينفذ له دمج منفصل. أصبح نظام ذاكرة MEM-001 معتمداً في main. لا يعني ذلك إغلاق AF-01..AF-17 أو تنفيذ CI/اختبارات المنتج. تم دمج PR #15 لتسجيل إغلاق PR #14 وتحديث السجلات.
 
 
 ## إغلاق PR #14 — 2027-01-02T16:35:59Z
@@ -68,3 +69,10 @@ MEM-001 مدمج في main. الخطوة التالية هي مراجعة محت
 - GitHub أكد الدمج عبر squash merge؛ merge commit `bb83a9336593ff43e9bf80743d44799d9d990a91`، وأصبح رأس `main` عند SHA نفسه. PR #14 حالته MERGED/CLOSED.
 - لا توجد GitHub Actions runs أو commit statuses لهذا الرأس وقت التحقق؛ CI والبناء واختبارات المنتج والأمن التنفيذي وBenchmark NOT RUN.
 - استمر العمل التالي عند مراجعة محتوى PR #2–#6 ومعالجة AF-01..AF-17 بعقود مستقلة؛ لا rebase أو merge تلقائي.
+
+
+## إغلاق PR #15 وتحقق جاهزية الذاكرة — 2027-01-02T16:38:49.459Z
+- PR #15 MERGED؛ merge commit/main HEAD `af73e9cacad012cb25cf2c377b1813405a5c7b79`.
+- أُعيدت مقارنة PR #2–#6 مع main: #2 3/87؛ #3 3/88؛ #4 3/87؛ #5 1/88؛ #6 2/88 (ahead/behind). هذه أرقام graph وليست مراجعة محتوى.
+- لا تزال PR #13 مفتوحة ومراجعتها/قابليتها للدمج غير محسومة؛ لا تُدمج تلقائياً.
+- MEM-001 معتمد ومهيأ كإجراء يدوي موثق؛ لا يوجد تسجيل خلفي آلي أو إثبات لحيوية جلسات Arena.
