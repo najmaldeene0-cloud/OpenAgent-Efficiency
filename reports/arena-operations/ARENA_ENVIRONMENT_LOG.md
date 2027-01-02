@@ -99,3 +99,6 @@ Arena's current runtime availability cannot be inferred from GitHub. The last ve
 
 
 | ENV-019 | ChatGPT coordinator / MEM-002 correction | NOT APPLICABLE (no Arena session) | GitHub connector metadata and file reads only; no local worktree/Arena runtime | agent/chatgpt/mem-final-closeout-pr20-2027-01-02 | main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` | Pre-correction PR #21 65068adb / 32/0; PR #22 6dc5a1e / 2/0; PR #23 6253a7f / 3/0; PR #24 09c9836 / 32/0 | Runtime/worktree not verified; CI/build/product/security/benchmark NOT RUN. |
+
+
+| ENV-020 | ChatGPT coordinator / MEM-TRACE-001 state reconciliation | NOT APPLICABLE (no Arena session) | GitHub connector file/PR metadata only; no Arena process or local worktree used | PR #21 branch `agent/chatgpt/mem-final-closeout-pr20-2027-01-02` | main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` | PR #21 pre-update HEAD `358ab505606f3c70a2bd99baddfa4d321fbff13b`; PR #25 corrected HEAD `2345817ffc993ae0cb73049fa0a04e9030e5ddb4` | Arena runtime NOT VERIFIED; no local worktree observed; CI/product tests NOT RUN. |
