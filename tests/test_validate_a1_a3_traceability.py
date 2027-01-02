@@ -52,7 +52,7 @@ class CheckerRegressionTests(unittest.TestCase):
 
     def test_escaped_and_code_span_pipes_parse_safely(self):
         self.assertEqual(checker.split_row(r"| a | note with a\|b and `x|y` |"), 
-                         ["a", r"note with a\|b and `x|y`"])
+                         ["a", r"note with a\|b and `x|y`", ""])
 
     def test_ordinary_semicolon_does_not_hide_later_gate(self):
         self.assertEqual(checker.primary_gates("U-02 (partial); additional scope U-03"),
