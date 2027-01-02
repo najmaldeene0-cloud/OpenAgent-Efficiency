@@ -102,3 +102,45 @@
 
 | VER-057 | V0 | التحقق من دمج PR #19 | PASS | GitHub يؤكد PR #19 MERGED/CLOSED؛ merge commit/main snapshot `17911592147a3b01a31bc9e2a8369a01a617d6cb`. | يثبت الدمج فقط؛ لا CI أو product build/tests أو runtime security أو benchmark. |
 | VER-058 | V0 | إعادة مقارنة PR #2–#6 بعد PR #19 | PASS | #2 3/90؛ #3 3/91؛ #4 3/90؛ #5 1/91؛ #6 2/91 (ahead/behind) مقابل main `17911592147a3b01a31bc9e2a8369a01a617d6cb`. | Git graph only؛ PRs ما زالت OPEN؛ لا rebase أو merge. |
+| VER-059 | V0 | تحقق دمج PR #20 وتحديث رأس main | PASS | GitHub يؤكد PR #20 MERGED/CLOSED عند `2027-01-02T17:19:54Z`; merge commit/main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; 5 ملفات توثيقية في نطاق PR #20. | GitHub metadata/diff only; no CI/build/product/runtime-security/benchmark pass. |
+| VER-060 | V0 | إعادة مقارنة PR #2–#6 مع main بعد PR #20 | PASS | Against main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`: #2 ahead 3/behind 91; #3 3/92; #4 3/91; #5 1/92; #6 2/92. All five PRs remain OPEN/unmerged. | Git graph only; no content approval or mergeability conclusion; no rebase/merge performed. |
+| VER-061 | V0 | فتح PR #21 لتحديث ذاكرة المشروع بعد PR #20 | PASS | PR #21 OPEN؛ base `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; head عند الفتح `f2a7c5a27b64f0176b651188877ee4c7325ed676`; 10 ملفات استمرارية allowlisted؛ 10 commits ahead / 0 behind عند الإنشاء. | GitHub metadata and documentation scope only; no review, CI, product tests, runtime security tests, benchmark or Arena runtime verification. |
+| VER-062 | V0 | فتح PR #22 لتوحيد تعريفات V0–V4 مع OD-08 | PASS | PR #22 OPEN؛ branch `agent/chatgpt/af07-align-playbook-gates`; base main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; head `45c0d2aad4aa7979e07e8e57898a3059ad16620c`; exactly one allowed file changed; compare 1 ahead / 0 behind. | Documentation-only partial correction; A1 traceability mismatch remains; no CI/product/security/benchmark/Arena runtime tests. |
+
+
+| VER-063 | V0 | Recheck canonical main and PR #21–#23 metadata | PASS | GitHub branch endpoint confirms main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; PR #21 OPEN at HEAD `b01b0087e48ca6b8f5fca7d052e6a9041009bf9e`, 21 commits / 10 files; PR #22 OPEN at `45c0d2aad4aa7979e07e8e57898a3059ad16620c`, 1 commit / 1 file; PR #23 OPEN at `ad6827de49779cbba3c2399f044880871d67cc17`, 2 commits / 1 file, mergeable=false. | GitHub metadata only; no approval inferred. |
+| VER-064 | V0 | Recompare PR #2–#6 with canonical main | PASS | #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92 (ahead/behind) against c7fbb7f; all OPEN/unmerged. | Git graph only; not a content review or merge recommendation. |
+| VER-065 | V0 | Inspect formal reviews and inline threads for PR #21–#23 | PASS | GitHub review and review-thread endpoints returned empty arrays for all three PRs. | Endpoint inspection only; does not replace independent review. |
+| VER-066 | V0 | Check PR #21 continuity count/head claims | FAIL | Task contract and continuity text state 10 commits ahead; live compare is 21 ahead / 0 behind, with 10 changed files; current HEAD is b01b0087e48ca6b8f5fca7d052e6a9041009bf9e. | Correction required; opening snapshot must remain historical. |
+| VER-067 | V0 | Check PR #22 V0–V4 alignment against OD-08 | FAIL | Playbook patch omits equivalent task/input, provider/model/tokenizer, environment/quality rubric, repeated runs, total cost/latency/tokens/retries/cache, quality co-reporting and explicit non-regression; V2 lacks exact-recovery wording. | Correction required; AF-07 remains OPEN. |
+| VER-068 | V0 | Check prior merge governance record | FAIL | Review report GOV-02 identifies earlier coordinator merges #16/#17/#19/#20 without individually evidenced explicit owner authorization under AGENTS.md. | Preserve historical facts; no automatic revert; future merges owner-only. |
+| VER-069 | V1–V4 | Rust build, product tests, runtime security, benchmark | NOT RUN | No such execution was performed during this audit. | Do not infer PASS. |
+| VER-070 | Arena runtime | Verify live A1–A5 sessions and local worktrees | NOT VERIFIED | GitHub metadata cannot prove session liveness or local git status; no live Arena environment signal supplied. | Obtain session reports from Arena before claiming runtime status. |
+
+| VER-071 | V0 | Recheck after PR #21/#22 corrective updates | PASS | PR #21 HEAD c7c979f2e01ccffead6c3eb3591900a6a1ac45cd, 31/0, 10 files; PR #22 HEAD 6dc5a1e78d784d847a7246fa5300b332018d03d7, 2/0, one file; PR #23 HEAD ad6827de49779cbba3c2399f044880871d67cc17, 2/0, one file; all OPEN and mergeable=true. | Metadata recheck only. No formal reviews; no merge, CI, build, product/security tests, benchmark or Arena runtime verification. |
+
+
+## تصحيح لقطة PR #21 وإعادة المزامنة — 2027-01-02 (لقطة ما قبل هذا التصحيح)
+
+**تنبيه تاريخي:** قبل بدء هذا التصحيح الإلحاقي مباشرة، أكد GitHub أن PR #21 عند HEAD `65068adb334ad6d1f06cacbda6650e939a53fbda`، والمقارنة 32 commits ahead / 0 behind، و10 ملفات. كانت بعض سجلات هذا الفرع لا تزال تشير إلى HEAD `c7c979f2e01ccffead6c3eb3591900a6a1ac45cd` و31/0؛ هذا هو التناقض الذي عالجه هذا التصحيح. commits هذا التصحيح نفسه تغيّر HEAD وعدد commits، لذلك **لا تستخدم 65068/32 كرأس حالي بعد هذا التصحيح**؛ خذ الرأس والعدد الحاليين من GitHub metadata بعد اكتمال commits أدناه، مع الاحتفاظ بهذه اللقطة كدليل تاريخي.
+
+- main المرجعي: `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`.
+- PR #21: قبل هذا التصحيح HEAD `65068adb...`, 32/0, 10 files.
+- PR #22: HEAD `6dc5a1e78d784d847a7246fa5300b332018d03d7`, 2/0, one file. Playbook now includes V2 exact-recovery and full OD-08 V4 controls; AF-07 remains OPEN pending A1 traceability and A5 re-review.
+- PR #23: HEAD `6253a7f5ab61ea7d3a840f6a8c613362431e4934`, 3/0, one file. Its errata corrects stale R21/R22 review snapshots and withdraws the categorical GOV-02 violation claim.
+- PR #24: HEAD `09c983632cc83e9c681c3e8928e70ae2e3e59454`, 32/0, four files. Its scope is now disjoint from PR #21; six shared continuity files were restored to base main on PR #24.
+- PR #2–#6 remain OPEN / NOT MERGED; compare ahead/behind: #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92.
+- Formal GitHub review arrays for PR #21–#24 were empty at this recheck. Mergeability is not approval.
+- main combined statuses and push workflow runs were empty. CI, Rust build, Cargo audit, product tests, runtime security, crash/concurrency, V4 benchmark = NOT RUN. Arena runtime/worktree = NOT VERIFIED.
+- **GOV-02 correction:** prior context contains the owner's broad conditional instruction (2027-01-02 17:03:51Z) to review and, if worthwhile, merge, followed by a general instruction to proceed without asking. This is not per-PR named approval, but it makes the earlier categorical statement of no authorization too strong. Correct classification: AUTHORIZATION SCOPE / EVIDENCE AMBIGUITY — NOT A CONFIRMED VIOLATION. No historical merge is reverted or rewritten.
+
+
+| VER-072 | V0 | كشف وتصحيح اختلاف PR #21 بين metadata والسجلات | PASS (documentation correction) | قبل التصحيح: PR #21 HEAD `65068adb334ad6d1f06cacbda6650e939a53fbda`, 32/0, 10 files؛ PROJECT_STATE وVERIFICATION_LOG كانا يسجلان HEAD `c7c979f...` و31/0. أُضيفت لقطات إلحاقية في ملفات PR #21 العشرة. | هذا الفحص لا يثبت HEAD بعد commits التصحيح؛ أُعيد فحص metadata بعد اكتمال batch. لا حذف للتاريخ. |
+| VER-073 | V0 | تصحيح GOV-02 ومراجعة PR #22/23 | PASS (document review) | PR #22 يحتوي نص V2/V4 كاملاً وفق OD-08؛ AF-07 تظل OPEN لحين A1/A5. استُعيد توجيه مالك عام مشروط للدمج؛ تصنيف GOV-02 الصحيح غموض نطاق التفويض لا مخالفة مؤكدة. | مراجعة وثائق/سياق فقط؛ لا يثبت تحقق شرط الدمج لكل PR؛ لا دمج جديد. |
+
+**تصحيح VER-068:** نتيجة FAIL السابقة وصفت غياب تفويض صريح على نحو قطعي. بعد استعادة توجيه المالك العام المشروط، لا تُستخدم VER-068 كدليل على مخالفة مؤكدة؛ تبقى حقيقة الدمجات محفوظة، وتصنيف المسألة AUTHORIZATION SCOPE / EVIDENCE AMBIGUITY. انظر PR #23 errata وVER-073.
+
+
+| VER-074 | V0 | إعادة فحص اتساق سجلات الذاكرة وPR #21–#25 وإصلاح قاموس حالات MEM-TRACE-001 | PASS (documentation/GitHub scope) | main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; metadata: #21 358ab505 (42/0, 10 files), #22 6dc5a1e (2/0, 1 file), #23 c662c5d (4/0, 1 file), #24 aa911d2 (38/0, 4 files), #25 2345817 (9/0, 6 files). تم تعريف RESPONSE_REPORTED وCHANGES_REQUESTED_REPORTED وCOMPLETE في البروتوكول، وإحالة سجل التبادلات إلى القاموس. | PR #25 mergeable=false عند الفحص؛ لم يُشخّص سببها. لم تُشغّل CI/build/product/security/benchmark؛ Arena runtime وworktrees NOT VERIFIED؛ لا formal review أو merge مدعى. |
+
+| VER-075 | V0 | تدقيق روابط الملفات الداخلية واتساق رأس PROJECT_STATE بعد MEM-TRACE-001 | PASS (documentation-only) | فُحصت 10 ملفات في شجرة PR #21 عند commit `dc890edf6eb83f1ed2614b00ab08ac6f7437f4dc` و6 ملفات في شجرة PR #25 عند `2345817ffc993ae0cb73049fa0a04e9030e5ddb4`; لم توجد روابط Markdown محلية مكسورة. PROJECT_STATE top-level: STATE_VERSION 3.0، PR #21–#25 OPEN/UNMERGED، CURRENT_STEP 0.8. | فحص روابط الملفات في النطاق المحدد فقط؛ لا تدقيق كامل لكل المستودع، ولا فحص anchors، ولا CI/build/product/security/benchmark/Arena runtime. |

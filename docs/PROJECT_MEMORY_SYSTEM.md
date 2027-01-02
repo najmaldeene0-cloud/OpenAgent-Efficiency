@@ -1,6 +1,6 @@
 # نظام ذاكرة المشروع — OpenAgent-Efficiency
 
-**الحالة:** معتمد في `main` بعد دمج PR #8؛ آخر رأس `main` تم التحقق منه في سجل هذه المراجعة هو `af73e9cacad012cb25cf2c377b1813405a5c7b79` بتاريخ 2027-01-02T16:38:20Z (دمج PR #15). يجب إعادة فحص الرأس عند كل جلسة؛ لا تُعامل هذه القيمة كحالة حية دائمة.
+**الحالة:** معتمد في `main` بعد دمج PR #8؛ آخر رأس `main` تم التحقق منه في سجل هذه المراجعة هو `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` بتاريخ 2027-01-02T17:19:54Z (دمج PR #20). يجب إعادة فحص الرأس عند كل جلسة؛ لا تُعامل هذه القيمة كحالة حية دائمة.
 **النطاق:** توثيق وحوكمة فقط؛ لا يغير Stage 1 ولا يضيف وظيفة للمنتج أو يبدل OD-01..OD-10.
 
 ## مصدر الحقيقة وترتيب السلطة
@@ -66,7 +66,7 @@ GitHub main هو مصدر الحقيقة للحالة المقبولة بعد ا
 النظام لا يقرأ أو يكتب تلقائياً في الخلفية. يجب قراءة الملفات في بداية كل جلسة وتحديثها عند تغير الحالة. لا يوجد ضمان تسجيل حدث لم يُبلّغ به المنسق أو لم يظهر في مصادر المشروع؛ اطلب تقرير التسليم عند انتهاء كل جلسة Arena. إذا تعذر الوصول إلى GitHub أو الملفات، صرّح بذلك ولا تدّعِ المزامنة.
 
 ## معيار الاعتماد والتشغيل
-- **الاعتماد في Git:** تحقق بدمج PR #8 في `main` عبر `cdc62a99a0f3a35ffd65fcd578f19c02a0c3a936`، بعد دمج PR #10 في فرع PR #8 عبر `c83faffd7d906f67bace5a6b6743c2c46ddf33f9`. سُجلت الحالة اللاحقة في PR #11، ثم سجل PR #14 وPR #15 تحديثات الاستمرارية؛ آخر رأس تم التحقق منه في هذه اللقطة هو `af73e9cacad012cb25cf2c377b1813405a5c7b79`.
+- **الاعتماد في Git:** تحقق بدمج PR #8 في `main` عبر `cdc62a99a0f3a35ffd65fcd578f19c02a0c3a936`، بعد دمج PR #10 في فرع PR #8 عبر `c83faffd7d906f67bace5a6b6743c2c46ddf33f9`. سُجلت الحالة اللاحقة في PR #11، ثم سجل PR #14 وPR #15 وPR #16 وPR #17 وPR #19 وPR #20 تحديثات الاستمرارية؛ آخر رأس تم التحقق منه في هذه اللقطة هو `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`.
 - **التحقق الوثائقي:** فحوص النطاق الأصلي موثقة في VER-022..VER-041 وMEMCHK-002..MEMCHK-005؛ حدودها وثائقية/GitHub فقط ولا تثبت CI أو اختبارات المنتج أو استقلالية المراجعين.
 - **استخدام الاستئناف:** أُجري استئناف لاحق بعد الدمج في جلسة 2027-01-02 بقراءة ملفات المشروع والتحقق الحي من GitHub ومقارنة الحالة المسجلة بالمراجع. هذا يثبت استخدام البروتوكول في هذه الجلسة، ولا يثبت استعادة جلسات Arena أو وجود تسجيل خلفي.
 - الدمج في `main` يظل بقرار المالك وحده؛ لا يمنح هذا البروتوكول صلاحية دمج تلقائي.
@@ -108,3 +108,39 @@ GitHub main هو مصدر الحقيقة للحالة المقبولة بعد ا
 
 ## قاعدة لقطة الرأس والتحقق اللاحق
 قيمة SHA في PROJECT_STATE هي آخر رأس main تم التحقق منه عند وقت الفحص المسجل، وليست قيمة يمكن توقعها بعد دمج PR مفتوح. بعد كل دمج، أعد قراءة رأس main من GitHub، وسجّل وقت الفحص وSHA في حدث جديد. لا تحدّثها تخميناً ولا تترك عبارة «الحالي» مرتبطة بلقطة تاريخية.
+
+
+تحديث 2027-01-02: PR #20 مدمج في main عند `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`؛ PR #18 أُغلق دون دمج بوصفه متقادماً، وتُسجل المتابعة الحالية في PR #21. يجب إعادة التحقق من main في بداية كل جلسة وعدم اعتماد أي SHA محفوظ على أنه حيّ.
+
+
+## MEM-COMPLETE audit update — 2027-01-02
+The current memory closeout is not complete merely because its documents exist. For each session, preserve separate facts for role, task, Arena session ID, environment, branch, base/head SHA, local worktree status, push/PR state, and runtime liveness. If a source does not expose a value, record UNKNOWN / NOT VERIFIED. Do not infer live Arena execution from a GitHub branch or PR.
+
+The latest GitHub evidence snapshot is main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; PR #21 is 21 commits ahead / 10 changed files (current HEAD `b01b0087e48ca6b8f5fca7d052e6a9041009bf9e)); PR #22 is 1 commit ahead / 1 file and requires OD-08 corrections; PR #23 is 2 commits ahead / 1 file with mergeability false. These are point-in-time values and must be rechecked before future work.
+
+A memory audit may be marked PASS only for the exact documentation/GitHub checks executed. It cannot close AF-01..AF-17, approve unmerged A1–A5 reports, certify product security, or establish tests/build/benchmark/runtime that were not run. The project owner alone authorizes merges; the coordinator must stop at review-ready PRs.
+
+
+**Latest recheck correction (2027-01-02):** PR #21 is at HEAD `c7c979f2e01ccffead6c3eb3591900a6a1ac45cd`, 31 commits ahead / 0 behind and 10 changed files; PR #22 is at HEAD `6dc5a1e78d784d847a7246fa5300b332018d03d7`, 2 commits ahead / 0 behind and one changed file; PR #23 is at HEAD `ad6827de49779cbba3c2399f044880871d67cc17`, 2 commits ahead / 0 behind and one changed file. All three are OPEN and currently mergeable=true. Empty formal-review endpoints mean no formal approval is recorded. Recheck these values at next session start.
+
+
+## تصحيح لقطة PR #21 وإعادة المزامنة — 2027-01-02 (لقطة ما قبل هذا التصحيح)
+
+**تنبيه تاريخي:** قبل بدء هذا التصحيح الإلحاقي مباشرة، أكد GitHub أن PR #21 عند HEAD `65068adb334ad6d1f06cacbda6650e939a53fbda`، والمقارنة 32 commits ahead / 0 behind، و10 ملفات. كانت بعض سجلات هذا الفرع لا تزال تشير إلى HEAD `c7c979f2e01ccffead6c3eb3591900a6a1ac45cd` و31/0؛ هذا هو التناقض الذي عالجه هذا التصحيح. commits هذا التصحيح نفسه تغيّر HEAD وعدد commits، لذلك **لا تستخدم 65068/32 كرأس حالي بعد هذا التصحيح**؛ خذ الرأس والعدد الحاليين من GitHub metadata بعد اكتمال commits أدناه، مع الاحتفاظ بهذه اللقطة كدليل تاريخي.
+
+- main المرجعي: `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`.
+- PR #21: قبل هذا التصحيح HEAD `65068adb...`, 32/0, 10 files.
+- PR #22: HEAD `6dc5a1e78d784d847a7246fa5300b332018d03d7`, 2/0, one file. Playbook now includes V2 exact-recovery and full OD-08 V4 controls; AF-07 remains OPEN pending A1 traceability and A5 re-review.
+- PR #23: HEAD `6253a7f5ab61ea7d3a840f6a8c613362431e4934`, 3/0, one file. Its errata corrects stale R21/R22 review snapshots and withdraws the categorical GOV-02 violation claim.
+- PR #24: HEAD `09c983632cc83e9c681c3e8928e70ae2e3e59454`, 32/0, four files. Its scope is now disjoint from PR #21; six shared continuity files were restored to base main on PR #24.
+- PR #2–#6 remain OPEN / NOT MERGED; compare ahead/behind: #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92.
+- Formal GitHub review arrays for PR #21–#24 were empty at this recheck. Mergeability is not approval.
+- main combined statuses and push workflow runs were empty. CI, Rust build, Cargo audit, product tests, runtime security, crash/concurrency, V4 benchmark = NOT RUN. Arena runtime/worktree = NOT VERIFIED.
+- **GOV-02 correction:** prior context contains the owner's broad conditional instruction (2027-01-02 17:03:51Z) to review and, if worthwhile, merge, followed by a general instruction to proceed without asking. This is not per-PR named approval, but it makes the earlier categorical statement of no authorization too strong. Correct classification: AUTHORIZATION SCOPE / EVIDENCE AMBIGUITY — NOT A CONFIRMED VIOLATION. No historical merge is reverted or rewritten.
+
+
+**قاعدة تصحيح:** لقطات metadata التي تسبق commits تعديل الفرع يجب وسمها تاريخياً؛ لا يمكن أن يحتوي الملف على HEAD النهائي لفرعه إذا كان تعديل الملف نفسه سيغيّر ذلك HEAD. بعد أي batch تحديث، أعد قراءة PR metadata وسجلها في وصف PR أو سجل منفصل دون إعادة كتابة اللقطة السابقة.
+
+
+## تحديث الاستئناف بعد MEM-TRACE-001 — 2027-01-02
+أُعيد التحقق من رأس main ومن PR #21–#25 قبل متابعة السجلات. PR #21 و#22 و#23 و#24 و#25 كلها مقترحات مفتوحة وليست ذاكرة معتمدة في main. PR #25 أضاف طبقة التتبع؛ جرى تصحيح قاموس حالاته في فرعه نفسه، لكن GitHub أعاد mergeable=false عند آخر فحص، لذا يلزم فحص diff وحالة التعارض قبل طلب المراجعة أو الدمج. لا تعتبر سجلات PR المفتوحة نافذة على main. لم تُثبت هذه الجلسة أي التقاط خلفي تلقائي أو نشاط Arena حي.

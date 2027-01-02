@@ -61,3 +61,49 @@ PR #4 لا يقتصر على استطلاع A3؛ يحتوي أيضاً وثيق�
 | DOC-OD-ALIGN-001 | ChatGPT coordinator | agent/chatgpt/od-01-od-06-doc-alignment | #17 | MERGED | squash merge 3aab4ff655b126aaaa85fda196e6063716ed53d3 |
 
 PR #2–#6 remain OPEN and unmerged. Current main snapshot 3aab4ff: #2 ahead 3/behind 89; #3 3/90; #4 3/89; #5 1/90; #6 2/90. AF-01..AF-17 remain OPEN. These are GitHub graph snapshots, not content or test results.
+
+
+## Closeout after PR #20 — 2027-01-02
+| Task ID | Owner | PR | State | Evidence |
+|---|---|---|---|---|
+| STATE-CLOSEOUT-PR19 | ChatGPT coordinator | #20 | MERGED | merge/main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; VER-059 |
+| MEM-001-PR17-CONTINUITY-CLOSEOUT | ChatGPT coordinator | #18 | CLOSED / NOT MERGED / SUPERSEDED | Replaced by PR #19/#20 current-state records and the fresh PR #21 follow-up; no merge of stale branch |
+| MEM-FINAL-CLOSEOUT-PR20 | ChatGPT coordinator | #21 | OPEN | branch `agent/chatgpt/mem-final-closeout-pr20-2027-01-02`; base `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; head at opening `f2a7c5a27b64f0176b651188877ee4c7325ed676`; 10 commits ahead / 0 behind at opening |
+
+Current comparison to main `c7fbb7f`: #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92. All five remain OPEN/unmerged. AF-01..AF-17 remain OPEN.
+
+| AF-07-PLAYBOOK-GATE-ALIGNMENT | ChatGPT coordinator | تصحيح تعريفات V0–V4 في Playbook لتطابق OD-08 | agent/chatgpt/af07-align-playbook-gates | #22 | c7fbb7f7e9b09cb97c865d410fe1cde172b5291f | 45c0d2aad4aa7979e07e8e57898a3059ad16620c | OPEN; 1 commit ahead / 0 behind عند الفتح | `docs/ARENA_TEAM_PLAYBOOK.md` فقط؛ لا تعديل OD أو المنتج؛ AF-07 جزئي حتى تحديث A1 traceability وإعادة مراجعة A5؛ CI/tests NOT RUN |
+
+
+## MEM-COMPLETE corrective audit — 2027-01-02
+| Task ID | Owner | PR | Current state | Required next action |
+|---|---|---|---|---|
+| MEM-FINAL-CLOSEOUT-PR20 | ChatGPT coordinator | #21 | OPEN; current HEAD b01b0087e48ca6b8f5fca7d052e6a9041009bf9e; 21 ahead / 0 behind; 10 changed files | Correct current HEAD/count claims; preserve 10-ahead opening snapshot as historical. |
+| AF-07-PLAYBOOK-GATE-ALIGNMENT | ChatGPT coordinator | #22 | OPEN; HEAD 45c0d2aad4aa7979e07e8e57898a3059ad16620c; 1 ahead / 0 behind; one file | Add all OD-08 controls/metrics and exact-recovery wording; AF-07 remains open pending A1/A5. |
+| REVIEW-PR21-PR22-CORRECTIVE | ChatGPT coordinator | #23 | OPEN; HEAD ad6827de49779cbba3c2399f044880871d67cc17; 2 ahead / 0 behind; one file; mergeable=false | Preserve findings; resolve branch issue before review; no independent approval. |
+
+Latest PR #2–#6 comparisons against main c7fbb7f: #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92 (ahead/behind). All remain OPEN/unmerged. AF-01..AF-17 remain OPEN.
+
+
+**Latest corrective recheck:** PR #21 HEAD `c7c979f2e01ccffead6c3eb3591900a6a1ac45cd` (31 ahead / 0 behind; 10 files); PR #22 HEAD `6dc5a1e78d784d847a7246fa5300b332018d03d7` (2 ahead / 0 behind; one file); PR #23 HEAD `ad6827de49779cbba3c2399f044880871d67cc17` (2 ahead / 0 behind; one file). All remain OPEN and currently mergeable=true. Formal review submissions/threads are absent; no merge is authorized by this record.
+
+
+## تصحيح لقطة PR #21 وإعادة المزامنة — 2027-01-02 (لقطة ما قبل هذا التصحيح)
+
+**تنبيه تاريخي:** قبل بدء هذا التصحيح الإلحاقي مباشرة، أكد GitHub أن PR #21 عند HEAD `65068adb334ad6d1f06cacbda6650e939a53fbda`، والمقارنة 32 commits ahead / 0 behind، و10 ملفات. كانت بعض سجلات هذا الفرع لا تزال تشير إلى HEAD `c7c979f2e01ccffead6c3eb3591900a6a1ac45cd` و31/0؛ هذا هو التناقض الذي عالجه هذا التصحيح. commits هذا التصحيح نفسه تغيّر HEAD وعدد commits، لذلك **لا تستخدم 65068/32 كرأس حالي بعد هذا التصحيح**؛ خذ الرأس والعدد الحاليين من GitHub metadata بعد اكتمال commits أدناه، مع الاحتفاظ بهذه اللقطة كدليل تاريخي.
+
+- main المرجعي: `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`.
+- PR #21: قبل هذا التصحيح HEAD `65068adb...`, 32/0, 10 files.
+- PR #22: HEAD `6dc5a1e78d784d847a7246fa5300b332018d03d7`, 2/0, one file. Playbook now includes V2 exact-recovery and full OD-08 V4 controls; AF-07 remains OPEN pending A1 traceability and A5 re-review.
+- PR #23: HEAD `6253a7f5ab61ea7d3a840f6a8c613362431e4934`, 3/0, one file. Its errata corrects stale R21/R22 review snapshots and withdraws the categorical GOV-02 violation claim.
+- PR #24: HEAD `09c983632cc83e9c681c3e8928e70ae2e3e59454`, 32/0, four files. Its scope is now disjoint from PR #21; six shared continuity files were restored to base main on PR #24.
+- PR #2–#6 remain OPEN / NOT MERGED; compare ahead/behind: #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92.
+- Formal GitHub review arrays for PR #21–#24 were empty at this recheck. Mergeability is not approval.
+- main combined statuses and push workflow runs were empty. CI, Rust build, Cargo audit, product tests, runtime security, crash/concurrency, V4 benchmark = NOT RUN. Arena runtime/worktree = NOT VERIFIED.
+- **GOV-02 correction:** prior context contains the owner's broad conditional instruction (2027-01-02 17:03:51Z) to review and, if worthwhile, merge, followed by a general instruction to proceed without asking. This is not per-PR named approval, but it makes the earlier categorical statement of no authorization too strong. Correct classification: AUTHORIZATION SCOPE / EVIDENCE AMBIGUITY — NOT A CONFIRMED VIOLATION. No historical merge is reverted or rewritten.
+
+
+| MEM-002 | ChatGPT coordinator | Correct stale PR #21 continuity snapshot after live recheck | agent/chatgpt/mem-final-closeout-pr20-2027-01-02 | PR #21 open | main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` | pre-correction head `65068adb334ad6d1f06cacbda6650e939a53fbda` | 10 continuity files append-only; old 31/0 snapshot superseded by 32/0 pre-correction snapshot; correction batch changes head again; no merge/tests. |
+
+
+| MEM-TRACE-001 | ChatGPT coordinator | Conversation-to-Arena traceability and exchange status normalization | agent/chatgpt/conversation-arena-traceability-v1 | PR #25 OPEN / NOT MERGED | main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` | corrected head `2345817ffc993ae0cb73049fa0a04e9030e5ddb4` | 6 files; 9 commits ahead / 0 behind at check; added canonical definitions for RESPONSE_REPORTED, CHANGES_REQUESTED_REPORTED, and COMPLETE vs VERIFIED; CI/product/Arena runtime NOT RUN/NOT VERIFIED; mergeability false requires diagnosis before owner review. |
