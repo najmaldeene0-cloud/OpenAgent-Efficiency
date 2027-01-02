@@ -53,7 +53,8 @@ def main() -> int:
             forward[a3] = (gate, disposition)
 
     reverse: dict[str, tuple[str, str]] = {}
-    for line in lines[reverse_start:]:
+    reverse_end = next((i for i in range(reverse_start + 1, len(lines)) if lines[i].startswith("#### ")), len(lines))
+    for line in lines[reverse_start:reverse_end]:
         if not line.startswith("|") or not re.search(r"U-\d{2}", line):
             continue
         row = cells(line)
@@ -73,13 +74,13 @@ def main() -> int:
         counterparts, note = reverse[gate]
         if a3 not in counterparts:
             fail(f"reverse index for {gate} omits {a3}")
-        if re.search(r"\\b1\\s*:\\s*1\\b|\\bEQUIVALENT\\b", note, re.IGNORECASE):
+        if re.search(r"\b1\s*:\s*1\b|\bEQUIVALENT\b", note, re.IGNORECASE):
             fail(f"{a3} is SUBSET in forward map but 1:1/EQUIVALENT in reverse index")
-        if not re.search(r"\\bSUBSET\\b", note, re.IGNORECASE):
+        if not re.search(r"\bSUBSET\b", note, re.IGNORECASE):
             fail(f"{a3} is SUBSET in forward map but reverse note does not say SUBSET")
 
     for label, content in (("traceability", trace), ("A1 map", amap)):
-        ids = set(re.findall(r"(A3-U-\\d{2})", content))
+        ids = set(re.findall(r"(A3-U-\d{2})", content))
         if not EXPECTED_IDS.issubset(ids):
             fail(f"{label} is missing one or more A3-U-01..A3-U-10 identifiers")
 
@@ -90,7 +91,7 @@ def main() -> int:
     if "REQ-10" not in trace_u02 or "T-10" not in trace_u02:
         fail("A3-U-02 does not trace the mandatory imperfect-detection limitation to REQ-10/T-10")
 
-    if "GAP is a coverage-gap marker" not in spec:
+    if "coverage-gap marker" not in spec:
         fail("spec glossary does not define GAP as a coverage-gap marker")
     if "NEW SUB-QUESTION marks a derived" not in spec:
         fail("spec glossary does not define NEW SUB-QUESTION")
