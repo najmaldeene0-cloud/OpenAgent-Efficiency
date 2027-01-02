@@ -139,3 +139,6 @@
 | VER-073 | V0 | تصحيح GOV-02 ومراجعة PR #22/23 | PASS (document review) | PR #22 يحتوي نص V2/V4 كاملاً وفق OD-08؛ AF-07 تظل OPEN لحين A1/A5. استُعيد توجيه مالك عام مشروط للدمج؛ تصنيف GOV-02 الصحيح غموض نطاق التفويض لا مخالفة مؤكدة. | مراجعة وثائق/سياق فقط؛ لا يثبت تحقق شرط الدمج لكل PR؛ لا دمج جديد. |
 
 **تصحيح VER-068:** نتيجة FAIL السابقة وصفت غياب تفويض صريح على نحو قطعي. بعد استعادة توجيه المالك العام المشروط، لا تُستخدم VER-068 كدليل على مخالفة مؤكدة؛ تبقى حقيقة الدمجات محفوظة، وتصنيف المسألة AUTHORIZATION SCOPE / EVIDENCE AMBIGUITY. انظر PR #23 errata وVER-073.
+
+
+| VER-074 | V0 | إعادة فحص اتساق سجلات الذاكرة وPR #21–#25 وإصلاح قاموس حالات MEM-TRACE-001 | PASS (documentation/GitHub scope) | main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; metadata: #21 358ab505 (42/0, 10 files), #22 6dc5a1e (2/0, 1 file), #23 c662c5d (4/0, 1 file), #24 aa911d2 (38/0, 4 files), #25 2345817 (9/0, 6 files). تم تعريف RESPONSE_REPORTED وCHANGES_REQUESTED_REPORTED وCOMPLETE في البروتوكول، وإحالة سجل التبادلات إلى القاموس. | PR #25 mergeable=false عند الفحص؛ لم يُشخّص سببها. لم تُشغّل CI/build/product/security/benchmark؛ Arena runtime وworktrees NOT VERIFIED؛ لا formal review أو merge مدعى. |
