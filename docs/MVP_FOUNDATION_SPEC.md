@@ -513,7 +513,7 @@ This subsection verifies **only** the identifier reconciliation added on 2027-01
 - Integration branch: agent/chatgpt/a1-reconciliation-20270102.
 - Base: main at b51d2c319e528867600d1e87615f876406a7e31d; the branch was created from the clean-base A1 integration branch, whose comparison to main was 4 ahead / 0 behind at task start.
 - A3 source was read-only at PR #4 head 350f97e8de3bbe69ff0c03f828a450431dddc5fe.
-- Correction commits: spec b87903ef66cf538e112c79674f83f00e5e27134b; traceability bf3834daf32c263b4bef95e6f7c23432b94c3d2a; A1 map a5a00b7e520bc3b948b8fb820e0ef74de09b962b.
+- Initial correction commits: spec b87903ef66cf538e112c79674f83f00e5e27134b; traceability bf3834daf32c263b4bef95e6f7c23432b94c3d2a; A1 map a5a00b7e520bc3b948b8fb820e0ef74de09b962b. Evidence-record follow-ups: spec f6624eece29ba413994eef0bafd508650ddfdce6; A1 map pointer 73e1a70b7f67429f16a41b417f42487175c9d1a6.
 
 **Observed focused checks**
 - GitHub tree at the branch head contained 54 Markdown files: 50 at the main base plus the three A1 documents and this task contract.
