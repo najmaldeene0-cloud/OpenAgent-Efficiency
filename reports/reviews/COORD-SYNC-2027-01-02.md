@@ -5,8 +5,8 @@
 - **تاريخ التقرير:** 2027-01-02
 - **نطاق المراجعة:** سياق محادثات المشروع المسترجع، ملفات GitHub المعتمدة، وسجلات PRs والـcommits.
 - **مستوى التحقق:** V0 — مراجعة وثائقية وبيانات GitHub فقط.
-- **الأساس:** `main` عند `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` (PR #19).
-- **الفرع:** `agent/chatgpt/project-sync-2027-01-02-r2`، أُنشئ من SHA الأساس أعلاه. الفرع السابق `agent/chatgpt/project-sync-2027-01-02-r2` بقي عند أساس 1791159 ولم يُفتح منه PR؛ لم يُجر له rebase أو حذف.
+- **الأساس:** `main` عند `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` (PR #20).
+- **الفرع:** `agent/chatgpt/project-sync-2027-01-02-r2`، أُنشئ من SHA الأساس أعلاه. الفرع السابق `agent/chatgpt/project-sync-2027-01-02` بقي عند أساس 1791159 ولم يُفتح منه PR؛ لم يُجر له rebase أو حذف.
 - **الحالة:** تقرير وسجلات مقترحة على فرع PR؛ ليست جزءاً من main حتى الدمج بموافقة المالك.
 
 ## 1. ملخص تنفيذي وحالة الإثبات
@@ -51,7 +51,8 @@
 | #15 | MERGED | merge `af73e9cacad012cb25cf2c377b1813405a5c7b79` | تصحيح حالة ما بعد PR #14. |
 | #16 | MERGED | head `3737cb0109830065a92ec3cd54aff6bacbb5eb67`; merge `7648181d01fcb5dca8ed9e86a721534b5eb808c8` | إصلاح سجلات MEM-001، 10 ملفات وثائقية. |
 | #17 | MERGED | head `707af6279aef0573c58ff45305df8a19ee6eed30`; merge `3aab4ff655b126aaaa85fda196e6063716ed53d3` | مواءمة README/Vision/Roadmap/Architecture/Feature Matrix مع قرارات OD المعتمدة؛ خمس وثائق. لا تعديل لملف قرارات المالك. |
-| #19 | MERGED | head `ee0402ea16cf9c418cf20e2b7ebfbaf34d3425ce`; merge/main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` | حفظ أرشيف COORD-REVIEW-001 وتحديث سجلات الحالة بعد #16/#17؛ ثمانية ملفات بحسب PR metadata. |
+| #19 | MERGED | head `ee0402ea16cf9c418cf20e2b7ebfbaf34d3425ce`; merge `17911592147a3b01a31bc9e2a8369a01a617d6cb` | حفظ أرشيف COORD-REVIEW-001 وتحديث سجلات الحالة بعد #16/#17؛ ثمانية ملفات بحسب PR metadata. |
+| #20 | MERGED | head `76106ed56032c772dbb075afc4ecf2f1bf261401`; merge/main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` | تحديث الحالة بعد PR #19؛ خمسة ملفات استمرارية فقط؛ CI/product NOT RUN. |
 
 ### 2.3 PR #13 وPR #19: ما تغير
 
