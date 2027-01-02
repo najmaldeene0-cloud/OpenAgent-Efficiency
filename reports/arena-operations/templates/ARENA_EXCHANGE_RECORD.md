@@ -19,6 +19,7 @@
 | Prompt authored | UNKNOWN | UNKNOWN | UNKNOWN | |
 | Prompt delivered to owner | UNKNOWN | UNKNOWN | UNKNOWN | |
 | Prompt actually sent to Arena | UNKNOWN | UNKNOWN | UNKNOWN | Do not infer from delivery time |
+| Owner reported that prompt was sent | UNKNOWN | UNKNOWN | UNKNOWN | This records the report time, not the Arena send time |
 | Arena acknowledged | UNKNOWN | UNKNOWN | UNKNOWN | |
 | Arena execution started | UNKNOWN | UNKNOWN | UNKNOWN | |
 | Arena execution ended | UNKNOWN | UNKNOWN | UNKNOWN | |
