@@ -405,4 +405,4 @@ D5, D6, D7, D8, D10–D15 are **not** closed by OD and remain exactly as written
 
 ### 11.5 V0 checks for this addendum
 
-The commands and observed results for this addendum are recorded once, in [docs/MVP_FOUNDATION_SPEC.md](../../docs/MVP_FOUNDATION_SPEC.md) §12.3, to avoid two divergent copies of the same evidence. In summary: additive-only edit verified by an empty deletion set in `git diff -U0`, relative-link check re-run over every Markdown file on the branch, and an ID-integrity check confirming that `U-01..U-15` and `A3-U-01..A3-U-10` each appear exactly once per register with no new top-level ID introduced.
+The historical checks for TASK-001-FOLLOWUP-02 are recorded in [docs/MVP_FOUNDATION_SPEC.md](../../docs/MVP_FOUNDATION_SPEC.md) §12.3. The focused correction evidence for TASK-001-FOLLOWUP-04, including the checks actually rerun and their limits, is recorded in §12.4. The current correction does not claim a repository-wide link check or a full V0 pass.
