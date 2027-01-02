@@ -17,9 +17,9 @@
 | OD-10 | مهمة/فرع/PR مستقل؛ لا كتابة على main؛ الدمج للمالك | APPROVED |
 
 ## قرارات الذاكرة
-- MEM-01: Git هو سجل المشروع الدائم بعد الدمج؛ ذاكرة المحادثة مساعدة فقط. موافقة مبدئية من المالك؛ ينتظر دمج PR.
-- MEM-02: فصل الحالة عن التاريخ والقرارات والمشكلات والخطة وأدلة التحقق. موافقة مبدئية؛ ينتظر الدمج.
-- MEM-03: زيادة STATE_VERSION بمقدار 0.1 عند تحديث الحالة المعتمد. مقترح ضمن PR.
+- MEM-01: Git هو سجل المشروع الدائم بعد الدمج؛ ذاكرة المحادثة مساعدة فقط. APPROVED — implemented in main via MEM-001 PR #8 and post-merge corrections.
+- MEM-02: فصل الحالة عن التاريخ والقرارات والمشكلات والخطة وأدلة التحقق. APPROVED — implemented in main via MEM-001 PR #8 and post-merge corrections.
+- MEM-03: زيادة STATE_VERSION بمقدار 0.1 عند تحديث الحالة المعتمد. APPROVED — implemented in main via MEM-001 PR #8 and post-merge corrections.
 - MEM-04: لا يُدّعى الحفظ الدائم قبل commit/PR/merge مع بيان الحالة بدقة. مقترح ضمن PR.
 
 هذه قرارات حوكمة وثائقية ولا توسع نطاق Stage 1.
