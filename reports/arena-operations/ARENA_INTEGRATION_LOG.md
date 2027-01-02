@@ -50,3 +50,50 @@
 - PR #2–#6 ما زالت OPEN. المقارنة الجديدة (ahead/behind): #2 3/89؛ #3 3/90؛ #4 3/89؛ #5 1/90؛ #6 2/90. لا rebase أو force-push تلقائي.
 - AF-01..AF-17 تبقى OPEN؛ لا finding مغلق.
 - لا توجد مراجعة A5 مستقلة جديدة ولا CI/build/product/security/benchmark evidence.
+
+
+## COORD-SYNC-2027-01-02 — إعادة التحقق بعد PR #20
+- main HEAD: `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`؛ PR #20 MERGED؛ PR #19 merge سابق عند `17911592147a3b01a31bc9e2a8369a01a617d6cb`.
+- PR #2–#6 OPEN / NOT MERGED؛ compare ahead/behind: #2 3/91؛ #3 3/92؛ #4 3/91؛ #5 1/92؛ #6 2/92.
+- PR #13 CLOSED/NOT MERGED؛ PR #16/#17/#19/#20 MERGED.
+- AF-01..AF-17 OPEN؛ AF-16 يحتمل أن يتداخل مع PR #17 لكنه لم يغلق؛ لا إصلاح/اختبار أصلي مثبت.
+- main statuses وpush workflow runs فارغة؛ CI/product build/tests/security runtime/benchmark NOT RUN.
+- تقرير COORD-SYNC محفوظ على فرع مستقل من latest main؛ الفرع السابق المبني على 1791159 متروك بلا PR أو rebase أو حذف.
+
+
+## تحديث تصحيحي بعد PR #21–#24 — 2027-01-02
+- main HEAD المرجعي لا يزال `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`؛ PR #21/#22/#23/#24 كلها OPEN / NOT MERGED.
+- PR #21: HEAD `65068adb334ad6d1f06cacbda6650e939a53fbda`، 32/0، 10 ملفات. لكن PROJECT_STATE وVERIFICATION_LOG في فرعه لا يزالان عند 31/0 وHEAD `c7c979f2...`؛ MEM-002 OPEN.
+- PR #22: HEAD `6dc5a1e78d784d847a7246fa5300b332018d03d7`، 2/0، ملف واحد؛ نص Playbook الحالي يتضمن متطلبات OD-08؛ AF-07 تبقى OPEN حتى A1 traceability وA5 re-review.
+- PR #23: أُضيف errata إلى تقرير المراجعة ليصحح R21/R22 ويعدل GOV-02 من مخالفة مؤكدة إلى غموض في نطاق التفويض؛ لم يُدمج.
+- PR #24: أُعيدت ستة ملفات مشتركة إلى نسخة main لتجنب التداخل مع PR #21. نطاقه الحالي أربعة ملفات فقط: COORD-SYNC report، ISSUES_SOLUTIONS، ARENA_INTEGRATION_LOG، ARENA_REPORT_INDEX. compare سيُعاد فحصه بعد آخر commit.
+- استُعيد من سياق المالك تفويض عام مشروط للدمج («إذا كان الأمر يستحق الدمج فادمج»)؛ لا يصح وصف غياب التفويض كحقيقة قطعية، ولا يثبت السجل وحده تحقق الشرط لكل PR. لا revert تلقائي؛ مستقبلاً موافقة منفصلة مسجلة لكل PR.
+- لا دمج أو كتابة main في هذه المتابعة. CI/build/product/security runtime/benchmark NOT RUN؛ Arena runtime NOT VERIFIED.
+
+
+## تحقق نهائي لنطاق PR #24 — 2027-01-02
+- بعد تضييق نطاق PR #24 إلى أربعة ملفات وتصحيح التقرير وفهرسه، أُعيدت مقارنة الفرع مع main: 31 commits ahead / 0 behind، وأربعة ملفات متغيرة (ISSUES_SOLUTIONS، ARENA_INTEGRATION_LOG، ARENA_REPORT_INDEX، COORD-SYNC report). هذه لقطة قبل commit هذا السجل؛ العدد الحالي قد يزيد بcommit السجل نفسه.
+- PR #24 يبقى OPEN / DRAFT؛ لا دمج. حالة mergeable متغيرة وليست موافقة.
+- لا تداخل في changed paths بين PR #21 (10 ملفات ذاكرة) وPR #24 (4 ملفات منسق) بعد إعادة الستة ملفات المشتركة إلى main.
+
+
+## إغلاق MEM-002 بعد تصحيح PR #21 — 2027-01-02
+- أُضيفت لقطات append-only إلى الملفات العشرة المسموحة في PR #21، مع حفظ HEAD 65068 / 32/0 كحالة قبل التصحيح وعدم حذف اللقطات الأقدم.
+- بعد انتهاء الدفعة، أُعيد فحص PR #21: HEAD `358ab505606f3c70a2bd99baddfa4d321fbff13b`، 42 ahead / 0 behind، 10 ملفات؛ وتم تحديث وصف PR إلى هذه الحالة الحية.
+- **MEM-002 RESOLVED — documentation/state synchronization only**. لا يعني ذلك merge أو CI أو product tests.
+- PR #21/#22/#23/#24 كلها OPEN / NOT MERGED؛ PR #22 نص OD-08 الحالي مكتمل وثائقياً، لكن AF-07 OPEN لحين A1 traceability وA5 review. PR #24 ما زال أربعة ملفات غير متداخلة مع PR #21.
+
+
+## مزامنة GitHub اللاحقة — بعد دمج PR #21 وPR #25 (2027-01-02)
+
+- main HEAD الحالي المتحقق عبر GitHub branch API: `b51d2c319e528867600d1e87615f876406a7e31d`; رسالة commit دمج MEM-TRACE-001، والتوقيع verified=true.
+- PR #21 وPR #25: CLOSED / MERGED؛ لا تستخدم لقطات OPEN/UNMERGED السابقة إلا كتاريخ.
+- PR #22: OPEN، 2 ahead / 2 behind، diverged؛ AF-07 ما زالت OPEN بانتظار A1 traceability وA5 re-review.
+- PR #23: OPEN، 4 ahead / 2 behind، diverged؛ self-review لا يعادل مراجعة مستقلة.
+- PR #24: OPEN / DRAFT، 38 ahead / 2 behind، diverged؛ نطاق أربعة ملفات كما هو.
+- PR #26: OPEN، 51 ahead / 0 behind، 12 ملفات.
+- PR #27: OPEN، 9 ahead / 0 behind، 9 ملفات.
+- **SYNC-01:** PR #26 و#27 يتداخلان في تسعة مسارات ذاكرة؛ يلزم حسم الملكية والتسلسل قبل الدمج. لا merge/rebase/force-push تلقائي.
+- PR #2–#6 ما زالت OPEN / NOT MERGED ومتباعدة: #2 3/93، #3 3/94، #4 3/93، #5 1/94، #6 2/94.
+- AF-01..AF-17 OPEN؛ لا إصلاح/اختبار finding ثبت في هذه المزامنة.
+- لا CI/product/build/security/benchmark/Arena runtime verification أُجري في هذه المزامنة.
