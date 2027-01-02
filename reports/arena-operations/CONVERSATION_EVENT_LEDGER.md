@@ -22,6 +22,8 @@ Append-only log of project-relevant events across ChatGPT project conversations.
 | EVT-20270102-0005 | 2027-01-02T20:44+03:00 | System-provided local time; MINUTE; seconds unavailable | Current project conversation; title/ID not exposed | COORDINATOR | ACTION | SUMMARY | MEM-TRACE-001 | Began live review of main memory protocol, prompt archive, activity/state files, and open PRs before making changes. This event does not imply Arena was contacted. |
 | EVT-20270102-0006 | UNKNOWN | Chat message timestamp not exposed in retained context | Current project conversation; title/ID not exposed | COORDINATOR | EXPLANATION | SUMMARY | MEM-TRACE-001 | Explained the difference between the existing prompt/response archive requirements and the missing comprehensive timestamped conversation-to-Arena chain. |
 
+| EVT-20270102-0007 | 2027-01-02T21:07+03:00 | Coordinator action / GitHub commits; MINUTE precision for local action time | Current project conversation; title/ID not exposed | COORDINATOR | QUALITY_CORRECTION | SUMMARY | MEM-TRACE-001; PR #25; commits 9f818b70, 0241ed64, daa49d1b | Review found that the owner's report time could be confused with the actual Arena send time and the exchange ledger's local status list was incomplete. The protocol/template now keep owner_reported_at separate from prompt_sent_to_arena_at, and the exchange ledger lists the canonical status states. PR remains open/unmerged; no CI, product tests, or Arena runtime were run. |
+
 ## Open historical gaps
 - Full transcripts and exact timestamps for earlier project conversations are not present in the currently retrievable repository records.
 - Exact Arena send/ack/start/end/response timestamps for historical A1–A5 sessions are not established by the PR descriptions alone.
