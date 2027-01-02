@@ -365,20 +365,22 @@ The `D`-series collision is recorded and **deliberately not mapped item-by-item*
 
 ### 11.2 A3 gates → canonical gate → this report's decision/gap registers
 
-| A3 ID | Canonical A1 gate | This report's decision | This report's gap | Affected FR/NFR/PS | Relation | Confidence |
+Relation labels follow the definitions in [MVP_FOUNDATION_SPEC.md](../../docs/MVP_FOUNDATION_SPEC.md) §8.1.1: EQUIVALENT (same scope both ways), SUBSET (A3 is narrower), PARTIAL (overlap only), SPLIT (one A3 item decomposes across multiple A1 gates), RELATED (thematic relation only), and NONE (no mapping). These are mapping dispositions, not decisions or gate closures.
+
+| A3 ID | Canonical A1 gate(s) | This report's decision | This report's gap | Affected FR/NFR/PS | Relation | Confidence |
 |---|---|---|---|---|---|---|
-| `A3-U-01` | `U-04` | D1 (pre-OD framing only — the vault is one resolution path for C1/C2; OD-02 (C) now governs, see `CF-01`) | — | FR-02, NFR-02, PS-02, PS-06 | RELATED, not equivalent | MEDIUM |
-| `A3-U-02` | `U-02` (+ `U-03`) | D8 | G4 | FR-01, PS-02, PS-07, NFR-08 | EQUIVALENT for the `U-02` half | HIGH |
-| `A3-U-03` | `U-08`, `U-06`, `U-07` (range limits), `U-12` | D4 | G3 | FR-02, NFR-08, PS-06, PS-07 | SPLIT (one A3 item decomposed across four canonical A1 gates) | MEDIUM |
-| `A3-U-04` | `U-05` | D6 | G6 | FR-03, NFR-08, PS-05 | EQUIVALENT | HIGH |
-| `A3-U-05` | `U-07` | D5, D7 | G6, G10 | FR-04, FR-06, NFR-02, UX-03 | EQUIVALENT for schema/range; omits fallback record format | HIGH |
-| `A3-U-06` | `U-09` | D3 (part) | G1 | FR-07, PS-07, UX-02 | PARTIAL | MEDIUM |
+| `A3-U-01` | `U-04` | D1 (pre-OD framing only — the vault is one resolution path for C1/C2; OD-02 (C) now governs, see `CF-01`) | — | FR-02, NFR-02, PS-02, PS-06 | SUBSET | HIGH |
+| `A3-U-02` | `U-02` (partial) + `U-03` (opt-in scope only) | D8 | G4 | FR-01, PS-02, PS-07, NFR-08 | PARTIAL across two gates; neither gate is fully covered | MEDIUM |
+| `A3-U-03` | `U-08`, `U-06`, `U-07` (range limits only), `U-12` | D4 | G3 | FR-02, NFR-08, PS-06, PS-07 | SPLIT (one A3 item decomposed across four canonical A1 gates) | MEDIUM |
+| `A3-U-04` | `U-05` | D6 | G6 | FR-03, NFR-08, PS-05 | SUBSET | HIGH |
+| `A3-U-05` | `U-07` | D5, D7 | G6, G10 | FR-04, FR-06, NFR-02, UX-03 | SUBSET | HIGH |
+| `A3-U-06` | `U-09` | D3 (part) | G1 | FR-07, PS-07, UX-02 | SUBSET | HIGH |
 | `A3-U-07` | `U-07.a` (no gate) | **none** — raised after this report existed | **none** | FR-04, NFR-02 | NEW SUB-QUESTION | HIGH |
 | `A3-U-08` | `U-11` (`U-11.a`) | D8 (metadata-scope half only) | G4 (metadata-scope half only) | FR-01, PS-02, PS-06 | PARTIAL: timestamp half is new | MEDIUM |
-| `A3-U-09` | `U-10` (+ `U-13` for test commands) | D3 | G1, G8 | FR-08, NFR-05, NFR-07 | EQUIVALENT for its own scope; narrower than `U-10` | HIGH |
-| `A3-U-10` | `U-09` | D3 (part) | G1 | FR-07, UX-02, NFR-06 | PARTIAL | MEDIUM |
+| `A3-U-09` | `U-10` (primary); `U-13` (A3 §8/§9 test-command cross-reference only) | D3 | G1, G8 | FR-08, NFR-05, NFR-07 | SUBSET of `U-10`; `U-13` is cross-reference only | HIGH |
+| `A3-U-10` | `U-09` | D3 (part) | G1 | FR-07, UX-02, NFR-06 | SUBSET | HIGH |
 
-**Method and limits of §11.2.** Each row was derived by reading A3's item text and this report's D/G entries side by side; the mapping is a judgement, not an automated match, and no semantic equivalence can be proven mechanically. `Confidence` records how close the wording is, not approval. Where a row says RELATED or PARTIAL, the honest reading is that the two documents asked overlapping but non-identical questions, and the owner must decide whether one freezes the other.
+**Method and limits of §11.2.** Each row was checked against A3 §2.3 and the canonical gate wording in spec §8. A relation label describes scope only; it does not approve or close a gate. `A3-U-09`'s U-13 reference is limited to A3's test-command mentions in §8/§9 and is not its primary mapping. Confidence records the strength of the textual mapping judgement, not owner approval.
 
 ### 11.3 Cross-reference to decisions already closed elsewhere (not re-opened here)
 
