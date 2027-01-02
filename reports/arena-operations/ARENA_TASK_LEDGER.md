@@ -61,3 +61,6 @@ PR #4 لا يقتصر على استطلاع A3؛ يحتوي أيضاً وثيق�
 | DOC-OD-ALIGN-001 | ChatGPT coordinator | agent/chatgpt/od-01-od-06-doc-alignment | #17 | MERGED | squash merge 3aab4ff655b126aaaa85fda196e6063716ed53d3 |
 
 PR #2–#6 remain OPEN and unmerged. Current main snapshot 3aab4ff: #2 ahead 3/behind 89; #3 3/90; #4 3/89; #5 1/90; #6 2/90. AF-01..AF-17 remain OPEN. These are GitHub graph snapshots, not content or test results.
+
+
+| COORD-SYNC-2027-01-02 | ChatGPT coordinator | مزامنة محادثات المشروع والسجلات الحية، وتوثيق findings والأدلة | agent/chatgpt/project-sync-2027-01-02 | PR pending | `17911592147a3b01a31bc9e2a8369a01a617d6cb` | `eb46b79e7c5319b65833848014a0b01ab824cc1f` | REPORT CREATED / records update pending | تقرير V0؛ لا Arena runtime أو product tests؛ لا تغيير main أو OD |
