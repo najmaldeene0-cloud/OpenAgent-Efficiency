@@ -59,3 +59,13 @@
 - AF-01..AF-17 OPEN؛ AF-16 يحتمل أن يتداخل مع PR #17 لكنه لم يغلق؛ لا إصلاح/اختبار أصلي مثبت.
 - main statuses وpush workflow runs فارغة؛ CI/product build/tests/security runtime/benchmark NOT RUN.
 - تقرير COORD-SYNC محفوظ على فرع مستقل من latest main؛ الفرع السابق المبني على 1791159 متروك بلا PR أو rebase أو حذف.
+
+
+## تحديث تصحيحي بعد PR #21–#24 — 2027-01-02
+- main HEAD المرجعي لا يزال `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`؛ PR #21/#22/#23/#24 كلها OPEN / NOT MERGED.
+- PR #21: HEAD `65068adb334ad6d1f06cacbda6650e939a53fbda`، 32/0، 10 ملفات. لكن PROJECT_STATE وVERIFICATION_LOG في فرعه لا يزالان عند 31/0 وHEAD `c7c979f2...`؛ MEM-002 OPEN.
+- PR #22: HEAD `6dc5a1e78d784d847a7246fa5300b332018d03d7`، 2/0، ملف واحد؛ نص Playbook الحالي يتضمن متطلبات OD-08؛ AF-07 تبقى OPEN حتى A1 traceability وA5 re-review.
+- PR #23: أُضيف errata إلى تقرير المراجعة ليصحح R21/R22 ويعدل GOV-02 من مخالفة مؤكدة إلى غموض في نطاق التفويض؛ لم يُدمج.
+- PR #24: أُعيدت ستة ملفات مشتركة إلى نسخة main لتجنب التداخل مع PR #21. نطاقه الحالي أربعة ملفات فقط: COORD-SYNC report، ISSUES_SOLUTIONS، ARENA_INTEGRATION_LOG، ARENA_REPORT_INDEX. compare سيُعاد فحصه بعد آخر commit.
+- استُعيد من سياق المالك تفويض عام مشروط للدمج («إذا كان الأمر يستحق الدمج فادمج»)؛ لا يصح وصف غياب التفويض كحقيقة قطعية، ولا يثبت السجل وحده تحقق الشرط لكل PR. لا revert تلقائي؛ مستقبلاً موافقة منفصلة مسجلة لكل PR.
+- لا دمج أو كتابة main في هذه المتابعة. CI/build/product/security runtime/benchmark NOT RUN؛ Arena runtime NOT VERIFIED.
