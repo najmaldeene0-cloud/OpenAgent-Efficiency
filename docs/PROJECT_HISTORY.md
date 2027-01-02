@@ -17,3 +17,6 @@
 | 2027-01-02 | فحص V0 لإضافة Arena | PASS لوجود الملفات والروابط المحددة والاتساق التقاطعي؛ لا اختبارات منتج أو build | docs/VERIFICATION_LOG.md؛ PR #8 |
 
 لا توجد نتائج Benchmark أو توفير رموز مثبتة. PR مفتوح لا يعني دمجاً، ومراجعة V0 لا تعني نجاح اختبار تنفيذي.
+
+| 2027-01-02 | إضافة طبقة أرشفة تعليمات Arena والبيئات والأدلة | إنشاء أربعة ملفات جديدة وتحديث AGENTS وبروتوكول الذاكرة والحالة وسجلات Arena؛ PR #8 ما زال مفتوحاً | PR #8؛ فرع agent/chatgpt/mem-001-project-memory-system |
+| 2027-01-02 | توثيق حدود الاستمرارية التاريخية | لا تتوفر كل نصوص prompts الأصلية أو تقارير git status النهائية؛ تم وسمها NOT VERIFIED بدلاً من التخمين | ARENA_PROMPT_ARCHIVE.md؛ ARENA_ENVIRONMENT_LOG.md؛ ARENA_EVIDENCE_INDEX.md |
