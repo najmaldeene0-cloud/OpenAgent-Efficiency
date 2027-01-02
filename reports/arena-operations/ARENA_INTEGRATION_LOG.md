@@ -75,3 +75,10 @@
 - بعد تضييق نطاق PR #24 إلى أربعة ملفات وتصحيح التقرير وفهرسه، أُعيدت مقارنة الفرع مع main: 31 commits ahead / 0 behind، وأربعة ملفات متغيرة (ISSUES_SOLUTIONS، ARENA_INTEGRATION_LOG، ARENA_REPORT_INDEX، COORD-SYNC report). هذه لقطة قبل commit هذا السجل؛ العدد الحالي قد يزيد بcommit السجل نفسه.
 - PR #24 يبقى OPEN / DRAFT؛ لا دمج. حالة mergeable متغيرة وليست موافقة.
 - لا تداخل في changed paths بين PR #21 (10 ملفات ذاكرة) وPR #24 (4 ملفات منسق) بعد إعادة الستة ملفات المشتركة إلى main.
+
+
+## إغلاق MEM-002 بعد تصحيح PR #21 — 2027-01-02
+- أُضيفت لقطات append-only إلى الملفات العشرة المسموحة في PR #21، مع حفظ HEAD 65068 / 32/0 كحالة قبل التصحيح وعدم حذف اللقطات الأقدم.
+- بعد انتهاء الدفعة، أُعيد فحص PR #21: HEAD `358ab505606f3c70a2bd99baddfa4d321fbff13b`، 42 ahead / 0 behind، 10 ملفات؛ وتم تحديث وصف PR إلى هذه الحالة الحية.
+- **MEM-002 RESOLVED — documentation/state synchronization only**. لا يعني ذلك merge أو CI أو product tests.
+- PR #21/#22/#23/#24 كلها OPEN / NOT MERGED؛ PR #22 نص OD-08 الحالي مكتمل وثائقياً، لكن AF-07 OPEN لحين A1 traceability وA5 review. PR #24 ما زال أربعة ملفات غير متداخلة مع PR #21.
