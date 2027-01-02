@@ -27,7 +27,7 @@ Synchronize the project continuity records with live GitHub state, record the bo
 - main; PR #2/#3/#4/#5/#6 branches; PR #21/#22/#23/#24/#25 branches.
 - docs/ISSUES_SOLUTIONS.md and reports/arena-operations/ARENA_INTEGRATION_LOG.md (owned by open PR #24).
 - All product code, owner decisions, A1/A3 source branches, Arena prompts/environment records (no Arena session occurred), workflows/settings/secrets, and all paths outside the allowlist.
-- No PR creation, merge, close, rebase, force-push, branch deletion, or issue closure.
+- No merge, close, rebase, force-push, branch deletion, or issue closure. A single PR may be opened after verification solely to submit this completed memory task for owner review; this does not authorize merge.
 - Do not state AF-02 is resolved; no independent A5 re-review has occurred.
 
 ## Expected outputs
@@ -47,7 +47,7 @@ Synchronize the project continuity records with live GitHub state, record the bo
 4. The A1 correction branch is recorded as separate and unmerged; its exact head and four-file scope are stated.
 5. AF-01..AF-17 remain OPEN unless direct evidence proves otherwise; AF-02 specifically remains OPEN pending independent A5 re-review.
 6. No record claims Arena execution, build, CI, product, runtime security, or benchmark tests occurred.
-7. Only the eight allowed paths change; main and all PR branches remain untouched.
+7. Only the eight allowed paths change; main and all existing PR branches remain untouched. A single PR for this task may be opened for owner review; no merge is authorized.
 
 ## Verification plan
 
