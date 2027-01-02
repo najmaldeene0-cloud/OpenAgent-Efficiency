@@ -95,8 +95,12 @@ def disposition(text: str, source: str, key: str) -> str:
         return "NEW SUB-QUESTION"
     found = [name for name in ("SUBSET", "PARTIAL", "SPLIT", "EQUIVALENT", "RELATED", "NONE", "GAP")
              if re.search(rf"\b{name}\b", value)]
-    require(len(found) == 1, f"{source} must contain exactly one disposition for {key}; found {found}")
-    return "NEW SUB-QUESTION" if found[0] == "GAP" else found[0]
+    primary = [name for name in found if name != "GAP"]
+    require(len(primary) <= 1, f"{source} has conflicting dispositions for {key}: {found}")
+    if primary:
+        return primary[0]
+    require(found == ["GAP"], f"{source} must contain one disposition for {key}; found {found}")
+    return "NEW SUB-QUESTION"
 
 def reject_equivalence(row: list[str], key: str) -> None:
     # Check counterpart and note; NFKC catches full-width colon. Optional
