@@ -79,3 +79,6 @@
 | 2027-01-02 | ChatGPT coordinator | إعادة فحص PR #21–#25 وإصلاح قاموس حالات التبادلات في PR #25 | MEM-TRACE-001 / PR #25 / agent/chatgpt/conversation-arena-traceability-v1 | main c7fbb7f؛ PR #25 بعد التصحيح HEAD 2345817 (9/0، 6 ملفات)؛ PR #21 HEAD 358ab505 (42/0، 10 ملفات قبل إلحاق هذا التحديث)؛ #22 6dc5a1e؛ #23 c662c5d؛ #24 aa911d2. | قاموس الحالات صار يعرّف الحالات التاريخية ويفصل الإغلاق الإداري عن التحقق. PR #25 OPEN وmergeable=false؛ يلزم تشخيص التعارض قبل أي دمج. لا CI/product/Arena runtime. | VER-074؛ EVD-039 |
 
 | 2027-01-02 | ChatGPT coordinator | رفع PROJECT_STATE إلى 3.0 وتدقيق الروابط الداخلية في نطاق PR #21/#25 | MEM-COMPLETE / MEM-TRACE-001 | PR #21 branch / PR #25 branch | توحيد STATE_STATUS وCURRENT_STEP مع حالة PRs المفتوحة؛ فحص 16 ملفاً (10 + 6) مقابل Git trees، 0 روابط ملفات محلية مكسورة. | VER-075؛ EVD-040؛ لا CI أو product tests أو Arena runtime. |
+
+
+| 2027-01-02T18:22Z | MEM-002 + MEM-TRACE-001 | ChatGPT coordinator | GitHub confirmed PR #21 and #25 merged; main now b51d2c3. PR #22/#23/#24 remain open and are two commits behind main. | Documentation-only continuity and conversation/Arena traceability are now in main; runtime and product validation remain NOT RUN/NOT VERIFIED. |
