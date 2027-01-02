@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fail-closed consistency guard for the A1/A3 documentary reconciliation."""
 from __future__ import annotations
+import html
 import re
 import sys
 import unicodedata
@@ -20,7 +21,12 @@ def require(condition: bool, message: str) -> None:
         raise InvalidDocument(message)
 
 def norm(text: str) -> str:
-    return unicodedata.normalize("NFKC", text).replace("\u00a0", " ")
+    # Decode HTML entities and normalize compatibility forms before inspecting
+    # mapping claims. Strip Unicode format controls (including zero-width
+    # separators) so they cannot conceal contradictory tokens.
+    value = html.unescape(unicodedata.normalize("NFKC", text))
+    value = "".join(ch for ch in value if unicodedata.category(ch) != "Cf")
+    return value.replace("\u00a0", " ")
 
 def split_row(line: str) -> list[str]:
     """Split Markdown table cells, preserving escaped pipes and code-span pipes."""
@@ -85,9 +91,42 @@ def keyed(rows: list[list[str]], key_col: int, label: str) -> dict[str, list[str
         result[key] = row
     return result
 
+def is_cross_reference_only(text: str) -> bool:
+    """Recognize the documented phrase set for a non-primary cross-reference.
+
+    A reference is non-primary only when the text explicitly says
+    "cross-reference only" or says that the cross-reference is not the
+    primary mapping. Ordinary punctuation (including semicolons) has no
+    semantic meaning here.
+    """
+    value = norm(text).lower()
+    has_reference = re.search(r"\\bcross[- ]reference\\b", value) is not None
+    explicit_only = re.search(r"\\bcross[- ]reference\\s+only\\b", value) is not None
+    explicitly_not_primary = (
+        has_reference
+        and re.search(r"\\bnot\\b.*\\bprimary\\s+mapping\\b", value) is not None
+    )
+    return explicit_only or explicitly_not_primary
+
+
 def primary_gates(cell: str) -> set[str]:
-    # Semicolon introduces explicitly non-primary cross-references.
-    return set(ID_GATE.findall(norm(cell).split(";", 1)[0]))
+    """Return all primary gate IDs, excluding only explicitly annotated references.
+
+    Multi-gate rows may use semicolons as ordinary prose punctuation. A gate
+    is excluded only when its own segment explicitly identifies it as a
+    test-command/cross-reference rather than a primary mapping.
+    """
+    value = norm(cell)
+    all_ids = set(ID_GATE.findall(value))
+    non_primary = set()
+    for segment in re.split(r"[;|]", value):
+        lower = segment.lower()
+        if "u-13" in lower and (
+            "cross-reference" in lower
+            or ("test-command" in lower and "reference" in lower)
+        ):
+            non_primary.update(ID_GATE.findall(segment))
+    return all_ids - non_primary
 
 def disposition(text: str, source: str, key: str) -> str:
     value = norm(text).upper()
@@ -155,7 +194,7 @@ def main() -> int:
     reverse_sets = {}
     for gate, row in reverse.items():
         note = norm(row[2]).lower()
-        ids = set() if "cross-reference only" in note else set(ID_A3.findall(norm(row[1])))
+        ids = set() if is_cross_reference_only(note) else set(ID_A3.findall(norm(row[1])))
         require(ids <= EXPECTED_A3, f"{gate} reverse row names non-canonical A3 IDs")
         reverse_sets[gate] = ids
         reject_equivalence(row, gate)
