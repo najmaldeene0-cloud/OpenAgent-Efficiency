@@ -57,3 +57,12 @@
 | 2027-01-02T17:25:23Z | فتح PR #21 لتحديث ذاكرة المشروع بعد PR #20 | فرع جديد من main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`؛ 10 ملفات استمرارية فقط؛ 10 commits ahead / 0 behind عند الفتح؛ لا تغيير على OD أو المنتج. | PR #21؛ head عند الفتح `f2a7c5a27b64f0176b651188877ee4c7325ed676`; CI/product/security/benchmark NOT RUN |
 
 | 2027-01-02T17:27:20Z | فتح PR #22 لإصلاح تعارض بوابات V0–V4 (AF-07) | تصحيح وثائقي في `docs/ARENA_TEAM_PLAYBOOK.md` ليطابق OD-08؛ نطاق ملف واحد؛ لا تعديل على قرارات المالك أو المنتج؛ AF-07 لا يغلق قبل تحديث A1 traceability وإعادة مراجعة A5. | PR #22؛ head `45c0d2aad4aa7979e07e8e57898a3059ad16620c`; compare 1/0؛ لا CI/product/security tests |
+
+
+## MEM-COMPLETE corrective audit — 2027-01-02
+- Live main rechecked at `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` (PR #20 merge).
+- PR #21 live compare corrected: 21 commits ahead / 0 behind, 10 changed files; current HEAD `b01b0087e48ca6b8f5fca7d052e6a9041009bf9e`. The 10-commit figure remains only the opening snapshot, not current metadata.
+- PR #22 remains a one-file, one-commit proposal, but its V4 summary omits OD-08 controls/metrics and V2 wording must explicitly say exact-recovery; changes required.
+- PR #23 contains the corrective review report; its branch is 2 commits ahead, one file, and GitHub currently reports mergeable=false. It has no formal review submission or inline review threads.
+- Fresh PR #2–#6 graph comparisons against main c7fbb7f: #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92 (ahead/behind). All remain OPEN/unmerged.
+- No PR was merged in this corrective audit. CI, Rust build, product tests, runtime security, V4 benchmark and live Arena runtime were NOT RUN / NOT VERIFIED.
