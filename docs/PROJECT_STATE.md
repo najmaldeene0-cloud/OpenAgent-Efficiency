@@ -33,6 +33,7 @@ CURRENT_STEP: 0.3 — بعد اعتماد نظام الذاكرة في main، ا
 | #9 | MEM-001-AUDIT-FIX-02 | MERGED VIA ANCESTOR HISTORY | arena/3366af96-openagent-efficiency | 26335fa788db2b6c99bd01c0e5cc4a4046305e28 | 1ebebb88d02d20f23e3b8d8b7485ce68515429c1 | GitHub marks merged after PR #8 brought its commits into main; no separate PR #9 merge action |
 
 | #10 | MEM-001-AUDIT-FINAL-RECHECK | MERGED | agent/chatgpt/mem-001-final-review | 26335fa788db2b6c99bd01c0e5cc4a4046305e28 | ea34cf8f2b97b98d13ceb696d14c6f7fc8a0d5e0 | merge commit `c83faffd7d906f67bace5a6b6743c2c46ddf33f9`; 7 commits / 14 files |
+| #11 | توثيق حالة الدمج بعد MEM-001 | MERGED | docs/mem001-post-merge-state | cdc62a99a0f3a35ffd65fcd578f19c02a0c3a936 | b431d7da1090c396aec733e2cbaa5264634b29ea | merge commit `482304712d2b9455e3be839a453900f61ae17497`; state-only correction |
 
 ## القرارات والقيود
 OD-01 إلى OD-10 في docs/OWNER-DECISIONS.md معتمدة ولا يغيرها هذا التحديث. لا يبدأ تنفيذ Rust قبل إغلاق بوابات المتطلبات والاعتماديات والخصوصية والتخزين والمحللات وعقد التنفيذ. لا دمج إلا بقرار المالك. لا rebase أو force-push للفروع المتباعدة تلقائياً.
