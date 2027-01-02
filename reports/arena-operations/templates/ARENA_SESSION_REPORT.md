@@ -1,16 +1,30 @@
 # ARENA SESSION REPORT — Required Handover
 
-> Submit this report at the end of every Arena session, including blocked or failed sessions. Do not leave required fields blank: use UNKNOWN, NOT CHECKED, or NOT RUN.
+> Submit this report at the end of every Arena session, including blocked or failed sessions. Do not leave required fields blank: use UNKNOWN, NOT CHECKED, or NOT RUN. Use ISO 8601 timestamps with explicit timezone offsets and identify each timestamp's source and precision.
 
 ## Identity and task contract
 - **Role:** A1 / A2 / A3 / A4 / A5
 - **Task ID:**
+- **Conversation ID / title:**
 - **Arena Session ID:** exact ID or UNKNOWN
 - **Environment label / URL:**
-- **Start time UTC:**
-- **End time UTC:**
 - **Instruction Prompt ID(s):**
+- **Response ID:**
 - **Task contract / source:**
+
+## Timestamp lifecycle — do not collapse distinct events
+| Event | Timestamp (ISO 8601 with offset) | Source | Precision | Notes |
+|---|---|---|---|---|
+| Prompt authored by coordinator | UNKNOWN | UNKNOWN | UNKNOWN | |
+| Prompt delivered to owner | UNKNOWN | UNKNOWN | UNKNOWN | |
+| Prompt actually sent to Arena | UNKNOWN | UNKNOWN | UNKNOWN | Owner report or Arena log; not inferred from ChatGPT delivery |
+| Arena acknowledged prompt | UNKNOWN | UNKNOWN | UNKNOWN | |
+| Session execution started | UNKNOWN | UNKNOWN | UNKNOWN | |
+| Session execution ended | UNKNOWN | UNKNOWN | UNKNOWN | |
+| Response/report created | UNKNOWN | UNKNOWN | UNKNOWN | |
+| Response received by coordinator | UNKNOWN | UNKNOWN | UNKNOWN | |
+| Git push completed | UNKNOWN | UNKNOWN | UNKNOWN | |
+| PR opened / merged | UNKNOWN | UNKNOWN | UNKNOWN | Use GitHub event metadata |
 
 ## Git state
 - **Repository:**
@@ -64,6 +78,8 @@ For each check, label PASS / FAIL / BLOCKED / NOT RUN. Include test names, count
 - **Recommended next action and why:**
 - **Next owner:**
 - **Evidence links:**
+- **Linked Conversation Event IDs:**
+- **Linked Arena Exchange ID(s):**
 
 ## Integrity declaration
 I have distinguished observed facts from assumptions, reported all known failures, and have not claimed tests/builds/pushes that I did not execute and observe.
