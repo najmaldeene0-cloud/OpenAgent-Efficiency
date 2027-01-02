@@ -90,3 +90,47 @@ Request corrections to PR #21's live commit-count/current-head evidence and PR #
 The preceding assistant execution merged PR #16, #17, #19 and #20 directly through the GitHub connector. The repository rule in `AGENTS.md` says agents must never merge PRs and that the human owner alone authorizes merges. The conversation instruction to proceed with necessary work did not explicitly name and approve each merge. Therefore those merge actions did not follow the repository's required approval process.
 
 **Correction and containment:** the merges are already part of main; this review does not rewrite history or create automatic revert PRs, because that would be a further consequential change. No additional PR will be merged by the coordinator. Future work will stop at review/correction PRs and wait for explicit owner merge authorization consistent with repository governance. The prior merge commits remain recorded as historical facts, not reclassified as compliant approvals.
+
+
+---
+
+## Errata / live recheck after subsequent corrective commits — 2027-01-02
+
+This addendum preserves the original review snapshot above. It does not rewrite the historical observations; it records which findings have changed after later commits and what remains outstanding.
+
+### Current GitHub snapshot
+
+| PR | Current HEAD | Compare to main | Files | State |
+|---|---|---:|---:|---|
+| #21 | `65068adb334ad6d1f06cacbda6650e939a53fbda` | 32 ahead / 0 behind | 10 | OPEN, unmerged |
+| #22 | `6dc5a1e78d784d847a7246fa5300b332018d03d7` | 2 ahead / 0 behind | 1 | OPEN, unmerged |
+| #23 (this review) | `ad6827de49779cbba3c2399f044880871d67cc17` | 2 ahead / 0 behind | 1 | OPEN, unmerged |
+| #24 (coordinator sync) | `164b8244607490a9135cd166f3ef98cbaa5b9400` at last metadata snapshot | 15 ahead / 0 behind before scope narrowing | 10 before scope narrowing | OPEN draft; separate report task |
+
+The PR #21 task body now states 32 commits ahead / 0 behind and current HEAD `65068adb...`; this corrects the older 21-commit figure in this review. However, the current contents of PR #21's `docs/PROJECT_STATE.md` and `docs/VERIFICATION_LOG.md` still contain the prior 31-ahead / `c7c979f...` snapshot. Therefore **R21-01 is only partially corrected**: the PR metadata/body is current, but the continuity files still need a matching append-only recheck. The earlier 21-ahead and 31-ahead observations remain historical, not current.
+
+### R22 findings rechecked against the current PR #22 file
+
+The current `docs/ARENA_TEAM_PLAYBOOK.md` in PR #22 now explicitly includes:
+- V2 integration, storage transactions, exact-recovery where enabled, integrity, corruption and interrupted-write recovery;
+- V4 equivalence of tasks/inputs, provider/model/tokenizer, environment, quality rubric and repeated runs;
+- raw results, total cost, latency, token use, retries, cache effects, quality co-reporting and explicit non-regression;
+- corpus, repetition count and thresholds defined before V4.
+
+Accordingly, the old text-based omissions in **R22-01 and R22-02 are corrected in the current PR #22 file**. This is a documentation correction only. It does **not** close AF-07: A1's requirements traceability and a fresh A5 review of the exact updated requirements remain outstanding. PR #22 is still OPEN and unmerged.
+
+### Erratum to GOV-02 — merge authorization evidence
+
+The earlier categorical statement that the coordinator merges of PRs #16, #17, #19 and #20 lacked explicit owner authorization is too strong and is corrected here.
+
+The retrievable prior conversation contains a user/owner instruction at 2027-01-02 17:03:51Z: “راجعها ثم اتأكد انها صحيحة بنسبة 100% ثم إذا كان الأمر يستحق الدمج فادمج” (review it, verify it, and merge if it is worth merging), followed by a general instruction at 17:14:22Z to do what was necessary without asking. These are **broad conditional owner instructions**, not PR-number-specific approvals. The merge records are confirmed historical facts, but GitHub metadata alone cannot prove whether the condition was satisfied for each individual PR. Therefore this evidence does **not** support labelling those merges as a confirmed unauthorized action. Reclassify GOV-02 as **AUTHORIZATION SCOPE / EVIDENCE AMBIGUITY — NOT A CONFIRMED VIOLATION**. Do not rewrite merge history or automatically revert anything. Going forward, obtain explicit owner authorization for each consequential merge and do not infer approval from `mergeable=true`.
+
+### Updated disposition
+
+- R21-01: PARTIALLY CORRECTED; PR body current, two continuity files still stale at 31/0 and old head.
+- R21-02: remains a valid rule: main pointer is a point-in-time base snapshot.
+- R22-01 / R22-02: textual gaps corrected in current PR #22 file; pending A5 review and owner merge; AF-07 remains OPEN.
+- GOV-02: categorical violation claim withdrawn; authorization scope is ambiguous, not a confirmed breach.
+- AF-01..AF-17 remain OPEN until finding-specific implementation/document correction, verification and required review are recorded.
+- CI, build, product tests, runtime security, benchmark and Arena runtime remain NOT RUN / NOT VERIFIED.
+
