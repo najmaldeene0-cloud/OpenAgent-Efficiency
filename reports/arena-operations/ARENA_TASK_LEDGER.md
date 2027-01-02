@@ -71,3 +71,5 @@ PR #2–#6 remain OPEN and unmerged. Current main snapshot 3aab4ff: #2 ahead 3/b
 | MEM-FINAL-CLOSEOUT-PR20 | ChatGPT coordinator | #21 | OPEN | branch `agent/chatgpt/mem-final-closeout-pr20-2027-01-02`; base `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; head at opening `f2a7c5a27b64f0176b651188877ee4c7325ed676`; 10 commits ahead / 0 behind at opening |
 
 Current comparison to main `c7fbb7f`: #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92. All five remain OPEN/unmerged. AF-01..AF-17 remain OPEN.
+
+| AF-07-PLAYBOOK-GATE-ALIGNMENT | ChatGPT coordinator | تصحيح تعريفات V0–V4 في Playbook لتطابق OD-08 | agent/chatgpt/af07-align-playbook-gates | #22 | c7fbb7f7e9b09cb97c865d410fe1cde172b5291f | 45c0d2aad4aa7979e07e8e57898a3059ad16620c | OPEN; 1 commit ahead / 0 behind عند الفتح | `docs/ARENA_TEAM_PLAYBOOK.md` فقط؛ لا تعديل OD أو المنتج؛ AF-07 جزئي حتى تحديث A1 traceability وإعادة مراجعة A5؛ CI/tests NOT RUN |
