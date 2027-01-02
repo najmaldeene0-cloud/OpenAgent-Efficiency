@@ -50,3 +50,6 @@ PR #4 لا يقتصر على استطلاع A3؛ يحتوي أيضاً وثيق�
 **PR #15 closeout — 2027-01-02T16:38:20Z:** PR #15 MERGED/CLOSED; head `00767b6238b4818797c80c8e3342a1e8a82ade4d`; base `bb83a9336593ff43e9bf80743d44799d9d990a91`; merge/main snapshot `af73e9cacad012cb25cf2c377b1813405a5c7b79`. CI/product checks NOT RUN. The separate integrity-repair branch created after this snapshot is not merged.
 
 **MEM-001-PR15-INTEGRITY-REPAIR / PR #16:** OPEN؛ branch `agent/chatgpt/mem-001-pr15-integrity-repair`؛ base `af73e9cacad012cb25cf2c377b1813405a5c7b79`؛ head عند فتح PR `846d70afc3fc0c2bc4d9b20be3dd6dd66741fd5a`؛ 17 commits / 10 files عند الفتح؛ GitHub أعاد mergeable=true عند إعادة القراءة. لا CI أو اختبارات منتج منفذة؛ الدمج قرار المالك وحده.
+
+
+| DOC-OD-ALIGN-001 | ChatGPT coordinator | محاذاة وثائق المشروع العامة مع قرارات المالك المعتمدة دون تغيير OD | agent/chatgpt/od-01-od-06-doc-alignment | #17 | af73e9cacad012cb25cf2c377b1813405a5c7b79 | 707af6279aef0573c58ff45305df8a19ee6eed30 | OPEN; 5 commits ahead / 0 behind؛ 5 ملفات | README.md؛ docs/PROJECT_VISION.md؛ docs/MVP_ROADMAP.md؛ docs/ARCHITECTURE.md؛ docs/FEATURE_MATRIX.md. توثيقي فقط؛ لا تعديل على OD أو المنتج؛ CI والاختبارات NOT RUN؛ ينتظر مراجعة وقرار المالك |
