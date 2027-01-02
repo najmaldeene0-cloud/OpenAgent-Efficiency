@@ -1,4 +1,4 @@
-# سجل المراجعات المستقلة — OpenAgent-Efficiency
+# سجل المراجعات — OpenAgent-Efficiency
 
 **الحالة:** مقترح ضمن PR #8؛ لا يغيّر صلاحيات المالك أو قرارات OD.
 **الغرض:** فصل عمل المنفّذ عن المراجع، وحفظ نتائج المراجعة والاعتراضات وأدلة إغلاقها.
@@ -16,12 +16,19 @@
 
 | Review ID | Date | PR / Task | Reviewer | Reviewed SHA | Review type | Findings | Status |
 |---|---|---|---|---|---|---|---|
-| REV-001 | 2027-01-01 | PR #6 / TASK-A5-STAGE1-REVIEW | A5 (مراجعة مستقلة موثقة في وصف PR) | 65912e2d336b222f1099923ad063adca28852780 | V0 foundation/security design review | 3 BLOCKER, 6 HIGH, 7 MEDIUM, 1 LOW حسب وصف PR #6 | CHANGES REQUESTED |
-| REV-002 | 2027-01-02 | PR #8 / MEM-001 | ChatGPT coordinator (self-check of its own change; not independent) | latest PR #8 head at verification | V0 documentation consistency and link check | 28 internal links checked across 5 files; full product/runtime validation not applicable | SELF-CHECK ONLY |
-| REV-003 | UNKNOWN | PR #2 / TASK-001 | NOT VERIFIED | UNKNOWN | Independent review | No verified independent review record in the sources inspected | NOT REVIEWED |
-| REV-004 | UNKNOWN | PR #3 / TASK-002 | NOT VERIFIED | UNKNOWN | Independent review | No verified independent review record in the sources inspected | NOT REVIEWED |
-| REV-005 | UNKNOWN | PR #4 / TASK-003 | NOT VERIFIED | UNKNOWN | Independent review | No verified independent review record in the sources inspected | NOT REVIEWED |
-| REV-006 | UNKNOWN | PR #5 / TASK-004 | NOT VERIFIED | UNKNOWN | Independent review | No verified independent review record in the sources inspected | NOT REVIEWED |
+| REV-001 | 2027-01-01 | PR #6 / TASK-A5-STAGE1-REVIEW | A5؛ تقرير مراجعة منشور في تعليق issue/PR، وليس GitHub review رسمياً | 65912e2d336b222f1099923ad063adca28852780 | V0 foundation/security design review | 3 BLOCKER, 6 HIGH, 7 MEDIUM, 1 LOW حسب تعليق A5 | CHANGES REQUESTED — OPEN |
+| REV-002 | 2027-01-02 | PR #8 / MEM-001 | ChatGPT coordinator (self-check; not independent) | 5f0e6f6cbbe55b852ec5b1dbadfb86ccd602dde8 (فحص الحالة السابقة؛ ليس مراجعة مستقلة) | V0 documentation self-check | 30 internal links across README and six governance/operational files وفق سجل VER-021 السابق؛ نطاق محدود لا يشمل كل 27 ملفاً | HISTORICAL SELF-CHECK ONLY; recheck pending |
+| REV-003 | UNKNOWN | PR #2 / TASK-001 | NOT VERIFIED | UNKNOWN | Independent review | No verified independent review record in sources inspected | NOT REVIEWED |
+| REV-004 | UNKNOWN | PR #3 / TASK-002 | NOT VERIFIED | UNKNOWN | Independent review | No verified independent review record in sources inspected | NOT REVIEWED |
+| REV-005 | UNKNOWN | PR #4 / TASK-003 | NOT VERIFIED | UNKNOWN | Independent review | No verified independent review record in sources inspected | NOT REVIEWED |
+| REV-006 | UNKNOWN | PR #5 / TASK-004 | NOT VERIFIED | UNKNOWN | Independent review | No verified independent review record in sources inspected | NOT REVIEWED |
+
+## تدقيق مصدر REV-001
+- مصدر النتيجة: تعليق GitHub على PR #6: https://github.com/najmaldeene0-cloud/OpenAgent-Efficiency/pull/6#issuecomment-8290555773
+- التعليق مؤرخ 2027-01-01T20:45:56Z، وpull_request_review_id = null.
+- طلب GET /repos/najmaldeene0-cloud/OpenAgent-Efficiency/pulls/6/reviews أعاد قائمة فارغة [] عند التحقق في 2027-01-02.
+- لذلك يوصف السجل بأنه تقرير A5/تعليق issue، وليس formal GitHub review. لا نغيّر حكم REQUEST CHANGES ولا نعتبره مراجعة مقبولة أو مغلقة.
+- لم يثبت حتى الآن وجود معالجة للنتائج أو إعادة مراجعة تغطي commits أحدث.
 
 ## قالب مراجعة جديد
 - Review ID:

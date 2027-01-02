@@ -1,22 +1,31 @@
 # سجل مهام Arena
 
-| Task ID | الوكيل | الهدف/المخرج | الفرع الفعلي | PR | آخر commit معروف | الحالة عند 2027-01-02 | الدليل/الملاحظة |
-|---|---|---|---|---|---|---|---|
-| TASK-001 | A1 | المتطلبات ومواصفة Stage 1 والتتبع | arena/907d5a0e-openagent-efficiency | #2 | 96dceebed524e15ee5e365231bf366eb679e1c9a | READY FOR REVIEW — OPEN | غير مدمج |
-| TASK-002 | A2 | تدقيق النظام البيئي والاعتماديات والتراخيص | arena/de1684f5-openagent-efficiency | #3 | d11303e6bc4286511aae90f9a7809f04cc50f6fd | READY FOR REVIEW — OPEN | توصيات فقط؛ لا اعتماد فعلي |
-| TASK-003 | A3 | استطلاع جاهزية المستودع والبيئة | arena/1746d88f-openagent-efficiency | #4 | 350f97e8de3bbe69ff0c03f828a450431dddc5fe | READY FOR REVIEW — OPEN | لا تنفيذ منتج |
-| TASK-004 | A4 | استراتيجية الاختبار والقياس V0–V4 | arena/92b5974a-openagent-efficiency | #5 | 2989257c791d437e79a977cf062d1d1921a2d27f | READY FOR REVIEW — OPEN | استراتيجية فقط؛ لا اختبارات منفذة |
-| TASK-005 | A5 | مراجعة الأمن والخصوصية V0 | arena/d9e0d6eb-openagent-efficiency | #6 | 5d3105e (short SHA في وصف PR) | READY FOR REVIEW — OPEN | مراجعة وثائقية |
-| TASK-A5-STAGE1-REVIEW | A5 | مراجعة مستقلة لمواصفة تأسيس Stage 1 | arena/d9e0d6eb-openagent-efficiency | #6 | 65912e2d336b222f1099923ad063adca28852780 | CHANGES REQUESTED | 3 BLOCKER و6 HIGH و7 MEDIUM و1 LOW وفق PR #6 |
-| MEM-001 | ChatGPT / coordinator | نظام ذاكرة المشروع + أرشيف التعليمات والبيئة والأدلة | agent/chatgpt/mem-001-project-memory-system | #8 | آخر HEAD يُعاد التحقق منه من PR #8 | IN PROGRESS | 27 مساراً وثائقياً مقترحاً بعد إضافة فهرس المراجعة وقائمة سلامة الذاكرة؛ PR مفتوح؛ لا دمج |
+| Task ID | الوكيل | الهدف/المخرج | الفرع الفعلي | PR | PR base SHA | آخر commit معروف | الحالة عند 2027-01-02 | الدليل/الملاحظة |
+|---|---|---|---|---|---|---|---|---|
+| TASK-001 | A1 | المتطلبات + مواصفة Stage 1 + traceability | arena/907d5a0e-openagent-efficiency | #2 | f5b970991e9315a332b594ce5303e451f5f93236 | 96dceebed524e15ee5e365231bf366eb679e1c9a | OPEN; ahead 3 / behind 0 | 3 ملفات: docs/MVP_FOUNDATION_SPEC.md؛ docs/REQUIREMENTS_TRACEABILITY.md؛ reports/discovery/A1-requirements-map.md |
+| TASK-002 | A2 | تدقيق النظام البيئي والاعتماديات والتراخيص | arena/de1684f5-openagent-efficiency | #3 | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | d11303e6bc4286511aae90f9a7809f04cc50f6fd | OPEN; ahead 3 / behind 1 | ملفان: reports/discovery/A2-ecosystem-audit.md؛ reports/foundation/A2-dependency-review.md؛ توصيات فقط، لا اعتماد فعلي |
+| TASK-003 | A3 | استطلاع جاهزية المستودع + وثيقة معمارية Stage 1 | arena/1746d88f-openagent-efficiency | #4 | f5b970991e9315a332b594ce5303e451f5f93236 | 350f97e8de3bbe69ff0c03f828a450431dddc5fe | OPEN; ahead 3 / behind 0 | مخرجان: reports/discovery/A3-implementation-recon.md وreports/foundation/A3-rust-architecture.md؛ PR #4 يجمعهما في فرع واحد، ولا يُفصل أو يُعاد تأسيسه تلقائياً |
+| TASK-004 | A4 | استراتيجية الاختبار والقياس V0–V4 | arena/92b5974a-openagent-efficiency | #5 | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | 2989257c791d437e79a977cf062d1d1921a2d27f | OPEN; ahead 1 / behind 1 | ملف واحد: reports/discovery/A4-test-strategy.md؛ لا اختبارات منتج منفذة |
+| TASK-005 | A5 | مراجعة الأمن والخصوصية V0 | arena/d9e0d6eb-openagent-efficiency | #6 | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | 5d3105e (short SHA as stated in PR body; full SHA NOT independently resolved here) | OPEN; part of PR #6, ahead 2 / behind 1 | reports/discovery/A5-security-review.md؛ مراجعة وثائقية |
+| TASK-A5-STAGE1-REVIEW | A5 | مراجعة تأسيس Stage 1 | arena/d9e0d6eb-openagent-efficiency | #6 | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | 65912e2d336b222f1099923ad063adca28852780 | CHANGES REQUESTED (issue comment); PR #6 OPEN | reports/foundation/A5-foundation-review.md؛ 3 BLOCKER و6 HIGH و7 MEDIUM و1 LOW وفق تعليق A5؛ لا formal GitHub review record في endpoint الذي فُحص |
+| MEM-001 | ChatGPT / coordinator | نظام ذاكرة المشروع + سجلات Arena | agent/chatgpt/mem-001-project-memory-system | #8 | f5b970991e9315a332b594ce5303e451f5f93236 | 5f0e6f6cbbe55b852ec5b1dbadfb86ccd602dde8 (قبل commit التصحيح الحالي) | OPEN; 62 commits / 27 files at live check | توثيق مقترح؛ لا دمج؛ رأس الفرع يجب إعادة قراءته بعد التصحيح |
+
+## مصدر المقارنة
+تمت مقارنة رؤوس PR #2–#6 مع main SHA f5b970991e9315a332b594ce5303e451f5f93236 في 2027-01-02:
+- #2: ahead_by=3, behind_by=0.
+- #3: ahead_by=3, behind_by=1.
+- #4: ahead_by=3, behind_by=0.
+- #5: ahead_by=1, behind_by=1.
+- #6: ahead_by=2, behind_by=1.
+هذه أعداد مقارنة GitHub عند الفحص، وليست حكماً على صحة المحتوى أو قابلية الدمج.
 
 ## الحقول الإلزامية لكل مهمة جديدة
 Task ID؛ الوكيل والمنسق؛ وقت الإسناد؛ الهدف والسياق والاعتماديات؛ الملفات المسموحة والممنوعة؛ الفرع وSHA الأساس؛ الحالة وسبب انتقالها؛ commits وPR والملفات؛ الأوامر والإصدارات وexit codes؛ نتائج PASS/FAIL/BLOCKED/NOT RUN؛ المخاطر وقرارات المالك؛ التسليم والمراجع والخطوة التالية.
 
 وجود المهمة في السجل لا يعني اكتمالها. حدّث SHA والحالة بعد كل تغيير مثبت.
 
-
 ## تحديث MEM-001 — 2027-01-02
-تمت إضافة أرشيف prompts وسجل بيئات/جلسات Arena ونموذج handover وفهرس الأدلة. النصوص التاريخية غير المتاحة موسومة SUMMARY/NOT VERIFIED. حالة runtime للجلسات السابقة UNKNOWN؛ لا تستنتج من PRs. أحدث HEAD المرجع هو PR #8 ويجب تحديثه من GitHub قبل أي تسليم.
+تمت إضافة أرشيف prompts وسجل بيئات/جلسات Arena ونموذج handover وفهرس الأدلة. النصوص التاريخية غير المتاحة موسومة SUMMARY/NOT VERIFIED. حالة runtime للجلسات السابقة UNKNOWN؛ لا تستنتج من PRs.
 
-- أضيفت بوابة فحص التداخل قبل إسناد المهام؛ وسجل مراجعات مستقل وقائمة سلامة الذاكرة.
+## ملاحظة جودة السجل
+PR #4 لا يقتصر على استطلاع A3؛ يحتوي أيضاً وثيقة معمارية A3. كما أن PR #2 يحتوي مخرجين إضافيين إلى خريطة المتطلبات. يجب أن تُراجع كل الملفات الثلاثة في #2 والملفين في #4 ضمن نطاقيهما الفعليين، ولا يُعتمد وصف المهمة المختصر بديلاً عن قائمة الملفات.
