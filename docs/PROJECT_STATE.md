@@ -1,6 +1,6 @@
 # PROJECT_STATE — OpenAgent-Efficiency
 
-STATE_VERSION: 1.3
+STATE_VERSION: 1.4
 LAST_UPDATED: 2027-01-02
 STATE_STATUS: PROPOSED_IN_PR — NOT YET MERGED
 REPOSITORY: najmaldeene0-cloud/OpenAgent-Efficiency
@@ -8,7 +8,7 @@ MAIN_BRANCH: main
 VERIFIED_MAIN_COMMIT: f5b970991e9315a332b594ce5303e451f5f93236
 PROJECT_STAGE: مرحلة التأسيس الهندسي — ما قبل التنفيذ البرمجي
 CURRENT_PHASE: المرحلة 0 — الاستلام ومراجعة التكامل الوثائقي
-CURRENT_STEP: 0.1 — إكمال فحص V0 للذاكرة وتجهيز مراجعة المالك
+CURRENT_STEP: 0.1 — استكمال طبقة سجلات التعليمات والجلسات والأدلة وتجهيز مراجعة المالك
 
 هذه اللقطة مقترحة ضمن PR #8. تم التحقق من main مباشرة في 2027-01-02؛ رأس main ما زال f5b970991e9315a332b594ce5303e451f5f93236. لا تصبح هذه الوثيقة مرجع main قبل الدمج.
 
@@ -63,3 +63,20 @@ OD-01 إلى OD-10 في docs/OWNER-DECISIONS.md معتمدة ولا يغيرها
 
 ## حالة الذاكرة
 PR #8 مفتوح وغير مدمج. الملفات المقترحة على فرع PR وليست ذاكرة معتمدة في main. STATE_VERSION 1.2 يعكس هذا التحديث المقترح فقط.
+
+
+## ملحق تحديث الحالة — MEM-001 طبقة الاستمرارية التشغيلية (2027-01-02)
+
+**الحالة:** مقترح في PR #8 فقط؛ غير معتمد في main حتى دمج المالك.
+
+أُضيفت الملفات التالية إلى فرع MEM-001:
+- reports/arena-operations/ARENA_PROMPT_ARCHIVE.md — أرشيف التعليمات مع فصل VERBATIM عن SUMMARY.
+- reports/arena-operations/ARENA_ENVIRONMENT_LOG.md — سجل الجلسات والبيئات وحالة local/commit/push/PR/merge.
+- reports/arena-operations/templates/ARENA_SESSION_REPORT.md — نموذج تسليم إلزامي للجلسات الناجحة والفاشلة والمحجوبة.
+- reports/arena-operations/ARENA_EVIDENCE_INDEX.md — فهرس أدلة وحدود التحقق.
+
+تم تحديث بروتوكول الذاكرة وAGENTS وREADME وسجلات النشاط والمهام والتسليم والتقارير والتحقق. لا توجد أدلة حية تثبت أن جلسات Arena الخمس تعمل حالياً؛ Runtime state = NOT VERIFIED. كما لا توجد تقارير git status نهائية من الجلسات التاريخية تثبت عدم وجود عمل محلي غير منشور. التعليمات التاريخية الكاملة غير متاحة؛ لا يُدّعى أرشفتها حرفياً.
+
+**التحقق:** V0 توثيقي فقط. لم يُشغّل Rust build أو اختبار منتج أو اختبار أمني تنفيذي أو Benchmark. لا تغيير على OD-01..OD-10 ولا كود منتج أو اعتماديات.
+
+**الخطوة التالية:** إكمال فحص اتساق وروابط الملفات الجديدة في فرع PR #8، ثم مراجعة المالك للـdiff واتخاذ قرار الدمج أو طلب التعديل. لا دمج تلقائي.
