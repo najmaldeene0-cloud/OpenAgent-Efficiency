@@ -224,7 +224,7 @@ PR #19 حفظ المراجعة الفريدة في:
 
 | PR | المهمة | HEAD الحالي | المقارنة مع main | الملفات | الحالة |
 |---|---|---|---:|---:|---|
-| #21 | MEM-FINAL-CLOSEOUT-PR20 / MEM-COMPLETE-CORRECTIONS | `65068adb334ad6d1f06cacbda6650e939a53fbda` | 32 ahead / 0 behind | 10 | OPEN / NOT MERGED |
+| #21 | MEM-FINAL-CLOSEOUT-PR20 / MEM-COMPLETE-CORRECTIONS | `358ab505606f3c70a2bd99baddfa4d321fbff13b` | 42 ahead / 0 behind | 10 | OPEN / NOT MERGED؛ تصحيح MEM-002 أُضيف إلحاقياً |
 | #22 | AF-07-PLAYBOOK-GATE-ALIGNMENT | `6dc5a1e78d784d847a7246fa5300b332018d03d7` | 2 ahead / 0 behind | 1 | OPEN / NOT MERGED |
 | #23 | REVIEW-PR21-PR22-CORRECTIVE | `6253a7f5ab61ea7d3a840f6a8c613362431e4934` (بعد إضافة هذا الملحق) | يعاد فحصه بعد التحديث | 1 | OPEN / NOT MERGED |
 | #24 | COORD-SYNC-2027-01-02 | HEAD/compare يؤخذان من GitHub PR metadata؛ commit التقرير الأخير موثق في PR #24 | 4 ملفات متغيرة؛ 0 behind عند آخر مقارنة | 4 | OPEN / DRAFT؛ قيمة mergeable قد تتغير ولا تمثل موافقة المالك |
@@ -233,7 +233,7 @@ PR #19 حفظ المراجعة الفريدة في:
 
 ### 11.2 تصحيح سجل PR #21
 
-تحديث PR #21 في GitHub يذكر HEAD `65068adb...` و32 commits ahead / 0 behind و10 ملفات. لكن محتوى `docs/PROJECT_STATE.md` و`docs/VERIFICATION_LOG.md` على فرع PR #21 ما زال يسجل لقطة أقدم: HEAD `c7c979f2...` و31 ahead / 0 behind. لذلك لا يُعتمد وصف PR #21 بأنه متزامن بالكامل بعد؛ **MEM-002 — اختلاف لقطة PR #21 بين metadata والسجلات — OPEN / NOT VERIFIED**. المطلوب من مالك PR #21 تحديث هذين السجلين بإضافة لقطة جديدة دون حذف أو إعادة كتابة اللقطات السابقة.
+تحديث PR #21 في GitHub يذكر HEAD `65068adb...` و32 commits ahead / 0 behind و10 ملفات. لكن محتوى `docs/PROJECT_STATE.md` و`docs/VERIFICATION_LOG.md` على فرع PR #21 ما زال يسجل لقطة أقدم: HEAD `c7c979f2...` و31 ahead / 0 behind. وقد عولج هذا التناقض الآن: أُضيفت لقطة 32/0 وHEAD 65068 كحدث تاريخي قبل التصحيح إلى الملفات العشرة، مع توضيح أن دفعة التصحيح نفسها غيّرت HEAD. أصبحت metadata الحالية بعد التصحيح HEAD `358ab505606f3c70a2bd99baddfa4d321fbff13b` و42/0. **MEM-002 RESOLVED — documentation/state synchronization only**؛ لا يعني ذلك اختبار المنتج أو دمج PR.
 
 ### 11.3 إعادة تقييم PR #22 وAF-07
 
@@ -271,7 +271,7 @@ PR #19 حفظ المراجعة الفريدة في:
 
 ### 11.7 المسؤوليات التالية
 
-1. صاحب PR #21 / مسؤول الذاكرة: إضافة لقطة 32/0 وHEAD `65068adb...` إلى `PROJECT_STATE` و`VERIFICATION_LOG` مع حفظ اللقطات التاريخية.
+1. **مكتمل:** أضيفت لقطة PR #21 السابقة 32/0 إلى سجلاته العشرة، ثم سُجل HEAD النهائي `358ab505...` و42/0 في وصف PR بعد انتهاء دفعة التصحيح؛ MEM-002 أُغلقت توثيقياً.
 2. A1: حل AF-02 بتوحيد U-ID registry في ملفيه المملوكين، دون تعديل A3.
 3. A3: ينتظر مخرجات A1 ثم يعالج AF-03..AF-09 ضمن مساراته المسموحة.
 4. A4: إعداد `reports/foundation/A4-mvp-test-plan.md` بعقد منفصل بعد تثبيت واجهات A1/A3.
