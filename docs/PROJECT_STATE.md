@@ -4,7 +4,7 @@ STATE_VERSION: 2.4
 LAST_UPDATED: 2027-01-02
 LAST_UPDATED_FIX02_UTC: 2027-01-02T15:31:42Z..15:31:58Z (historical FIX-02 recheck; see VER-029..VER-033)
 LAST_GITHUB_RECHECK_UTC: 2027-01-02T16:38:20Z (PR #15 merged; verified main HEAD af73e9cacad012cb25cf2c377b1813405a5c7b79)
-STATE_STATUS: MERGED — MEM-001 and PR #14/#15 closeout are in main; follow-up integrity repair is proposed on a separate branch
+STATE_STATUS: MERGED — MEM-001 and PR #14/#15 closeout are in main; PR #16 contains follow-up integrity repair and awaits owner review
 REPOSITORY: najmaldeene0-cloud/OpenAgent-Efficiency
 MAIN_BRANCH: main
 VERIFIED_MAIN_COMMIT: af73e9cacad012cb25cf2c377b1813405a5c7b79
@@ -36,6 +36,7 @@ CURRENT_STEP: 0.3 — بعد اعتماد نظام الذاكرة في main، ا
 | #11 | توثيق حالة الدمج بعد MEM-001 | MERGED | docs/mem001-post-merge-state | cdc62a99a0f3a35ffd65fcd578f19c02a0c3a936 | b431d7da1090c396aec733e2cbaa5264634b29ea | merge commit `482304712d2b9455e3be839a453900f61ae17497`; state-only correction |
 | #14 | MEM-001-POST-MERGE-HARDENING | MERGED | agent/chatgpt/mem-001-post-merge-hardening | 407ba26594c3076cb26c7d7087b5cd65825550fd | ff6c9418229c5b2a5d64adb6458153300ca2e965 | 13 وثائق؛ squash merge `bb83a9336593ff43e9bf80743d44799d9d990a91` إلى main؛ 83 إضافة و24 حذفاً؛ لا CI/checks أو اختبارات منتج منفذة |
 | #15 | MEM-001-PR15-INTEGRITY-REPAIR | MERGED | agent/chatgpt/mem-001-merge-closeout | bb83a9336593ff43e9bf80743d44799d9d990a91 | 00767b6238b4818797c80c8e3342a1e8a82ade4d | merge commit `af73e9cacad012cb25cf2c377b1813405a5c7b79`; 9 ملفات وثائقية وفق المراجعة السابقة؛ لا CI أو اختبارات منتج مثبتة |
+| #16 | MEM-001-PR15-INTEGRITY-REPAIR | OPEN | agent/chatgpt/mem-001-pr15-integrity-repair | af73e9cacad012cb25cf2c377b1813405a5c7b79 | 846d70afc3fc0c2bc4d9b20be3dd6dd66741fd5a | 10 ملفات وثائقية؛ 17 commits على الفرع؛ compare ahead 17 / behind 0؛ PR #16 مفتوح للمراجعة؛ لا دمج |
 
 ## القرارات والقيود
 OD-01 إلى OD-10 في docs/OWNER-DECISIONS.md معتمدة ولا يغيرها هذا التحديث. لا يبدأ تنفيذ Rust قبل إغلاق بوابات المتطلبات والاعتماديات والخصوصية والتخزين والمحللات وعقد التنفيذ. لا دمج إلا بقرار المالك. لا rebase أو force-push للفروع المتباعدة تلقائياً.
