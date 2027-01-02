@@ -35,3 +35,9 @@
 | 2027-01-02T16:38:20Z | ChatGPT coordinator (GitHub connector) | تحقق دمج PR #15 ثم بدء إصلاح اتساق الحالة | MEM-001-PR15-INTEGRITY-REPAIR / agent/chatgpt/mem-001-pr15-integrity-repair | PR #15 MERGED/CLOSED؛ main snapshot `af73e9cacad012cb25cf2c377b1813405a5c7b79`؛ رُصدت مراجع bb83 القديمة ونص PR #14 التاريخي غير الموسوم؛ أنشئ فرع إصلاح منفصل من SHA المتحقق، دون كتابة على main | PR #15؛ VER-049..VER-050؛ لا CI/product tests منفذة |
 
 | 2027-01-02T16:43:55Z | ChatGPT coordinator (GitHub connector) | فتح PR #16 بعد فحص التغييرات وتحديث حالة PRs #2–#6 | MEM-001-PR15-INTEGRITY-REPAIR / agent/chatgpt/mem-001-pr15-integrity-repair / #16 | PR #16 OPEN؛ head عند الفتح `846d70afc3fc0c2bc4d9b20be3dd6dd66741fd5a`؛ 10 ملفات و17 commits عند الفتح؛ GitHub أعاد mergeable=true في إعادة القراءة؛ لا دمج | PR #16؛ VER-051..VER-052؛ EVD-021..EVD-022 |
+
+
+| 2027-01-02 | ChatGPT coordinator | مراجعة محادثات المشروع وإصلاح تناقضات وثائق Stage 1 | DOC-OD-ALIGN-001 / agent/chatgpt/od-01-od-06-doc-alignment / #17 | فتح PR #17 بخمسة ملفات وثائقية فقط، base `af73e9c`; HEAD `707af627`; ahead 5 / behind 1 بعد دمج PR #16. سجل الحدث الأولي في فرع PR #16 بعد دمجه ولم يدخل main؛ تُنقل المتابعة إلى فرع مستقل من main. | GitHub PR #16/#17; compare main; VER-053..VER-054; CI/product tests NOT RUN |
+
+
+| 2027-01-02T17:06:10Z | GitHub (owner merge; coordinator verification) | تأكيد دمج PR #16 وتصحيح أثره في سجلات الاستمرارية | MEM-001-PR15-INTEGRITY-REPAIR / PR #16 | PR #16 MERGED/CLOSED؛ merge commit/main `7648181d01fcb5dca8ed9e86a721534b5eb808c8`; كشف فحص المتابعة أن تحديثات PR #17 بعد نقطة الدمج لم تدخل main؛ بدأ فرع متابعة مستقل من main لتسجيل الحدث دون إعادة كتابة التاريخ. | PR #16 metadata; main snapshot; PR #17 compare; VER-054 |
