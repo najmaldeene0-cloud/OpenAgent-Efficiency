@@ -32,3 +32,7 @@ The canonical status vocabulary is defined in `docs/CONVERSATION_ARENA_TRACEABIL
 
 ## Live exchange records
 Create one full record per prompt/response pair using `templates/ARENA_EXCHANGE_RECORD.md`. Keep prompt revisions and response revisions separate. Link every record to the conversation event and GitHub evidence IDs.
+
+
+## Adoption status — 2027-01-02
+This ledger and its status vocabulary were merged into `main` through PR #25 (squash commit `b51d2c319e528867600d1e87615f876406a7e31d`) after explicit owner authorization. This does not retroactively fill unknown timestamps or prove automatic Arena runtime capture.
