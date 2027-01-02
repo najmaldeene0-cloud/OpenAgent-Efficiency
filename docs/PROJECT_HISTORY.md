@@ -41,3 +41,6 @@
 | 2027-01-02T16:35:59Z | مراجعة ودمج PR #14 لتصحيح حالة MEM-001 بعد الدمج | مراجعة 13 ملفاً وثائقياً؛ لا تغيير في OD أو المنتج؛ دمج squash إلى main بالـSHA `bb83a9336593ff43e9bf80743d44799d9d990a91`؛ لم تُشغّل CI أو اختبارات المنتج | PR #14؛ main `bb83a9336593ff43e9bf80743d44799d9d990a91`؛ VER-047..VER-048؛ EVD-019 |
 
 | 2027-01-02T16:38:20Z | دمج PR #15 وتثبيت سجل ما بعد PR #14 | GitHub يؤكد PR #15 MERGED/CLOSED؛ merge commit ورأس main المتحقق `af73e9cacad012cb25cf2c377b1813405a5c7b79`. كشفت المراجعة اللاحقة أن ملفات الحالة لم تُحدّث إلى هذا الرأس وأن بعض نصوص PR #14 بقيت بصيغة حية قديمة؛ بدأ إصلاح وثائقي مستقل على فرع `agent/chatgpt/mem-001-pr15-integrity-repair` دون كتابة على main. | PR #15؛ VER-049..VER-050؛ الإصلاح الحالي لم يُدمج بعد |
+
+
+| 2027-01-02 | ChatGPT coordinator | مراجعة المحادثات الحديثة ومحاذاة وثائق Stage 1 | DOC-OD-ALIGN-001 / PR #17 | كشف تعارضات موثقة بين README وPROJECT_VISION وMVP_ROADMAP وARCHITECTURE وFEATURE_MATRIX وبين OD-01/02/03/04/05/06/08؛ أُنشئ PR #17 توثيقي بخمسة ملفات فقط من main snapshot af73e9c؛ لم يُدمج. جرى تسجيل PR #17 في سجلات الاستمرارية على فرع PR #16، مع تحديث STATE_VERSION إلى 2.5. | PR #17 HEAD 707af627; PR #16 HEAD 3737cb0; VER-053; لا CI/product tests |
