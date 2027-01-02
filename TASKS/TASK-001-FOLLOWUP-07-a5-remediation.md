@@ -65,3 +65,12 @@ Stop and report if exact base/branch state differs, another agent changes an all
 
 ## Progress record
 - 2027-01-02: Created this isolated task branch from FOLLOWUP-06 head `bab2433080f76aa70b1e097fab310220a68f15dd`. No implementation changes yet. Independent A5 findings are accepted as remediation targets pending direct verification and tests.
+
+
+## Progress record — remediation implementation (2027-01-02)
+
+- Created isolated branch `agent/chatgpt/task-001-followup-07-a5-remediation-20270102` from FOLLOWUP-06 head `bab2433080f76aa70b1e097fab310220a68f15dd`; the branch's first commit adds this contract.
+- Implemented source changes on this branch: hardened the Python traceability checker; corrected the exact historical SHA/comparison wording in the spec; removed literal escaped newline characters in the A1 map; made the A3-U-07/A3-U-08 traceability disposition labels explicit so the three crosswalks can be compared consistently.
+- The checker is designed to validate exactly ten A3 forward rows, exactly fifteen canonical reverse gates, duplicate-key rejection, primary mapping-set equality across spec/A1 map/traceability, reverse/forward equality for every gate, disposition agreement across all three documents, Unicode NFKC normalization, escaped/code-span pipes, and the REQ-10/T-10 and glossary/evidence invariants. These are implementation intentions pending execution; they are **not yet verified**.
+- **NOT RUN by coordinator:** Python syntax compilation, checker on a real checkout, positive/negative adversarial fixture suite, `git diff --check`, Markdown link/table checks. GitHub content readback is not a substitute for executing Python. Do not treat the implementation as accepted until Arena or another independent environment runs the exact commands against this branch's exact final HEAD and supplies logs/exit codes.
+- NF-01, NF-03, NF-04 were preserved. NF-02 wording is corrected for the exact commit pairs; historical counts are not generalized between heads. AF-02 remains OPEN/BLOCKER. No PR opened, no merge, no main/PR #2/#4/#29/owner-decision/A3 source/memory ledger writes.
