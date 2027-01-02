@@ -27,7 +27,7 @@
 
 | 2027-01-02 | ChatGPT coordinator | استئناف بعد دمج MEM-001 والتحقق الحي من الحالة | MEM-001-POST-MERGE-HARDENING / agent/chatgpt/mem-001-post-merge-hardening | تأكيد PR #8/#9/#10/#11 MERGED؛ main HEAD 407ba26594c3076cb26c7d7087b5cd65825550fd؛ اكتشاف مراجع حالة قديمة في ملفات البروتوكول والسجلات وبدء تصحيحها على فرع منفصل؛ لا كتابة على main | GitHub PR #8–#11؛ commit main 407ba265؛ PR #2–#6 comparisons 3/76, 3/77, 3/76, 1/77, 2/77 |
 
-| 2027-01-02 | ChatGPT coordinator | تحديث نهائي لسجلات ما بعد الدمج بعد إنشاء PR #14 | MEM-001-POST-MERGE-HARDENING / agent/chatgpt/mem-001-post-merge-hardening / #14 | PR #14 OPEN؛ remote HEAD 1eaec56711d4349d570c9e5ba47a2bf196c6e2d4؛ 23 commits / 13 files؛ 30 روابط داخلية مفحوصة بلا كسر؛ checks/statuses = 0؛ mergeability UNKNOWN أثناء إعادة الحساب | PR #14؛ VER-044 وVER-046؛ MEMCHK-007 |
+| 2027-01-02 | ChatGPT coordinator | **Historical pre-merge snapshot:** تحديث سجلات PR #14 قبل الدمج | MEM-001-POST-MERGE-HARDENING / agent/chatgpt/mem-001-post-merge-hardening / #14 | عند هذا الفحص كان PR #14 OPEN؛ remote HEAD 1eaec56711d4349d570c9e5ba47a2bf196c6e2d4؛ 23 commits / 13 files؛ 30 روابط داخلية مفحوصة بلا كسر؛ checks/statuses = 0؛ mergeability UNKNOWN أثناء إعادة الحساب؛ دُمج لاحقاً | PR #14؛ VER-044 وVER-046؛ MEMCHK-007 |
 
 
 | 2027-01-02T16:35:59Z | ChatGPT coordinator | مراجعة ودمج PR #14 وتأكيد main | MEM-001-POST-MERGE-HARDENING / #14 | مراجعة 13 ملفاً وثائقياً؛ دمج squash؛ PR #14 MERGED/CLOSED؛ main HEAD `bb83a9336593ff43e9bf80743d44799d9d990a91`؛ لا CI أو اختبارات منتج منفذة | GitHub PR #14؛ merge commit `bb83a9336593ff43e9bf80743d44799d9d990a91`؛ VER-047..VER-048 |
