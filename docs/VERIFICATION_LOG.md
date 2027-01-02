@@ -142,3 +142,5 @@
 
 
 | VER-074 | V0 | إعادة فحص اتساق سجلات الذاكرة وPR #21–#25 وإصلاح قاموس حالات MEM-TRACE-001 | PASS (documentation/GitHub scope) | main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; metadata: #21 358ab505 (42/0, 10 files), #22 6dc5a1e (2/0, 1 file), #23 c662c5d (4/0, 1 file), #24 aa911d2 (38/0, 4 files), #25 2345817 (9/0, 6 files). تم تعريف RESPONSE_REPORTED وCHANGES_REQUESTED_REPORTED وCOMPLETE في البروتوكول، وإحالة سجل التبادلات إلى القاموس. | PR #25 mergeable=false عند الفحص؛ لم يُشخّص سببها. لم تُشغّل CI/build/product/security/benchmark؛ Arena runtime وworktrees NOT VERIFIED؛ لا formal review أو merge مدعى. |
+
+| VER-075 | V0 | تدقيق روابط الملفات الداخلية واتساق رأس PROJECT_STATE بعد MEM-TRACE-001 | PASS (documentation-only) | فُحصت 10 ملفات في شجرة PR #21 عند commit `dc890edf6eb83f1ed2614b00ab08ac6f7437f4dc` و6 ملفات في شجرة PR #25 عند `2345817ffc993ae0cb73049fa0a04e9030e5ddb4`; لم توجد روابط Markdown محلية مكسورة. PROJECT_STATE top-level: STATE_VERSION 3.0، PR #21–#25 OPEN/UNMERGED، CURRENT_STEP 0.8. | فحص روابط الملفات في النطاق المحدد فقط؛ لا تدقيق كامل لكل المستودع، ولا فحص anchors، ولا CI/build/product/security/benchmark/Arena runtime. |
