@@ -162,3 +162,22 @@ MEM-001 مدمج في main. الخطوة التالية هي مراجعة محت
 - main combined statuses and push workflow runs were empty. CI, Rust build, Cargo audit, product tests, runtime security, crash/concurrency, V4 benchmark = NOT RUN. Arena runtime/worktree = NOT VERIFIED.
 - **GOV-02 correction:** prior context contains the owner's broad conditional instruction (2027-01-02 17:03:51Z) to review and, if worthwhile, merge, followed by a general instruction to proceed without asking. This is not per-PR named approval, but it makes the earlier categorical statement of no authorization too strong. Correct classification: AUTHORIZATION SCOPE / EVIDENCE AMBIGUITY — NOT A CONFIRMED VIOLATION. No historical merge is reverted or rewritten.
 
+
+
+## متابعة تصحيحية بعد إنشاء MEM-TRACE-001 — 2027-01-02
+
+هذه لقطة GitHub موثقة بتاريخ اليوم، وليست حالة دائمة. رأس main الذي أُعيد التحقق منه: `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`.
+
+| PR | الحالة عند الفحص | HEAD | المقارنة مع main | النطاق |
+|---|---|---|---|---|
+| #21 | OPEN / NOT MERGED | `358ab505606f3c70a2bd99baddfa4d321fbff13b` | 42 ahead / 0 behind | 10 ملفات استمرارية |
+| #22 | OPEN / NOT MERGED | `6dc5a1e78d784d847a7246fa5300b332018d03d7` | 2 ahead / 0 behind | ARENA_TEAM_PLAYBOOK فقط؛ AF-07 ما زالت OPEN لحين A1/A5 |
+| #23 | OPEN / NOT MERGED | `c662c5d8ecb31314aea9b1e916122037f4869a0b` | 4 ahead / 0 behind | تقرير مراجعة وتصحيحات |
+| #24 | OPEN / DRAFT | `aa911d2da2207c34764986691e52c6c342ca27d4` | 38 ahead / 0 behind | 4 ملفات تنسيق وتقارير، لا تتداخل مع ملفات PR #21 العشرة |
+| #25 | OPEN / NOT MERGED | `2345817ffc993ae0cb73049fa0a04e9030e5ddb4` | 9 ahead / 0 behind | 6 ملفات تتبع محادثات وArena |
+
+PR #25 يحتوي الآن تعريفاً صريحاً للحالات التاريخية `RESPONSE_REPORTED` و`CHANGES_REQUESTED_REPORTED`، ويفصل `COMPLETE` الإداري عن `VERIFIED`. أُضيفت هذه المعالجة في commits `f5663a223e4ed5b5f21370e1228a57f5543b675a` و`2345817ffc993ae0cb73049fa0a04e9030e5ddb4`. GitHub أعاد mergeable=false لـPR #25 عند الفحص؛ لم يُفترض سبب التعارض ولم تُنفذ محاولة دمج.
+
+حالة PR #21 أعلاه هي لقطة قبل إلحاق هذا التحديث؛ أي commits تضاف إلى فرعه ستغير HEAD وعدد commits. يجب إعادة قراءة metadata بعد اكتمال التحديث وعدم نسخ هذه اللقطة بوصفها الرأس النهائي.
+
+CI/build/product/security/benchmark NOT RUN؛ Arena runtime/local worktrees NOT VERIFIED؛ لا formal approval أو merge مدعى. AF-01..AF-17 ما زالت OPEN ما لم يوجد سجل إغلاق مستقل بأدلة.
