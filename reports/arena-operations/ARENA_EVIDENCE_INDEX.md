@@ -71,3 +71,39 @@ Use sequential EVD-NNN. Each Arena completion report must cite evidence IDs and 
 
 
 | EVD-027 | دمج PR #19 واعتماد أرشيف COORD-REVIEW-001 | GITHUB_PR / GITHUB_COMMIT / GITHUB_FILE | PR #19 MERGED؛ main `17911592147a3b01a31bc9e2a8369a01a617d6cb`; archive `reports/reviews/COORD-REVIEW-001-PR2-6-ARCHIVE.md` | يثبت merge وحفظ السجل في main؛ لا CI أو product tests أو Arena runtime. | PASS |
+| EVD-028 | PR #20 merge and verified main snapshot | GITHUB_PR / GITHUB_COMMIT | PR #20 MERGED/CLOSED at 2027-01-02T17:19:54Z; merge/main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; 5 documentation files | Proves remote merge only; no CI/product/runtime-security/benchmark pass. | PASS |
+| EVD-029 | Current divergence of PR #2–#6 from main after PR #20 | GITHUB_COMPARE / GITHUB_PR | main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92 (ahead/behind); all remain OPEN | Git graph metadata only; no content quality, test, or mergeability conclusion. | PASS |
+| EVD-030 | PR #18 superseded without merge | GITHUB_PR / GITHUB_COMPARE | PR #18 branch based on `7648181d01fcb5dca8ed9e86a721534b5eb808c8`; 10 continuity files; later main advances through PR #19/#20 made its state snapshot stale; no merge commit | Supersession only; unique remaining corrections are carried by PR #21; no loss of A5 findings or owner decisions. | PASS |
+| EVD-031 | PR #22 partial remediation of AF-07 | GITHUB_PR / GITHUB_COMPARE / GITHUB_FILE | PR #22 OPEN; one file `docs/ARENA_TEAM_PLAYBOOK.md`; head `45c0d2aad4aa7979e07e8e57898a3059ad16620c`; ahead 1 / behind 0; V0–V4 definitions aligned with OD-08 | Proves a documentation proposal only; AF-07 remains open pending A1 traceability alignment and A5 re-review; no CI/product/security tests. | PASS |
+
+
+| EVD-032 | Current PR #21 compare and changed-file scope | GITHUB_PR / GITHUB_COMPARE | Base c7fbb7f; HEAD b01b0087e48ca6b8f5fca7d052e6a9041009bf9e; 21 commits ahead / 0 behind; 10 files | Contradicts current “10 commits ahead” claim; 10 commits is opening snapshot only. |
+| EVD-033 | PR #22 gate-summary comparison with OD-08 | GITHUB_PR / GITHUB_FILE / OWNER_DECISION | HEAD 45c0d2aad4aa7979e07e8e57898a3059ad16620c; one file; V4 details incomplete; V2 exact-recovery wording absent | Changes required; AF-07 remains open. |
+| EVD-034 | PR #23 corrective review record | GITHUB_PR / GITHUB_FILE | HEAD ad6827de49779cbba3c2399f044880871d67cc17; two commits / one report file; mergeable=false | Review report is a coordinator self-check, not independent review; no merge. |
+| EVD-035 | Formal review and inline-thread endpoint checks | GITHUB_REVIEW / GITHUB_REVIEW_THREADS | PR #21, #22 and #23 each returned empty reviews and empty review threads. | No approval or independent review may be inferred. |
+| EVD-036 | PR #2–#6 latest graph comparisons | GITHUB_COMPARE | Against c7fbb7f: #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92. | Graph state only; all five remain open/unmerged. |
+
+| EVD-037 | Latest corrective PR metadata recheck | GITHUB_PR / GITHUB_COMPARE | PR #21 HEAD c7c979f (31 ahead/0 behind; 10 files); PR #22 HEAD 6dc5a1e (2/0; one file); PR #23 HEAD ad6827d (2/0; one file); all OPEN, mergeable=true. | Mergeability is not review approval; formal reviews and threads remain absent. |
+
+
+## تصحيح لقطة PR #21 وإعادة المزامنة — 2027-01-02 (لقطة ما قبل هذا التصحيح)
+
+**تنبيه تاريخي:** قبل بدء هذا التصحيح الإلحاقي مباشرة، أكد GitHub أن PR #21 عند HEAD `65068adb334ad6d1f06cacbda6650e939a53fbda`، والمقارنة 32 commits ahead / 0 behind، و10 ملفات. كانت بعض سجلات هذا الفرع لا تزال تشير إلى HEAD `c7c979f2e01ccffead6c3eb3591900a6a1ac45cd` و31/0؛ هذا هو التناقض الذي عالجه هذا التصحيح. commits هذا التصحيح نفسه تغيّر HEAD وعدد commits، لذلك **لا تستخدم 65068/32 كرأس حالي بعد هذا التصحيح**؛ خذ الرأس والعدد الحاليين من GitHub metadata بعد اكتمال commits أدناه، مع الاحتفاظ بهذه اللقطة كدليل تاريخي.
+
+- main المرجعي: `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`.
+- PR #21: قبل هذا التصحيح HEAD `65068adb...`, 32/0, 10 files.
+- PR #22: HEAD `6dc5a1e78d784d847a7246fa5300b332018d03d7`, 2/0, one file. Playbook now includes V2 exact-recovery and full OD-08 V4 controls; AF-07 remains OPEN pending A1 traceability and A5 re-review.
+- PR #23: HEAD `6253a7f5ab61ea7d3a840f6a8c613362431e4934`, 3/0, one file. Its errata corrects stale R21/R22 review snapshots and withdraws the categorical GOV-02 violation claim.
+- PR #24: HEAD `09c983632cc83e9c681c3e8928e70ae2e3e59454`, 32/0, four files. Its scope is now disjoint from PR #21; six shared continuity files were restored to base main on PR #24.
+- PR #2–#6 remain OPEN / NOT MERGED; compare ahead/behind: #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92.
+- Formal GitHub review arrays for PR #21–#24 were empty at this recheck. Mergeability is not approval.
+- main combined statuses and push workflow runs were empty. CI, Rust build, Cargo audit, product tests, runtime security, crash/concurrency, V4 benchmark = NOT RUN. Arena runtime/worktree = NOT VERIFIED.
+- **GOV-02 correction:** prior context contains the owner's broad conditional instruction (2027-01-02 17:03:51Z) to review and, if worthwhile, merge, followed by a general instruction to proceed without asking. This is not per-PR named approval, but it makes the earlier categorical statement of no authorization too strong. Correct classification: AUTHORIZATION SCOPE / EVIDENCE AMBIGUITY — NOT A CONFIRMED VIOLATION. No historical merge is reverted or rewritten.
+
+
+| EVD-038 | PR #21 metadata/state mismatch and corrective append-only synchronization | GITHUB_PR / GITHUB_COMPARE / GITHUB_FILE | Pre-correction PR #21 HEAD `65068adb334ad6d1f06cacbda6650e939a53fbda`, 32/0, 10 files; state/log still contained `c7c979f...` / 31/0; corrective append added to all 10 PR #21 continuity files. PR #22 `6dc5a1e...` 2/0; PR #23 `6253a7f...` 3/0; PR #24 `09c9836...` 32/0, 4 files. | Snapshot before correction commits; re-read live PR #21 HEAD after batch. No tests or approval inferred. |
+
+
+| EVD-039 | Live main/PR #21–#25 state and MEM-TRACE-001 status-vocabulary correction | GITHUB_PR / GITHUB_COMPARE / GITHUB_FILE | main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; PR #21 `358ab505606f3c70a2bd99baddfa4d321fbff13b` (42/0 before this update); #22 `6dc5a1e78d784d847a7246fa5300b332018d03d7` (2/0); #23 `c662c5d8ecb31314aea9b1e916122037f4869a0b` (4/0); #24 `aa911d2da2207c34764986691e52c6c342ca27d4` (38/0); #25 `2345817ffc993ae0cb73049fa0a04e9030e5ddb4` (9/0). PR #25 docs commits `f5663a2` and `2345817`. | Proves remote refs and changed-file graph at check time, plus current branch file contents; PR #25 mergeable=false; no CI/product/Arena runtime or formal approval inferred. |
+
+| EVD-040 | PROJECT_STATE v3.0 and scoped internal Markdown link audit | GITHUB_FILE / GITHUB_TREE / COMMAND_RESULT | PR #21 tree at `dc890edf6eb83f1ed2614b00ab08ac6f7437f4dc` (10 changed continuity files); PR #25 tree at `2345817ffc993ae0cb73049fa0a04e9030e5ddb4` (6 changed traceability files); scoped audit found 0 broken local file links. | Confirms only the 16 checked files and their local file targets; does not prove all-repository link integrity, anchor validity, CI, product behavior, security, or Arena runtime. |

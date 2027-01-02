@@ -43,3 +43,39 @@
 
 
 | 2027-01-02T17:18:31Z | ChatGPT coordinator | إغلاق PR #19 بعد اعتماد أرشيف COORD-REVIEW-001 وتحديث الحالة | COORD-REVIEW-001-CLOSEOUT / #19 | agent/chatgpt/coord-pr13-closeout-2027-01-02 | head ee0402ea16cf9c418cf20e2b7ebfbaf34d3425ce | MERGED؛ merge/main snapshot 17911592147a3b01a31bc9e2a8369a01a617d6cb | PR #19؛ VER-057 |
+
+| 2027-01-02T17:19:54Z | GitHub (owner-authorized merge; coordinator verification) | تأكيد دمج PR #20 وتثبيت الحالة بعد PR #19 | STATE-CLOSEOUT-PR19 / PR #20 | PR #20 MERGED/CLOSED؛ merge/main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; PROJECT_STATE أصبح 2.6. | PR #20; VER-059; CI/product/security/benchmark NOT RUN |
+| 2027-01-02T17:20Z | ChatGPT coordinator | إغلاق PR #18 بوصفه متقادماً وإعادة تنظيم متابعة الذاكرة | MEM-001-PR17-CONTINUITY-CLOSEOUT / #18 | PR #18 لم يُدمج؛ أصبح متجاوزاً بعد PR #19/#20؛ تُنقل فقط الفجوات غير المغطاة إلى PR #21 من main الحالي. | PR #18; PR #21; VER-060 |
+
+| 2027-01-02T17:25:23Z | ChatGPT coordinator (GitHub connector) | فتح PR #21 لتحديث الذاكرة بعد دمج PR #20 | MEM-FINAL-CLOSEOUT-PR20 / agent/chatgpt/mem-final-closeout-pr20-2027-01-02 / #21 | فرع من main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; 10 ملفات استمرارية؛ head عند الفتح `f2a7c5a27b64f0176b651188877ee4c7325ed676`; 10 commits ahead / 0 behind عند الفتح؛ لا دمج | PR #21; VER-061; CI/product/security/benchmark NOT RUN |
+
+| 2027-01-02T17:27:20Z | ChatGPT coordinator (GitHub connector) | فتح PR #22 لتصحيح بوابات V0–V4 وفق OD-08 | AF-07-PLAYBOOK-GATE-ALIGNMENT / agent/chatgpt/af07-align-playbook-gates / #22 | ملف واحد فقط؛ HEAD `45c0d2aad4aa7979e07e8e57898a3059ad16620c`; compare 1 ahead / 0 behind؛ لا تغيير OD/منتج؛ AF-07 لا يغلق حتى A1 traceability | PR #22; VER-062; no CI/product/security/benchmark tests |
+
+
+| 2027-01-02 | ChatGPT coordinator (GitHub connector) | Corrective audit of MEM-FINAL-CLOSEOUT-PR20 and AF-07 | MEM-COMPLETE / PR #21–#23 | PR #21 HEAD b01b0087; compare 21/0, 10 files; PR #22 HEAD 45c0d2a; compare 1/0, one file; PR #23 HEAD ad6827d; compare 2/0, one file, mergeable=false | Detected PR #21 stale commit count and PR #22 incomplete OD-08 summary; no formal review records; no merge performed | VER-063..VER-070 |
+
+
+| 2027-01-02 | ChatGPT coordinator | Correct PR #21 live count/HEAD evidence and complete OD-08 wording in PR #22; recheck PR #23 | MEM-COMPLETE / PR #21–#23 | #21 HEAD c7c979f, 31/0, 10 files; #22 HEAD 6dc5a1e, 2/0, one file; #23 HEAD ad6827d, 2/0, one file; all OPEN and mergeable=true | Formal reviews absent; owner review required; no merge; CI/product/security/benchmark NOT RUN; Arena runtime NOT VERIFIED | VER-071 |
+
+
+## تصحيح لقطة PR #21 وإعادة المزامنة — 2027-01-02 (لقطة ما قبل هذا التصحيح)
+
+**تنبيه تاريخي:** قبل بدء هذا التصحيح الإلحاقي مباشرة، أكد GitHub أن PR #21 عند HEAD `65068adb334ad6d1f06cacbda6650e939a53fbda`، والمقارنة 32 commits ahead / 0 behind، و10 ملفات. كانت بعض سجلات هذا الفرع لا تزال تشير إلى HEAD `c7c979f2e01ccffead6c3eb3591900a6a1ac45cd` و31/0؛ هذا هو التناقض الذي عالجه هذا التصحيح. commits هذا التصحيح نفسه تغيّر HEAD وعدد commits، لذلك **لا تستخدم 65068/32 كرأس حالي بعد هذا التصحيح**؛ خذ الرأس والعدد الحاليين من GitHub metadata بعد اكتمال commits أدناه، مع الاحتفاظ بهذه اللقطة كدليل تاريخي.
+
+- main المرجعي: `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`.
+- PR #21: قبل هذا التصحيح HEAD `65068adb...`, 32/0, 10 files.
+- PR #22: HEAD `6dc5a1e78d784d847a7246fa5300b332018d03d7`, 2/0, one file. Playbook now includes V2 exact-recovery and full OD-08 V4 controls; AF-07 remains OPEN pending A1 traceability and A5 re-review.
+- PR #23: HEAD `6253a7f5ab61ea7d3a840f6a8c613362431e4934`, 3/0, one file. Its errata corrects stale R21/R22 review snapshots and withdraws the categorical GOV-02 violation claim.
+- PR #24: HEAD `09c983632cc83e9c681c3e8928e70ae2e3e59454`, 32/0, four files. Its scope is now disjoint from PR #21; six shared continuity files were restored to base main on PR #24.
+- PR #2–#6 remain OPEN / NOT MERGED; compare ahead/behind: #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92.
+- Formal GitHub review arrays for PR #21–#24 were empty at this recheck. Mergeability is not approval.
+- main combined statuses and push workflow runs were empty. CI, Rust build, Cargo audit, product tests, runtime security, crash/concurrency, V4 benchmark = NOT RUN. Arena runtime/worktree = NOT VERIFIED.
+- **GOV-02 correction:** prior context contains the owner's broad conditional instruction (2027-01-02 17:03:51Z) to review and, if worthwhile, merge, followed by a general instruction to proceed without asking. This is not per-PR named approval, but it makes the earlier categorical statement of no authorization too strong. Correct classification: AUTHORIZATION SCOPE / EVIDENCE AMBIGUITY — NOT A CONFIRMED VIOLATION. No historical merge is reverted or rewritten.
+
+
+| 2027-01-02 | ChatGPT coordinator | تصحيح MEM-002 في سجلات PR #21 العشرة وإعادة تصنيف GOV-02 | MEM-COMPLETE / PR #21–#24 | PR #21 قبل التصحيح 65068adb / 32/0 / 10 files؛ PR #22 6dc5a1e / 2/0؛ PR #23 6253a7f / 3/0؛ PR #24 09c9836 / 32/0 / 4 files. | أضيفت سجلات إلحاقية؛ metadata PR #21 تتغير بسبب commits التصحيح؛ لا merge/CI/product tests/Arena runtime. | VER-072..073 |
+
+
+| 2027-01-02 | ChatGPT coordinator | إعادة فحص PR #21–#25 وإصلاح قاموس حالات التبادلات في PR #25 | MEM-TRACE-001 / PR #25 / agent/chatgpt/conversation-arena-traceability-v1 | main c7fbb7f؛ PR #25 بعد التصحيح HEAD 2345817 (9/0، 6 ملفات)؛ PR #21 HEAD 358ab505 (42/0، 10 ملفات قبل إلحاق هذا التحديث)؛ #22 6dc5a1e؛ #23 c662c5d؛ #24 aa911d2. | قاموس الحالات صار يعرّف الحالات التاريخية ويفصل الإغلاق الإداري عن التحقق. PR #25 OPEN وmergeable=false؛ يلزم تشخيص التعارض قبل أي دمج. لا CI/product/Arena runtime. | VER-074؛ EVD-039 |
+
+| 2027-01-02 | ChatGPT coordinator | رفع PROJECT_STATE إلى 3.0 وتدقيق الروابط الداخلية في نطاق PR #21/#25 | MEM-COMPLETE / MEM-TRACE-001 | PR #21 branch / PR #25 branch | توحيد STATE_STATUS وCURRENT_STEP مع حالة PRs المفتوحة؛ فحص 16 ملفاً (10 + 6) مقابل Git trees، 0 روابط ملفات محلية مكسورة. | VER-075؛ EVD-040؛ لا CI أو product tests أو Arena runtime. |

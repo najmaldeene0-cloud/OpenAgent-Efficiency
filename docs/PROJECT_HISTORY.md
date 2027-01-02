@@ -50,3 +50,45 @@
 
 
 | 2027-01-02T17:18:31Z | دمج PR #19 لتحديث سجلات COORD-REVIEW-001 | squash merge؛ main HEAD المتحقق `17911592147a3b01a31bc9e2a8369a01a617d6cb`; أرشيف PR #13 والسجلات المصححة أصبحت في main | PR #19؛ EVD-027 |
+
+| 2027-01-02T17:19:54Z | دمج PR #20 وتثبيت لقطة main بعد PR #19 | GitHub يؤكد PR #20 MERGED/CLOSED؛ merge commit/main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; رفع PROJECT_STATE إلى 2.6 وسجل دمج PR #19. | PR #20؛ VER-059؛ لا CI/product/security/benchmark tests |
+| 2027-01-02T17:20Z | إغلاق PR #18 بوصفه متقادماً | لم يُدمج؛ مخرجات تحديث الحالة فيه أصبحت متداخلة/متجاوزة بعد PR #19 و#20؛ تُحفظ الحاجة المتبقية لتحديث بروتوكول الذاكرة وسجلات Arena في PR #21 مبني على main الحالي. | PR #18؛ PR #21؛ VER-060 |
+
+| 2027-01-02T17:25:23Z | فتح PR #21 لتحديث ذاكرة المشروع بعد PR #20 | فرع جديد من main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`؛ 10 ملفات استمرارية فقط؛ 10 commits ahead / 0 behind عند الفتح؛ لا تغيير على OD أو المنتج. | PR #21؛ head عند الفتح `f2a7c5a27b64f0176b651188877ee4c7325ed676`; CI/product/security/benchmark NOT RUN |
+
+| 2027-01-02T17:27:20Z | فتح PR #22 لإصلاح تعارض بوابات V0–V4 (AF-07) | تصحيح وثائقي في `docs/ARENA_TEAM_PLAYBOOK.md` ليطابق OD-08؛ نطاق ملف واحد؛ لا تعديل على قرارات المالك أو المنتج؛ AF-07 لا يغلق قبل تحديث A1 traceability وإعادة مراجعة A5. | PR #22؛ head `45c0d2aad4aa7979e07e8e57898a3059ad16620c`; compare 1/0؛ لا CI/product/security tests |
+
+
+## MEM-COMPLETE corrective audit — 2027-01-02
+- Live main rechecked at `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` (PR #20 merge).
+- PR #21 live compare corrected: 21 commits ahead / 0 behind, 10 changed files; current HEAD `b01b0087e48ca6b8f5fca7d052e6a9041009bf9e`. The 10-commit figure remains only the opening snapshot, not current metadata.
+- PR #22 remains a one-file, one-commit proposal, but its V4 summary omits OD-08 controls/metrics and V2 wording must explicitly say exact-recovery; changes required.
+- PR #23 contains the corrective review report; its branch is 2 commits ahead, one file, and GitHub currently reports mergeable=false. It has no formal review submission or inline review threads.
+- Fresh PR #2–#6 graph comparisons against main c7fbb7f: #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92 (ahead/behind). All remain OPEN/unmerged.
+- No PR was merged in this corrective audit. CI, Rust build, product tests, runtime security, V4 benchmark and live Arena runtime were NOT RUN / NOT VERIFIED.
+
+
+| 2027-01-02 | Corrective branch updates after PR #23 review | PR #21 continuity evidence corrected to live 31/0 and current HEAD c7c979f; PR #22 Playbook updated with exact V2 recovery and full OD-08 V4 controls; PR #23 remains a coordinator review report, not independent approval. Latest metadata: #21/#22/#23 open, mergeable=true; no formal review submissions or inline threads. | PR #21–#23; VER-071; EVD-037 |
+
+
+## تصحيح لقطة PR #21 وإعادة المزامنة — 2027-01-02 (لقطة ما قبل هذا التصحيح)
+
+**تنبيه تاريخي:** قبل بدء هذا التصحيح الإلحاقي مباشرة، أكد GitHub أن PR #21 عند HEAD `65068adb334ad6d1f06cacbda6650e939a53fbda`، والمقارنة 32 commits ahead / 0 behind، و10 ملفات. كانت بعض سجلات هذا الفرع لا تزال تشير إلى HEAD `c7c979f2e01ccffead6c3eb3591900a6a1ac45cd` و31/0؛ هذا هو التناقض الذي عالجه هذا التصحيح. commits هذا التصحيح نفسه تغيّر HEAD وعدد commits، لذلك **لا تستخدم 65068/32 كرأس حالي بعد هذا التصحيح**؛ خذ الرأس والعدد الحاليين من GitHub metadata بعد اكتمال commits أدناه، مع الاحتفاظ بهذه اللقطة كدليل تاريخي.
+
+- main المرجعي: `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`.
+- PR #21: قبل هذا التصحيح HEAD `65068adb...`, 32/0, 10 files.
+- PR #22: HEAD `6dc5a1e78d784d847a7246fa5300b332018d03d7`, 2/0, one file. Playbook now includes V2 exact-recovery and full OD-08 V4 controls; AF-07 remains OPEN pending A1 traceability and A5 re-review.
+- PR #23: HEAD `6253a7f5ab61ea7d3a840f6a8c613362431e4934`, 3/0, one file. Its errata corrects stale R21/R22 review snapshots and withdraws the categorical GOV-02 violation claim.
+- PR #24: HEAD `09c983632cc83e9c681c3e8928e70ae2e3e59454`, 32/0, four files. Its scope is now disjoint from PR #21; six shared continuity files were restored to base main on PR #24.
+- PR #2–#6 remain OPEN / NOT MERGED; compare ahead/behind: #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92.
+- Formal GitHub review arrays for PR #21–#24 were empty at this recheck. Mergeability is not approval.
+- main combined statuses and push workflow runs were empty. CI, Rust build, Cargo audit, product tests, runtime security, crash/concurrency, V4 benchmark = NOT RUN. Arena runtime/worktree = NOT VERIFIED.
+- **GOV-02 correction:** prior context contains the owner's broad conditional instruction (2027-01-02 17:03:51Z) to review and, if worthwhile, merge, followed by a general instruction to proceed without asking. This is not per-PR named approval, but it makes the earlier categorical statement of no authorization too strong. Correct classification: AUTHORIZATION SCOPE / EVIDENCE AMBIGUITY — NOT A CONFIRMED VIOLATION. No historical merge is reverted or rewritten.
+
+
+| 2027-01-02 | MEM-002 correction / PR #21 continuity resync | أضيفت لقطة GitHub 32/0 قبل التصحيح، وصُححت السجلات العشرة إلحاقياً؛ بعد commits التصحيح يجب أخذ HEAD الجديد من metadata الحية. كما صُحح توصيف GOV-02 إلى غموض تفويض لا مخالفة مؤكدة. | PR #21; PR #23 errata; VER-072..073; EVD-038 |
+
+
+| 2027-01-02 | MEM-TRACE-001 status-vocabulary correction and PR state reconciliation | أُعيد فحص main وPR #21–#25؛ أُصلح قاموس حالات التبادلات في فرع PR #25 بإضافة تعريفات RESPONSE_REPORTED وCHANGES_REQUESTED_REPORTED وفصل COMPLETE عن VERIFIED. لقطات PRs محفوظة في PROJECT_STATE وVERIFICATION_LOG؛ PR #25 ما زال OPEN وmergeable=false عند الفحص. | PR #21 / PR #25؛ commits f5663a223e4ed5b5f21370e1228a57f5543b675a و2345817ffc993ae0cb73049fa0a04e9030e5ddb4؛ VER-074؛ EVD-039 |
+
+| 2027-01-02 | تحديث رأس PROJECT_STATE إلى الإصدار 3.0 وتدقيق الروابط الداخلية | مزامنة STATE_STATUS وCURRENT_STEP مع PR #21–#25 المفتوحة، ثم فحص 10 ملفات PR #21 و6 ملفات PR #25 مقابل Git trees الخاصة بها؛ لم تُكتشف روابط ملفات داخلية مكسورة. | PR #21 / PR #25؛ VER-075؛ EVD-040 |
