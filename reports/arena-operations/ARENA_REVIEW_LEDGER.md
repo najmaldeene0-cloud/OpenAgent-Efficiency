@@ -57,3 +57,6 @@
 
 
 | REV-012 | 2027-01-02 | TASK-001-FOLLOWUP-04 / A1 reconciliation branch | ChatGPT coordinator (same executor; self-check only, not independent) | 2a71b492de758605deb3c5634090146414dfae29 | V0 focused documentary consistency review | Corrected relation labels and U-13 cross-reference; verified ten rows in each of three documents, identical canonical gate sets, 79 local inline links with zero broken, no table pipe-count inconsistencies; source index includes REQ-11/REQ-29. | SELF-CHECK ONLY — not independent A5 review; AF-02 OPEN; owner review/merge decision pending. |
+
+
+| REV-013 | 2027-01-02 | TASK-001-FOLLOWUP-05 / project memory closeout | ChatGPT coordinator (same executor; self-check only, not independent) | main b51d2c319e528867600d1e87615f876406a7e31d plus live PR metadata at the check | V0 GitHub-state and continuity-document review | Found stale PROJECT_STATE assertions that PR #21 and #25 were open; corrected top-level and appended authoritative snapshot. Verified PR #21/#25 merged and PR #22–#24/#2–#6 open/unmerged; appended continuity records. | SELF-CHECK ONLY — no independent review; memory branch not merged; owner review pending. |
