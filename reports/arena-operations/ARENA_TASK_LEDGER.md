@@ -104,3 +104,6 @@ Latest PR #2–#6 comparisons against main c7fbb7f: #2 3/91; #3 3/92; #4 3/91; #
 
 
 | MEM-002 | ChatGPT coordinator | Correct stale PR #21 continuity snapshot after live recheck | agent/chatgpt/mem-final-closeout-pr20-2027-01-02 | PR #21 open | main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` | pre-correction head `65068adb334ad6d1f06cacbda6650e939a53fbda` | 10 continuity files append-only; old 31/0 snapshot superseded by 32/0 pre-correction snapshot; correction batch changes head again; no merge/tests. |
+
+
+| MEM-TRACE-001 | ChatGPT coordinator | Conversation-to-Arena traceability and exchange status normalization | agent/chatgpt/conversation-arena-traceability-v1 | PR #25 OPEN / NOT MERGED | main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` | corrected head `2345817ffc993ae0cb73049fa0a04e9030e5ddb4` | 6 files; 9 commits ahead / 0 behind at check; added canonical definitions for RESPONSE_REPORTED, CHANGES_REQUESTED_REPORTED, and COMPLETE vs VERIFIED; CI/product/Arena runtime NOT RUN/NOT VERIFIED; mergeability false requires diagnosis before owner review. |
