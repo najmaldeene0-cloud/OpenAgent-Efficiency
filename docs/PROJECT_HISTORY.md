@@ -90,3 +90,5 @@
 
 
 | 2027-01-02 | MEM-TRACE-001 status-vocabulary correction and PR state reconciliation | أُعيد فحص main وPR #21–#25؛ أُصلح قاموس حالات التبادلات في فرع PR #25 بإضافة تعريفات RESPONSE_REPORTED وCHANGES_REQUESTED_REPORTED وفصل COMPLETE عن VERIFIED. لقطات PRs محفوظة في PROJECT_STATE وVERIFICATION_LOG؛ PR #25 ما زال OPEN وmergeable=false عند الفحص. | PR #21 / PR #25؛ commits f5663a223e4ed5b5f21370e1228a57f5543b675a و2345817ffc993ae0cb73049fa0a04e9030e5ddb4؛ VER-074؛ EVD-039 |
+
+| 2027-01-02 | تحديث رأس PROJECT_STATE إلى الإصدار 3.0 وتدقيق الروابط الداخلية | مزامنة STATE_STATUS وCURRENT_STEP مع PR #21–#25 المفتوحة، ثم فحص 10 ملفات PR #21 و6 ملفات PR #25 مقابل Git trees الخاصة بها؛ لم تُكتشف روابط ملفات داخلية مكسورة. | PR #21 / PR #25؛ VER-075؛ EVD-040 |
