@@ -83,3 +83,10 @@ The five Arena roles A1–A5 are tracked separately from session IDs and actual 
 - [Failures and recoveries](reports/arena-operations/ARENA_FAILURES_AND_RECOVERIES.md)
 
 Read the state and memory protocol before starting work. Verify live GitHub state and owner-approved decisions. At every session close, record material work, failures, fixes, evidence, and next steps. These records are proposed until PR #8 is merged by the owner; no background auto-recording is implied.
+
+
+Additional Arena continuity controls:
+- [Arena prompt archive](reports/arena-operations/ARENA_PROMPT_ARCHIVE.md)
+- [Arena environment and session log](reports/arena-operations/ARENA_ENVIRONMENT_LOG.md)
+- [Required Arena session report template](reports/arena-operations/templates/ARENA_SESSION_REPORT.md)
+- [Evidence index](reports/arena-operations/ARENA_EVIDENCE_INDEX.md)
