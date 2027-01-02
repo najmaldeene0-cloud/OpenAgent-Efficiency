@@ -71,7 +71,7 @@ def read_table(text: str, marker: str, expected_first: str, expected_count: int)
             break
         row = split_row(line)
         require(len(row) == len(header), f"malformed row cell count ({len(row)} != {len(header)}): {line[:120]!r}")
-        if all(re.fullmatch(r":?-{3,}:?", cell.strip()) for cell in row):
+        if any(cell.strip() for cell in row) and all(not cell.strip() or re.fullmatch(r":?-{3,}:?", cell.strip()) for cell in row):
             continue
         rows.append(row)
     require(len(rows) == expected_count, f"{marker!r} expected {expected_count} data rows, found {len(rows)}")
