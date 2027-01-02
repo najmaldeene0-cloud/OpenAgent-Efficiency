@@ -75,7 +75,24 @@ Use stable IDs:
 
 One prompt may have multiple response revisions; assign a response revision suffix rather than overwriting. A changed prompt creates a new Prompt ID and points to `supersedes`.
 
-## 6. Operational workflow
+## 6. Exchange status vocabulary
+
+Use the following canonical exchange states consistently in the exchange ledger, session reports, and handovers:
+- `DRAFTED`: coordinator authored the prompt; not yet shown to the owner.
+- `DELIVERED_TO_OWNER`: prompt was shown to the owner; this does not prove Arena submission.
+- `SENT`: actual Arena submission is evidenced by an Arena event/log or explicit owner report.
+- `ACKNOWLEDGED`: Arena acknowledgement is evidenced.
+- `IN_PROGRESS`: active execution is evidenced by a live Arena signal.
+- `RESPONSE_RECEIVED`: a response was received by the coordinator; preserve its source and timestamp precision.
+- `RESPONSE_REPORTED`: repository artifacts or a historical summary report an agent response, but the exact original response/receipt event is not retained.
+- `CHANGES_REQUESTED_REPORTED`: a change request is reported in an artifact/comment; this is not automatically a formal GitHub review.
+- `VERIFIED`: the relevant claims were independently checked against evidence.
+- `COMPLETE`: administrative exchange closeout only; it does not imply that every claim passed verification.
+- `PARTIAL`, `BLOCKED`, `FAILED`, `WAITING`, `SUPERSEDED`: use with a reason and evidence reference.
+
+`RESPONSE_REPORTED` and `CHANGES_REQUESTED_REPORTED` are historical/reporting states, not proof of exact Arena timestamps or formal review approval. `COMPLETE` is not a synonym for `VERIFIED`.
+
+## 7. Operational workflow
 
 ### Before handing a prompt to the owner
 1. Read the current project state and check task ownership/allowlist/PR conflicts.
@@ -104,7 +121,7 @@ One prompt may have multiple response revisions; assign a response revision suff
 4. Add a handover with open questions, missing evidence, next action, and next owner.
 5. State clearly which updates are in a branch/PR versus merged in `main`.
 
-## 7. Minimal owner interaction
+## 8. Minimal owner interaction
 
 The owner should not need to design the schema or formulate technical prompts. The coordinator provides a ready-to-send Arena instruction and a short tracking line.
 
@@ -113,7 +130,7 @@ If Arena does not expose timestamps, after sending the prompt the owner can repl
 
 When returning a response, the owner should include the Arena session/report and, if visible, its creation/completion timestamps. If the exact send time is unknown, simply say so; the record will preserve UNKNOWN.
 
-## 8. Historical backfill policy
+## 9. Historical backfill policy
 
 - Backfill only from available conversation content, Arena reports, GitHub PR bodies/comments, commits, and files.
 - Label each historical prompt/response as VERBATIM, SUMMARY, or REFERENCE_ONLY.
@@ -122,7 +139,7 @@ When returning a response, the owner should include the Arena session/report and
 - Never manufacture a session ID, send/receive timestamp, or missing response.
 - Preserve historical gaps explicitly and improve completeness prospectively.
 
-## 9. Integrity and review
+## 10. Integrity and review
 
 - Append-only event history: corrections are new events with `corrects_event_id`; do not erase historical records.
 - Separate owner instruction, coordinator prompt, Arena response, and independent verification.
@@ -131,14 +148,14 @@ When returning a response, the owner should include the Arena session/report and
 - Owner decisions OD-01..OD-10 remain unchanged and authoritative.
 - A PR is proposed, a merge is accepted into main, and a test is executed only when its evidence exists.
 
-## 10. Current known limitations
+## 11. Current known limitations
 
 - Arena is operated by the owner as the bridge: the coordinator drafts and tracks prompts, the owner submits them, and the owner returns Arena outputs.
 - ChatGPT does not have direct visibility into the owner's Arena send action or hidden Arena session timestamps. Exact send/start times must come from Arena or an explicit owner report.
 - Cross-chat history is not automatically written to GitHub in the background. At each project session, retrieve available prior context and record project-relevant events; if a prior chat is unavailable, request its export/content rather than inventing it.
 - The protocol cannot retroactively reconstruct historical prompt text or timestamps that were never retained.
 
-## 11. Related ledgers and templates
+## 12. Related ledgers and templates
 
 - `reports/arena-operations/CONVERSATION_EVENT_LEDGER.md`
 - `reports/arena-operations/ARENA_EXCHANGE_LEDGER.md`
