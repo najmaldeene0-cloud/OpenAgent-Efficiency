@@ -1,6 +1,6 @@
 # Conversation and Arena Traceability Protocol
 
-**Status:** Proposed documentation addition; authoritative only after owner review and merge to `main`.
+**Status:** Adopted in `main` through PR #25 (squash merge `b51d2c319e528867600d1e87615f876406a7e31d`, 2027-01-02T18:22:18Z). Historical gaps remain UNKNOWN where evidence is unavailable; adoption does not imply automatic background capture or runtime verification.
 **Scope:** Project conversation continuity, Arena prompt/response provenance, timestamps, decisions, and evidence. This protocol does not change Stage 1 product scope or OD-01..OD-10.
 
 ## 1. Objective
@@ -163,3 +163,4 @@ When returning a response, the owner should include the Arena session/report and
 - `reports/arena-operations/ARENA_EXCHANGE_LEDGER.md`
 - `reports/arena-operations/ARENA_PROMPT_ARCHIVE.md`
 - `reports/arena-operations/templates/ARENA_EXCHANGE_RECORD.md`
+
