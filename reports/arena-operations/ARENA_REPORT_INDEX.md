@@ -37,3 +37,6 @@
 | REVIEW-PR21-PR22-ERRATA | ChatGPT coordinator | REVIEW-PR21-PR22-CORRECTIVE | reports/reviews/REVIEW-PR21-PR22-CORRECTIVE-2027-01-02.md | PR #23 / branch `agent/chatgpt/review-pr21-pr22-corrections` / commit `c662c5d8ecb31314aea9b1e916122037f4869a0b` | إضافة errata: PR #21 سجلاته متأخرة عن metadata؛ PR #22 النصي corrected؛ GOV-02 ليس مخالفة مؤكدة؛ غير مدمج |
 
 | MEM-002-CORRECTION | ChatGPT coordinator | MEM-002 | docs/PROJECT_STATE.md + docs/VERIFICATION_LOG.md + ten PR21 continuity files | PR #21 / `agent/chatgpt/mem-final-closeout-pr20-2027-01-02` / `358ab505606f3c70a2bd99baddfa4d321fbff13b` | تم توثيق لقطة ما قبل التصحيح 32/0 ثم تحديث HEAD الحي إلى 42/0؛ MEM-002 RESOLVED توثيقياً؛ PR غير مدمج |
+
+
+| COORD-SYNC-2027-01-02 — post-merge errata | ChatGPT coordinator | COORD-SYNC-2027-01-02 | reports/reviews/COORD-SYNC-2027-01-02.md | PR #24 / branch `agent/chatgpt/project-sync-2027-01-02-r2` / commit `2118ff1914c81c65d8fa34bdad48eb6e88ccbb77` | ملحق مزامنة بعد دمج PR #21/#25؛ main `b51d2c3...`؛ يسجل PR #26/#27 overlap؛ OPEN / NOT MERGED |
