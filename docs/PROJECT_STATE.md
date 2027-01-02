@@ -10,7 +10,7 @@ MAIN_BRANCH: main
 VERIFIED_MAIN_COMMIT: b51d2c319e528867600d1e87615f876406a7e31d
 PROJECT_STAGE: مرحلة التأسيس الهندسي — ما قبل التنفيذ البرمجي
 CURRENT_PHASE: المرحلة 0 — الاستلام ومراجعة التكامل الوثائقي
-CURRENT_STEP: 1.4 — independent review of the 12-file consolidated PR #26; keep PR #27 on HOLD; no merge until review and explicit owner authorization.
+CURRENT_STEP: 0.10 — independent review of the 12-file consolidated PR #26; keep PR #27 on HOLD; no merge until review and explicit owner authorization.
 
 الفقرة التالية تاريخية وتصف لقطة PR #15 فقط؛ لم تعد تمثل رأس main الحالي. آخر رأس main تم التحقق منه في هذه المراجعة هو `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` بعد دمج PR #20. أي دمج لاحق يقتضي إعادة التحقق من main وتحديث القيمة في سجل تالٍ.
 
