@@ -1,16 +1,16 @@
 # PROJECT_STATE — OpenAgent-Efficiency
 
-STATE_VERSION: 3.0
+STATE_VERSION: 3.1
 LAST_UPDATED: 2027-01-02
 LAST_UPDATED_FIX02_UTC: 2027-01-02T15:31:42Z..15:31:58Z (historical FIX-02 recheck; see VER-029..VER-033)
-LAST_GITHUB_RECHECK_UTC: 2027-01-02 (main and PR #21–#25 rechecked; see latest append-only verification record)
-STATE_STATUS: PR #16/#17/#19/#20 merged; PR #13/#18 closed unmerged; PR #21–#25 open/unmerged; PR #21 continuity records refreshed; PR #25 exchange-state vocabulary corrected; AF-01..AF-17 open; PR #2–#6 open/unmerged
+LAST_GITHUB_RECHECK_UTC: 2027-01-02T18:07:41Z (live GitHub recheck; main c7fbb7f; PR #21–#25 and #2–#6; see authoritative snapshot appended below)
+STATE_STATUS: PR #16/#17/#19/#20 merged; PR #13/#18 closed unmerged; PR #21–#25 open/unmerged; PR #2–#6 open/unmerged and diverged; AF-01..AF-17 remain open; no product build/tests/CI/runtime security/V4 benchmark executed
 REPOSITORY: najmaldeene0-cloud/OpenAgent-Efficiency
 MAIN_BRANCH: main
 VERIFIED_MAIN_COMMIT: c7fbb7f7e9b09cb97c865d410fe1cde172b5291f
 PROJECT_STAGE: مرحلة التأسيس الهندسي — ما قبل التنفيذ البرمجي
 CURRENT_PHASE: المرحلة 0 — الاستلام ومراجعة التكامل الوثائقي
-CURRENT_STEP: 0.8 — مراجعة PR #21–#25 بعد تحديث السجلات؛ تشخيص أي تعارض متبقٍ؛ انتظار مراجعة المالك وقراره بشأن الدمج؛ ثم A1 U-ID reconciliation وA3/A4/A5 بالتتابع. لا تنفيذ منتج قبل إغلاق البوابات.
+CURRENT_STEP: 0.9 — مراجعة وتوحيد PR #21–#25 وفق الحالة الحية؛ ثم استكمال معالجة AF-01..AF-17 بعقود وملكية ملفات حصرية، بدءاً بتبعيات A1/A5؛ لا تنفيذ منتج قبل إغلاق بوابات المتطلبات والأمن والاعتماديات.
 
 الفقرة التالية تاريخية وتصف لقطة PR #15 فقط؛ لم تعد تمثل رأس main الحالي. آخر رأس main تم التحقق منه في هذه المراجعة هو `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` بعد دمج PR #20. أي دمج لاحق يقتضي إعادة التحقق من main وتحديث القيمة في سجل تالٍ.
 
@@ -181,3 +181,60 @@ PR #25 يحتوي الآن تعريفاً صريحاً للحالات التار
 حالة PR #21 أعلاه هي لقطة قبل إلحاق هذا التحديث؛ أي commits تضاف إلى فرعه ستغير HEAD وعدد commits. يجب إعادة قراءة metadata بعد اكتمال التحديث وعدم نسخ هذه اللقطة بوصفها الرأس النهائي.
 
 CI/build/product/security/benchmark NOT RUN؛ Arena runtime/local worktrees NOT VERIFIED؛ لا formal approval أو merge مدعى. AF-01..AF-17 ما زالت OPEN ما لم يوجد سجل إغلاق مستقل بأدلة.
+
+
+## الحالة المرجعية الحية المصححة — 2027-01-02T18:07:41Z
+
+**هذه أحدث لقطة موثقة في هذا الملف، وتتقدم على أي أعداد أو رؤوس أقدم أعلاه.** تم التحقق من رأس `main` مباشرة عبر GitHub API ومن بيانات PRs ومقارنات الفروع. هذه اللقطة لا تعني دمج أي PR.
+
+- **main:** `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` (PR #20). هذا هو خط الأساس المعتمد.
+- **PR #21–#25:** جميعها OPEN / NOT MERGED عند هذا الفحص. أعداد ahead/behind أدناه مقارنة مباشرة مع main أعلاه، وليست أعداداً تاريخية من وقت فتح PR.
+
+| PR | المهمة | الحالة | HEAD الحالي عند الفحص | Ahead / Behind | الملفات المتغيرة | ملاحظة |
+|---|---|---|---|---:|---:|---|
+| #21 | MEM-FINAL-CLOSEOUT-PR20 | OPEN / NOT MERGED | `fccda962079397492f10c64f33b168073b09d5e8` | 57 / 0 | 10 | فرع متابعة الذاكرة؛ هذا PR يملك PROJECT_STATE.md. |
+| #22 | AF-07-PLAYBOOK-GATE-ALIGNMENT | OPEN / NOT MERGED | `6dc5a1e78d784d847a7246fa5300b332018d03d7` | 2 / 0 | 1 | تعديل Playbook؛ AF-07 لا تغلق قبل تحديث A1 وإعادة مراجعة A5. |
+| #23 | REVIEW-PR21-PR22-CORRECTIVE | OPEN / NOT MERGED | `c662c5d8ecb31314aea9b1e916122037f4869a0b` | 4 / 0 | 1 | تقرير مراجعة وتصحيحات؛ ليس مراجعة GitHub رسمية مستقلة. |
+| #24 | COORD-SYNC-2027-01-02 | OPEN / NOT MERGED | `aa911d2da2207c34764986691e52c6c342ca27d4` | 38 / 0 | 4 | تقرير مزامنة وسجلات؛ نطاقه الحالي لا يتداخل مع ملفات PR #21 العشرة. |
+| #25 | MEM-TRACE-001 | OPEN / NOT MERGED | `deb560107fa9b59cf3c74422d2f275573f71c928` | 13 / 0 | 6 | بروتوكول ربط المحادثة بأوامر Arena وردودها؛ غير مدمج. |
+
+### PRs التاريخية A1–A5
+
+| PR | الوكيل/المهمة | الحالة | HEAD | Ahead / Behind مقابل main |
+|---|---|---|---|---:|
+| #2 | A1 / TASK-001 | OPEN / NOT MERGED | `96dceebed524e15ee5e365231bf366eb679e1c9a` | 3 / 91 |
+| #3 | A2 / TASK-002 | OPEN / NOT MERGED | `d11303e6bc4286511aae90f9a7809f04cc50f6fd` | 3 / 92 |
+| #4 | A3 / TASK-003 | OPEN / NOT MERGED | `350f97e8de3bbe69ff0c03f828a450431dddc5fe` | 3 / 91 |
+| #5 | A4 / TASK-004 | OPEN / NOT MERGED | `2989257c791d437e79a977cf062d1d1921a2d27f` | 1 / 92 |
+| #6 | A5 / TASK-005 + Stage 1 review | OPEN / NOT MERGED | `65912e2d336b222f1099923ad063adca28852780` | 2 / 92 |
+
+**تنبيه:** فروع PR #2–#6 متباعدة عن main (GitHub compare status = diverged). لا rebase أو merge أو force-push تلقائياً. أعداد behind لا تعني أن محتوى PR سليم أو خاطئ؛ يلزم تدقيق diff وتبعياته قبل أي قرار.
+
+### findings والبوابات
+
+- **AF-01..AF-17: OPEN** وفق آخر دليل متاح؛ لم أعثر في الفحص الحالي على سجل إغلاق مستقل يثبت إغلاق أي منها. لا نعدّها مصححة بمجرد وجود PR متابعة.
+- **AF-07:** مواءمة Playbook موجودة في PR #22، لكن الإغلاق مشروط بمواءمة A1 traceability وإعادة مراجعة A5.
+- **AF-01:** خطة A4 MVP test plan ما زالت بنداً مفتوحاً وفق مراجعة A5؛ لا تُنشأ على فرع/ملف متداخل قبل عقد وملكية صريحة.
+- **AF-02..AF-17:** تبقى مفتوحة حتى توثيق إصلاح كل finding مع الدليل والمراجعة المطلوبة؛ تفاصيلها في تقرير A5 وملفات المتابعة.
+
+### حالة التنفيذ والاختبارات
+
+| البند | الحالة |
+|---|---|
+| Rust implementation / Cargo manifest على main | غير موجود في خط الأساس الموثق؛ لا تنفيذ منتج |
+| Rust build / Cargo tests | NOT RUN |
+| Product tests / integration tests | NOT RUN |
+| CI / GitHub Actions | لا يُدعى نجاح؛ لم يثبت تشغيل checks لهذا التحديث |
+| Runtime security / penetration testing | NOT RUN |
+| V4 benchmark | NOT RUN |
+| Arena runtime / live session / local worktree | NOT VERIFIED |
+| وثائق وسجلات PR #21–#25 | تغييرات مقترحة على فروع غير مدمجة، وليست جزءاً من main |
+
+### القرارات والملكية والخطوة التالية
+
+1. OD-01..OD-10 تظل المرجع المعتمد في `docs/OWNER-DECISIONS.md`; لم تتغير هنا.
+2. لا دمج أو كتابة مباشرة إلى main؛ المالك وحده يقرر الدمج.
+3. لا إعادة تأسيس لفروع Arena المتباعدة ولا force-push.
+4. الخطوة التالية: مراجعة PR #21–#25 على رؤوسها الحية؛ معالجة أي تعارضات وملكية الملفات؛ ثم معالجة AF-01..AF-17 بعقود منفصلة وتبعيات واضحة. يجب عدم بدء التنفيذ البرمجي قبل إغلاق البوابات ذات الصلة.
+5. **حدود هذا التحديث:** تم تحديث PROJECT_STATE.md فقط على فرع PR #21 لأنه الملف المملوك لهذا PR. لم يتم الدمج إلى main. لم تُشغّل Arena أو بناء Rust أو اختبارات المنتج أو الأمن التنفيذي أو Benchmark.
+
