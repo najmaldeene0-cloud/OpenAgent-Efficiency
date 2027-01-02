@@ -73,3 +73,9 @@
 - الروابط PASS (35+6، 0 مكسور)؛ SHAs المُدعاة PASS مع بقاء FAIL التاريخي VER-024 محفوظاً للرمز التالف المقتبس كخطأ سابق (VER-031)؛ CI NOT RUN (VER-033).
 - E9: فجوة ترقيم في تقرير التدقيق الأول فقط؛ لا خطأ تاسعاً مُثبتاً ولا بنداً مخترعاً (VER-023 مصححاً).
 - هوية مدققي MEM-001-AUDIT واستقلاليتهم: UNKNOWN/NOT VERIFIED (REV-007/REV-008)؛ لا يُدعى خلاف ذلك في أي نتيجة جديدة أعلاه.
+
+
+| VER-042 | V0 | تحقق ما بعد الدمج من رأس main وحالة PRs #8–#11 | PASS | GitHub live check during 2027-01-02 session: main `407ba26594c3076cb26c7d7087b5cd65825550fd`; PR #8/#9/#10/#11 report merged; merge sequence PR #10→PR #8 branch, PR #8→main, PR #11 state correction; PR #9 merged via ancestor history. Remote state only. |
+| VER-043 | V0 | مقارنة رؤوس PR #2–#6 مع main الحالي | PASS | GitHub compare against main `407ba26594c3076cb26c7d7087b5cd65825550fd`: #2 ahead 3/behind 76; #3 3/77; #4 3/76; #5 1/77; #6 2/77. All PRs #2–#6 remain OPEN. This is graph metadata, not a content review. |
+| VER-044 | V0 | تصحيح حالة اعتماد الذاكرة في الملفات المحددة | NOT RUN | تم تحديث نصوص الحالة في البروتوكول وREADME وبعض سجلات الحوكمة على فرع المراجعة؛ الفحص الشامل للروابط والاتساق على HEAD النهائي لم يُنفذ بعد. |
+| VER-045 | V1–V4 | CI والبناء واختبارات المنتج والأمن التنفيذي وBenchmark | NOT RUN | لم تُشغّل في مهمة تصحيح الذاكرة الوثائقية؛ لا يُدعى أي نجاح. |
