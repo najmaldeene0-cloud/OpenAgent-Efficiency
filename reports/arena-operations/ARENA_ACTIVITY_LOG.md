@@ -94,3 +94,5 @@
 
 
 | 2027-01-02 | ChatGPT coordinator | مراجعة اتساق السجل التاريخي وإصلاح وسمه | MEMORY-INTEGRITY-AUDIT / PR #26 | اكتُشفت فقرة MEM-TRACE-001 غير الموسومة تاريخياً في PROJECT_MEMORY_SYSTEM رغم وجود فقرة أحدث تؤكد دمج #21/#25؛ عُدّل عنوانها لتوضيح أنها لقطة ما قبل الدمج فقط. | VER-082؛ EVD-048؛ لا تعديل main ولا merge ولا CI/product/Arena runtime. |
+
+| 2027-01-02 | ChatGPT coordinator | توسيع تصحيح وسوم لقطات ما قبل الدمج | MEMORY-INTEGRITY-AUDIT / PR #26 | عُثر على ثلاث فقرات أخرى في PROJECT_MEMORY_SYSTEM تحتوي main/PR snapshots قديمة غير موسومة بوضوح؛ وُسمت بأنها تاريخية ومتجاوزة بتحديث ما بعد الدمج. | VER-083؛ EVD-049؛ لا تغيير main ولا merge ولا CI/product/Arena runtime. |
