@@ -209,8 +209,8 @@ A3's items map onto canonical gates, so the REQ/T coverage of an A3 item is obta
 | `A3-U-04` | `U-05` | REQ-13 | T-13 | SUBSET: allowlist named, exact grammars not covered |
 | `A3-U-05` | `U-07` | REQ-15, REQ-17, REQ-28, REQ-38 | T-15, T-17, T-28, T-38 | SUBSET: fallback taxonomy and record format remain outside A3's narrower item |
 | `A3-U-06` | `U-09` | REQ-02 | T-02 | SUBSET: input mode is only one part of the full CLI contract |
-| `A3-U-07` | `U-07.a` — **no canonical gate** | *(derived only)* REQ-15 | *(derived only)* T-15 | summary persistence vs recompute; flagged, not ratified |
-| `A3-U-08` | `U-11` (sub-item `U-11.a` for timestamps) | REQ-05 | T-05 | timestamp precision/source half has no canonical gate |
+| `A3-U-07` | `U-07.a` — **no canonical gate** | *(derived only)* REQ-15 | *(derived only)* T-15 | NEW SUB-QUESTION: summary persistence vs recompute; flagged, not ratified |
+| `A3-U-08` | `U-11` (sub-item `U-11.a` for timestamps) | REQ-05 | T-05 | PARTIAL: timestamp precision/source half has no canonical gate |
 | `A3-U-09` | `U-10` (primary); A3 §8/§9 test-command cross-reference → `U-13` only | REQ-02, REQ-32; test-command cross-reference also REQ-33, REQ-34, REQ-37 | T-02, T-32; test-command cross-reference also T-33, T-34, T-37 | SUBSET of `U-10`; `U-13` is a cross-reference only, not A3-U-09's primary mapping |
 | `A3-U-10` | `U-09` | REQ-02 | T-02 | SUBSET: output/error details are only part of the full CLI contract |
 
