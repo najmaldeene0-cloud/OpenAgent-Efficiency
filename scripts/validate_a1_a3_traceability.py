@@ -140,7 +140,7 @@ def reject_equivalence(row: list[str], key: str) -> None:
     value = norm(" | ".join(row[1:])).upper()
     pattern = (
         r"\b1\s*:\s*1\b|\b1\s*\\?\|\s*1\b"
-        r"|\bone[\s-]+to[\s-]+one\b|\bEQUIV(?:ALENT)?\b"
+        r"|\bONE[\s-]+TO[\s-]+ONE\b|\bEQUIV(?:ALENT)?\b"
     )
     if re.search(pattern, value):
         raise InvalidDocument(f"{key} has contradictory 1:1/EQUIVALENT wording in a non-equivalent mapping")
