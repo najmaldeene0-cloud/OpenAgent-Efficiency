@@ -1,18 +1,18 @@
 # PROJECT_STATE — OpenAgent-Efficiency
 
-STATE_VERSION: 2.4
+STATE_VERSION: 2.5
 LAST_UPDATED: 2027-01-02
 LAST_UPDATED_FIX02_UTC: 2027-01-02T15:31:42Z..15:31:58Z (historical FIX-02 recheck; see VER-029..VER-033)
-LAST_GITHUB_RECHECK_UTC: 2027-01-02T16:38:20Z (PR #15 merged; verified main HEAD af73e9cacad012cb25cf2c377b1813405a5c7b79)
-STATE_STATUS: MERGED — MEM-001 and PR #14/#15 closeout are in main; PR #16 contains follow-up integrity repair and awaits owner review
+LAST_GITHUB_RECHECK_UTC: 2027-01-02T17:06:10Z (PR #16 merged; verified main HEAD 7648181d01fcb5dca8ed9e86a721534b5eb808c8)
+STATE_STATUS: MERGED — MEM-001 and PR #14/#15/#16 closeout are in main; PR #17 remains open as a documentation-only follow-up awaiting owner review
 REPOSITORY: najmaldeene0-cloud/OpenAgent-Efficiency
 MAIN_BRANCH: main
-VERIFIED_MAIN_COMMIT: af73e9cacad012cb25cf2c377b1813405a5c7b79
+VERIFIED_MAIN_COMMIT: 7648181d01fcb5dca8ed9e86a721534b5eb808c8
 PROJECT_STAGE: مرحلة التأسيس الهندسي — ما قبل التنفيذ البرمجي
 CURRENT_PHASE: المرحلة 0 — الاستلام ومراجعة التكامل الوثائقي
 CURRENT_STEP: 0.3 — بعد اعتماد نظام الذاكرة في main، استكمال مراجعة محتوى PR #2–#6 ومعالجة AF-01..AF-17 بعقود مستقلة قبل أي تنفيذ.
 
-هذه اللقطة تسجل آخر رأس main تم التحقق منه عند إعدادها: `af73e9cacad012cb25cf2c377b1813405a5c7b79`، وهو commit دمج PR #15 بتاريخ 2027-01-02T16:38:20Z. أي دمج لاحق يقتضي إعادة التحقق من main وتحديث هذه القيمة في سجل تالٍ؛ لا يمكن لطلب PR مفتوح أن يتنبأ برأس الدمج المستقبلي.
+هذه اللقطة تسجل آخر رأس main تم التحقق منه: `7648181d01fcb5dca8ed9e86a721534b5eb808c8`، وهو merge commit الخاص بـPR #16 بتاريخ 2027-01-02T17:06:10Z. أي دمج لاحق يقتضي إعادة التحقق من main. أي دمج لاحق يقتضي إعادة التحقق من main وتحديث هذه القيمة في سجل تالٍ؛ لا يمكن لطلب PR مفتوح أن يتنبأ برأس الدمج المستقبلي.
 
 ## ملخص الاستئناف
 المشروع ما زال قبل التنفيذ البرمجي. لا يوجد في خط الأساس المعتمد تطبيق Rust أو Cargo manifest أو اختبارات منتج أو CI أو LICENSE رسمي وفق الاستطلاع الموثق. تقارير A1–A5 ما زالت في PRs مفتوحة وليست جزءاً من main.
@@ -36,7 +36,8 @@ CURRENT_STEP: 0.3 — بعد اعتماد نظام الذاكرة في main، ا
 | #11 | توثيق حالة الدمج بعد MEM-001 | MERGED | docs/mem001-post-merge-state | cdc62a99a0f3a35ffd65fcd578f19c02a0c3a936 | b431d7da1090c396aec733e2cbaa5264634b29ea | merge commit `482304712d2b9455e3be839a453900f61ae17497`; state-only correction |
 | #14 | MEM-001-POST-MERGE-HARDENING | MERGED | agent/chatgpt/mem-001-post-merge-hardening | 407ba26594c3076cb26c7d7087b5cd65825550fd | ff6c9418229c5b2a5d64adb6458153300ca2e965 | 13 وثائق؛ squash merge `bb83a9336593ff43e9bf80743d44799d9d990a91` إلى main؛ 83 إضافة و24 حذفاً؛ لا CI/checks أو اختبارات منتج منفذة |
 | #15 | MEM-001-PR15-INTEGRITY-REPAIR | MERGED | agent/chatgpt/mem-001-merge-closeout | bb83a9336593ff43e9bf80743d44799d9d990a91 | 00767b6238b4818797c80c8e3342a1e8a82ade4d | merge commit `af73e9cacad012cb25cf2c377b1813405a5c7b79`; 9 ملفات وثائقية وفق المراجعة السابقة؛ لا CI أو اختبارات منتج مثبتة |
-| #16 | MEM-001-PR15-INTEGRITY-REPAIR | OPEN | agent/chatgpt/mem-001-pr15-integrity-repair | af73e9cacad012cb25cf2c377b1813405a5c7b79 | 846d70afc3fc0c2bc4d9b20be3dd6dd66741fd5a (HEAD عند فتح PR) | 10 ملفات وثائقية؛ 17 commits عند فتح PR؛ PR #16 مفتوح للمراجعة؛ لا دمج |
+| #16 | MEM-001-PR15-INTEGRITY-REPAIR | MERGED | agent/chatgpt/mem-001-pr15-integrity-repair | af73e9cacad012cb25cf2c377b1813405a5c7b79 | 3737cb0109830065a92ec3cd54aff6bacbb5eb67 (HEAD عند الدمج) | 10 ملفات وثائقية؛ merge commit `7648181d01fcb5dca8ed9e86a721534b5eb808c8` بتاريخ 2027-01-02T17:06:10Z؛ لا CI أو اختبارات منتج |
+| #17 | DOC-OD-ALIGN-001 | OPEN | agent/chatgpt/od-01-od-06-doc-alignment | af73e9cacad012cb25cf2c377b1813405a5c7b79 | 707af6279aef0573c58ff45305df8a19ee6eed30 | 5 ملفات وثائقية فقط؛ 5 commits ahead / 1 behind بعد دمج PR #16؛ يصحح تعارضات README والرؤية والخارطة والمعمارية ومصفوفة الميزات مع OD المعتمدة؛ لا دمج ولا اختبارات منتج |
 
 ## القرارات والقيود
 OD-01 إلى OD-10 في docs/OWNER-DECISIONS.md معتمدة ولا يغيرها هذا التحديث. لا يبدأ تنفيذ Rust قبل إغلاق بوابات المتطلبات والاعتماديات والخصوصية والتخزين والمحللات وعقد التنفيذ. لا دمج إلا بقرار المالك. لا rebase أو force-push للفروع المتباعدة تلقائياً.
@@ -49,6 +50,8 @@ OD-01 إلى OD-10 في docs/OWNER-DECISIONS.md معتمدة ولا يغيرها
 5. لا توجد اختبارات منتج أو بناء Rust منفذ في هذه المرحلة.
 6. فروع PR #2–#6 متباعدة عن main snapshot `af73e9c` (behind 87–88 وفق مقارنة GitHub بتاريخ 2027-01-02 في هذا الإصلاح). لا تنفذ rebase أو merge تلقائياً؛ يلزم فحص محتوى كل PR وعقد تكامل وقرار المالك.
 7. (أُنجز تدقيق سجلات الـ27 ملفاً وأُعيد فحصه في FIX-02 — لا يبقى خطوة تالية) اكتمل فحص الروابط الشامل وفحص الاتساق/المراجع (VER-022 تاريخي + VER-029..VER-033 جديد بتوقيت 2027-01-02T15:31:42Z..15:31:58Z)؛ بقيت أخطاء A5 السبعة عشر (AF-01..AF-17) مفتوحة دون معالجة مثبتة، وتحتاج قرار المالك وعقوداً مستقلة.
+
+8. PR #17 مفتوح لمحاذاة خمس وثائق عامة مع OD-01/02/03/04/05/06/08؛ لم يُدمج، ولا يغلق نتائج A5. PR #16 دُمج في main عند `7648181d01fcb5dca8ed9e86a721534b5eb808c8`.
 
 ## نتيجة التدقيق التصحيحي
 - تم تصحيح سجل المراجعات لتمييز تعليق A5 عن formal GitHub review.
@@ -77,3 +80,17 @@ MEM-001 مدمج في main. الخطوة التالية هي مراجعة محت
 - This follow-up corrects the stale main SHA and historical PR #14 wording and adds explicit PR #15 records. It is documentation-only; no OD or product-code change.
 - GitHub Actions push workflow runs for `af73e9c`: 0 returned. Product build/tests, security runtime tests and benchmark remain NOT RUN.
 - The next integrity repair is proposed on a separate branch; this file records the last verified main snapshot, not a predicted future merge SHA.
+
+
+## متابعة PR #17 — فحص الاستئناف الحالي
+- GitHub يؤكد PR #17 OPEN وغير مدمج؛ الفرع `agent/chatgpt/od-01-od-06-doc-alignment`؛ HEAD `707af6279aef0573c58ff45305df8a19ee6eed30`؛ 5 ملفات وثائقية مسموحة فقط؛ المقارنة مع main snapshot `af73e9cacad012cb25cf2c377b1813405a5c7b79` = ahead 5 / behind 0.
+- PR #17 يصحح تناقضات الخصوصية والنطاق والـ Stage 1 في README وPROJECT_VISION وMVP_ROADMAP وARCHITECTURE وFEATURE_MATRIX؛ لا يغير OWNER-DECISIONS أو المنتج.
+- PR #16 أُغلق بالدمج عند HEAD `3737cb0109830065a92ec3cd54aff6bacbb5eb67`؛ merge commit/main `7648181d01fcb5dca8ed9e86a721534b5eb808c8` بتاريخ `2027-01-02T17:06:10Z`؛ 10 ملفات وثائقية.
+- PR #16 لم يكن لديه formal review أو review threads قبل الدمج. PR #17 لا توجد له formal reviews أو review threads عند الفحص. لا workflow runs ولا commit statuses للرأسين المفحوصين؛ CI وبناء المنتج واختباراته والأمن التنفيذي وBenchmark NOT RUN.
+
+
+## إغلاق PR #16 ومتابعة PR #17 — 2027-01-02T17:06:10Z
+- GitHub يؤكد PR #16 MERGED/CLOSED؛ HEAD عند الدمج `3737cb0109830065a92ec3cd54aff6bacbb5eb67`؛ merge commit ورأس main `7648181d01fcb5dca8ed9e86a721534b5eb808c8`.
+- PR #17 ما زال OPEN وغير مدمج؛ HEAD `707af6279aef0573c58ff45305df8a19ee6eed30`؛ المقارنة مع main بعد PR #16: ahead 5 / behind 1؛ GitHub يعيد mergeable=true. لا يُجرى rebase تلقائي.
+- التحديث التكميلي لسجلات PR #17 يجري على فرع مستقل من main بعد PR #16؛ لا يغير OD ولا المنتج.
+- CI والبناء واختبارات المنتج والأمن التنفيذي وBenchmark NOT RUN.
