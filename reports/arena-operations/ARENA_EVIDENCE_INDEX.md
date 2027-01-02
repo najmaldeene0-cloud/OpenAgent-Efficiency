@@ -71,6 +71,3 @@ Use sequential EVD-NNN. Each Arena completion report must cite evidence IDs and 
 
 
 | EVD-027 | دمج PR #19 واعتماد أرشيف COORD-REVIEW-001 | GITHUB_PR / GITHUB_COMMIT / GITHUB_FILE | PR #19 MERGED؛ main `17911592147a3b01a31bc9e2a8369a01a617d6cb`; archive `reports/reviews/COORD-REVIEW-001-PR2-6-ARCHIVE.md` | يثبت merge وحفظ السجل في main؛ لا CI أو product tests أو Arena runtime. | PASS |
-
-
-| EVD-028 | تقرير مزامنة المشروع بعد PR #20 وإعادة مقارنة PR #2–#6 | GITHUB_FILE / GITHUB_PR / GITHUB_COMPARE | `reports/reviews/COORD-SYNC-2027-01-02.md`; commit `d8d4507af3e3c57c40fc03c1c87c1ff3cab39952`; main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; PR #2–#6 comparisons #2 3/91, #3 3/92, #4 3/91, #5 1/92, #6 2/92; PR #20 merged | يثبت GitHub/document state فقط؛ AF findings OPEN؛ CI/product tests/Arena runtime NOT VERIFIED. | PASS |
