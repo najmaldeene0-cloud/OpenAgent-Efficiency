@@ -504,3 +504,30 @@ This subsection verifies **only** the identifier reconciliation added on 2027-01
 - `AF-02` remains `OPEN`. A PR was **not** opened and nothing was merged, by owner instruction: this branch's base predates four files now on `main` (`docs/CONVERSATION_ARENA_TRACEABILITY.md`, `reports/arena-operations/ARENA_EXCHANGE_LEDGER.md`, `reports/arena-operations/CONVERSATION_EVENT_LEDGER.md`, `reports/arena-operations/templates/ARENA_EXCHANGE_RECORD.md`), so a PR opened now would show unrelated removals. Review is deferred until the base is realigned.
 - Untouched by this addendum: `reports/foundation/A3-rust-architecture.md`, `reports/discovery/A3-implementation-recon.md`, `docs/OWNER-DECISIONS.md`, `docs/ISSUES_SOLUTIONS.md`, `main`, and every PR (#2, #4 included).
 - **Historical clarification — TASK-001-FOLLOWUP-03:** an earlier Arena-session report recorded merge commit `21c4bbe51bf44cfd95f36a845554b51b6a5b5d25` on the separate branch `arena/080dbb56-openagent-efficiency`. That history does **not** belong to this integration branch. GitHub comparison confirms this branch is based directly on `main` at `b51d2c319e528867600d1e87615f876406a7e31d`; comparison against `21c4bbe51bf44cfd95f36a845554b51b6a5b25` is `diverged` (5 ahead / 5 behind), so the merge commit is not in this branch's ancestry. The earlier whole-file byte-identity assertion is not relied upon here; no whole-file identity is asserted. No rebase, force-push, merge to `main`, or PR creation is performed by this task; `AF-02` remains `OPEN`.
+
+
+### 12.4 Focused correction evidence — TASK-001-FOLLOWUP-04 (2027-01-02)
+
+**Scope and lineage**
+- Task contract: TASKS/TASK-001-FOLLOWUP-04-a1-reconciliation.md, commit 5939eb6b43082f1d0436a7e3952670d863bf85ab.
+- Integration branch: agent/chatgpt/a1-reconciliation-20270102.
+- Base: main at b51d2c319e528867600d1e87615f876406a7e31d; the branch was created from the clean-base A1 integration branch, whose comparison to main was 4 ahead / 0 behind at task start.
+- A3 source was read-only at PR #4 head 350f97e8de3bbe69ff0c03f828a450431dddc5fe.
+- Correction commits: spec b87903ef66cf538e112c79674f83f00e5e27134b; traceability bf3834daf32c263b4bef95e6f7c23432b94c3d2a; A1 map a5a00b7e520bc3b948b8fb820e0ef74de09b962b.
+
+**Observed focused checks**
+- GitHub tree at the branch head contained 54 Markdown files: 50 at the main base plus the three A1 documents and this task contract.
+- The three changed A1 documents each contain exactly ten mapping rows, covering A3-U-01..A3-U-10 in order.
+- The three mapping tables were re-read from GitHub and their row IDs, primary gate assignments, and U-13 cross-reference wording were checked for agreement. A3-U-03 is explicitly SPLIT; A3-U-01, U-04, U-05, U-06, U-09 and U-10 are SUBSET; A3-U-02 and U-08 are PARTIAL; A3-U-07 remains a new sub-question without a canonical gate.
+- U-13 now records only A3 §8/§9 test-command cross-reference mentions; A3-U-09's primary mapping remains U-10.
+- The source-to-requirement reverse index now includes REQ-11 and REQ-29 under both docs/ARCHITECTURE.md and docs/SECURITY.md, matching their declared sources.
+- Relative inline Markdown links in the three changed A1 documents were checked against the current branch tree: 0 broken links.
+- Pipe-count consistency checks across Markdown table rows in the three changed A1 documents: 0 inconsistent rows.
+
+**Not run / limits**
+- Repository-wide Markdown link check and the earlier 113-link count were NOT independently rerun in this task. The prior 49-file count in §12.3 is historical; it is not the current branch inventory.
+- git diff --check was NOT RUN because no local Git worktree was available in this execution environment.
+- V1/V2/V3/V4, Rust build, product tests, runtime security, and benchmark: NOT RUN.
+- Arena runtime/session and any Arena execution of this task: NOT VERIFIED. This work was performed through direct GitHub source inspection and GitHub writes, not by claiming an Arena session.
+- AF-02 remains OPEN. No independent A5 re-review has been performed for the corrected commit; no PR was opened and no merge was performed.
+- PR #2, PR #4 and PR #6 were observed OPEN / NOT MERGED at the latest metadata check. main remained at b51d2c319e528867600d1e87615f876406a7e31d during this task.
