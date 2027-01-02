@@ -68,3 +68,6 @@ Arena's current runtime availability cannot be inferred from GitHub. The last ve
 
 
 **ENV-010 final remote update:** PR #14 is OPEN; live remote HEAD at the latest check is `1eaec56711d4349d570c9e5ba47a2bf196c6e2d4` (23 commits / 13 files). GitHub `check_runs.total_count=0` and commit `statuses.total_count=0`; current `mergeable_state=unknown` during recalculation. This is remote evidence only.
+
+
+| ENV-011 | ChatGPT coordinator / MEM-001-POST-MERGE-HARDENING closeout | NOT APPLICABLE (no Arena session) | GitHub connector only; no local worktree or Arena runtime used | agent/chatgpt/mem-001-post-merge-hardening | 407ba26594c3076cb26c7d7087b5cd65825550fd | ff6c9418229c5b2a5d64adb6458153300ca2e965 | PR #14 MERGED by squash; merge/main HEAD `bb83a9336593ff43e9bf80743d44799d9d990a91` | Arena runtime and local worktrees NOT VERIFIED; CI/product tests NOT RUN |
