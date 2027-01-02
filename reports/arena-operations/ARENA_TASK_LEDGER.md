@@ -42,7 +42,9 @@ PR #4 لا يقتصر على استطلاع A3؛ يحتوي أيضاً وثيق�
 | MEM-001-POST-MERGE-HARDENING | ChatGPT coordinator | تصحيح مراجع الحالة القديمة بعد دمج الذاكرة | agent/chatgpt/mem-001-post-merge-hardening | #14 | 407ba26594c3076cb26c7d7087b5cd65825550fd | ff6c9418229c5b2a5d64adb6458153300ca2e965 | MERGED via squash; merge/main `bb83a9336593ff43e9bf80743d44799d9d990a91` | 13 ملفات وثائقية؛ 30 رابطاً داخلياً فُحصت في الفحص السابق؛ لا تعديل على OD أو المنتج؛ CI/product NOT RUN |
 
 
-**MEM-001-POST-MERGE-HARDENING live update:** PR #14 remains OPEN at remote HEAD `1eaec56711d4349d570c9e5ba47a2bf196c6e2d4`; 23 commits / 13 files. Current mergeability is UNKNOWN during GitHub recalculation. No CI/check runs or commit statuses were returned.
+**Historical snapshot — before PR #14 merge:** At the check recorded at that time, PR #14 was OPEN at remote HEAD `1eaec56711d4349d570c9e5ba47a2bf196c6e2d4` (23 commits / 13 files); mergeability was UNKNOWN during GitHub recalculation and no CI/check runs or commit statuses were returned. This is not the current PR state; see the subsequent closeout record below.
 
 
-**Closeout update 2027-01-02T16:35:59Z:** PR #14 is MERGED; squash merge and current main HEAD `bb83a9336593ff43e9bf80743d44799d9d990a91`. CI/product checks NOT RUN.
+**Historical closeout snapshot 2027-01-02T16:35:59Z:** PR #14 was MERGED; squash merge and main HEAD at that time `bb83a9336593ff43e9bf80743d44799d9d990a91`. This SHA was superseded by PR #15 at 16:38:20Z. CI/product checks NOT RUN.
+
+**PR #15 closeout — 2027-01-02T16:38:20Z:** PR #15 MERGED/CLOSED; head `00767b6238b4818797c80c8e3342a1e8a82ade4d`; base `bb83a9336593ff43e9bf80743d44799d9d990a91`; merge/main snapshot `af73e9cacad012cb25cf2c377b1813405a5c7b79`. CI/product checks NOT RUN. The separate integrity-repair branch created after this snapshot is not merged.
