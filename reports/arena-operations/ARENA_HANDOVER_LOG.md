@@ -55,3 +55,6 @@ Task ID؛ الوكيل والجلسة؛ التاريخ؛ الفرع وbase/head 
 
 
 | 2027-01-02 | ChatGPT coordinator | المالك | MEM-002 corrective sync | أُلحقت لقطة PR #21 قبل التصحيح، وصُححت السجلات العشرة مع الحفاظ على اللقطات التاريخية؛ PR #22 نص OD-08 الحالي صحيح وثائقياً وAF-07 ما زالت OPEN؛ GOV-02 أُعيد تصنيفه غموض تفويض لا مخالفة مؤكدة. | يلزم إعادة فحص PR #21 metadata بعد batch؛ لا دمج؛ المالك يقرر؛ AF-01..AF-17 OPEN؛ الاختبارات التنفيذية NOT RUN؛ Arena runtime NOT VERIFIED. | IN PROGRESS |
+
+
+| MEM-TRACE-001 | ChatGPT coordinator | المالك | MEM-TRACE-001 / MEM-COMPLETE state reconciliation | إعادة فحص main وPR #21–#25 وتصحيح قاموس الحالات في PR #25؛ تعريف الحالات التاريخية وفصل COMPLETE عن VERIFIED. | PR #25 OPEN؛ mergeable_state=clean عند آخر فحص؛ لا CI أو product tests؛ Arena runtime/worktrees NOT VERIFIED؛ يلزم قرار المالك للدمج. | IN PROGRESS |
