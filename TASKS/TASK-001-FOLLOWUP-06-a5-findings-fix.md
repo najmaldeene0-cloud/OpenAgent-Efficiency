@@ -2,7 +2,7 @@
 
 - **Task ID:** TASK-001-FOLLOWUP-06
 - **Owner / executor:** ChatGPT coordinator; Arena execution is not assumed or claimed.
-- **Status:** CONTRACT CREATED — implementation not started.
+- **Status:** IN PROGRESS — documentary corrections and regression guard committed on this branch; focused checks partly complete.
 - **Owner authorization:** The owner authorized project-beneficial work on 2027-01-02 (“أنا موافق على أي شيء يصب في مصلحة المشروع”). This permits this bounded, isolated follow-up under repository safeguards; it does not authorize merge, PR closure, changes to owner decisions, or writes to `main`.
 - **Branch:** `agent/chatgpt/task-001-followup-06-a5-findings-fix-20270102`
 - **Base:** `2a71b492de758605deb3c5634090146414dfae29` — explicit integration continuation from TASK-001-FOLLOWUP-04. This base is 12 commits ahead / 0 behind live `main` `b51d2c319e528867600d1e87615f876406a7e31d`; it is not a claim that those 12 commits are merged or accepted.
@@ -96,3 +96,21 @@ If a command cannot run, report NOT RUN with the reason. No test is assumed to h
 - Stop if PR ownership or branch/base assumptions materially change.
 - Stop if the required regression guard cannot reliably detect the targeted contradiction; report the limitation rather than adding unapproved dependencies.
 - This task produces a reviewable integration branch only. The owner alone decides whether and when any PR is opened or merged.
+
+
+## Progress record — 2027-01-02
+
+- **Latest checked branch HEAD:** `5ac2ab4faf554d0988328755875ee52e880fa852`.
+- **Comparison to task integration base** `2a71b492de758605deb3c5634090146414dfae29`: 7 ahead / 0 behind at this progress snapshot. **Comparison to live main** `b51d2c319e528867600d1e87615f876406a7e31d`: 19 ahead / 0 behind. These counts include the inherited 12-commit integration branch; they do not mean the inherited work is merged.
+- **Changed paths in this task diff:** this contract; `docs/MVP_FOUNDATION_SPEC.md`; `docs/REQUIREMENTS_TRACEABILITY.md`; `reports/discovery/A1-requirements-map.md`; `scripts/validate_a1_a3_traceability.py`. No other path appears in the GitHub compare response.
+- **NF-01:** RESOLVED in the current branch diff. U-04/U-05 reverse-index entries no longer say 1:1; both now explicitly say SUBSET. A focused readback parsed ten forward mappings and fifteen reverse-index rows; no SUBSET forward mapping is paired with a 1:1/EQUIVALENT reverse note.
+- **NF-02:** PARTIALLY RESOLVED / source claim corrected. GitHub compare of base `21c4bbe51bf44cfd95f36a845554b51b6a5b5d25` to the reconciliation commit `2a71b492de758605deb3c5634090146414dfae29` returned `diverged`, 12 ahead / 5 behind. The cited base SHA is a valid 40-hex SHA, so the supplied report's claim that this exact displayed SHA is 38 characters is not reproduced. The incorrect 5/5 count in the spec was corrected to 12/5. Do not generalize this comparison to the new follow-up branch.
+- **NF-03:** RESOLVED as a traceability gap. A3-U-02's mandatory imperfect-detection limitation is now explicitly linked through U-02 to REQ-10/T-10; opt-in remains separately partial under U-03/REQ-12/T-12. This does not imply perfect detection or close any gate.
+- **NF-04:** RESOLVED in the glossary. GAP is defined as a coverage-gap marker, and NEW SUB-QUESTION as an unratified derived question rather than a canonical gate or approved requirement.
+- **Relevant LOW fixes:** the A1 addendum heading now preserves FOLLOWUP-02 as origin and identifies FOLLOWUP-04 as the reconciliation; the traceability evidence pointer now targets §12.4; the U-02 reverse-index note now states the partial scope direction precisely.
+- **Regression guard:** added standard-library-only `scripts/validate_a1_a3_traceability.py`. The exact source text read back from GitHub was syntax-compiled in Python 3.13 (PASS). Positive and deliberately corrupted SUBSET→1:1 synthetic fixtures were executed against that source text (positive PASS; negative test correctly exited non-zero). The checker was not run against a local checkout of the actual repository files.
+- **GitHub-side consistency readback:** PASS for ten forward A3 IDs, fifteen reverse rows, all ten IDs present in the traceability and A1 map, REQ-10/T-10 in the A3-U-02 row, glossary markers and §12.4 pointer. This was a focused direct-content check, not a local Python invocation.
+- **Whitespace patch scan:** PASS — GitHub compare patch contained zero added lines with trailing whitespace.
+- **NOT RUN:** local `python3 -m py_compile` command against a checkout, checker invocation against actual checkout files, negative fixture against a temporary copy of the actual repository files, `git diff --check`, Markdown relative-link check, repository-wide V0, V1–V4, build/product/CI/runtime/security/benchmark checks.
+- **Ownership:** PR #2 remains OPEN at head `96dceebed524e15ee5e365231bf366eb679e1c9a`; PR #29 remains OPEN at head `a4a910df08c3ceb639de80e64ec37d28c234a165`. Neither branch, `main`, PR #4, owner decisions, nor PR #29-owned memory ledgers were modified. No PR was opened and no merge was performed.
+- **AF-02:** remains OPEN/BLOCKER pending an independent A5 re-review against the final exact commit and any further evidence required by the review contract.
