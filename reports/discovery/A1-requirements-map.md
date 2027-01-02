@@ -344,7 +344,7 @@ This is a **proposed sequence**, not an approved task list or a modification of 
 
 ---
 
-## 11. Identifier reconciliation addendum — A1↔A3 U-IDs (TASK-001-FOLLOWUP-02)
+## 11. Identifier reconciliation addendum — A1↔A3 U-IDs (origin: FOLLOWUP-02; reconciled: FOLLOWUP-04)
 
 - **Added:** 2027-01-02, on branch `arena/080dbb56-openagent-efficiency` at base `df807302bd5c8d0104ca761411e1225925765461`. Sections 1–10 above are this report's original analysis and are unchanged; this addendum is **additive only**.
 - **Trigger:** `AF-02` (BLOCKER) in [docs/ISSUES_SOLUTIONS.md](../../docs/ISSUES_SOLUTIONS.md) — "U-01..U-15 of A1 collide with U-01..U-10 of A3", raised by A5 in PR #6.
@@ -365,7 +365,7 @@ The `D`-series collision is recorded and **deliberately not mapped item-by-item*
 
 ### 11.2 A3 gates → canonical gate → this report's decision/gap registers
 
-Relation labels follow the definitions in [MVP_FOUNDATION_SPEC.md](../../docs/MVP_FOUNDATION_SPEC.md) §8.1.1: EQUIVALENT (same scope both ways), SUBSET (A3 is narrower), PARTIAL (overlap only), SPLIT (one A3 item decomposes across multiple A1 gates), RELATED (thematic relation only), and NONE (no mapping). These are mapping dispositions, not decisions or gate closures.
+Relation labels follow the definitions in [MVP_FOUNDATION_SPEC.md](../../docs/MVP_FOUNDATION_SPEC.md) §8.1.1: EQUIVALENT (same scope both ways), SUBSET (A3 is narrower), PARTIAL (overlap only), SPLIT (one A3 item decomposes across multiple A1 gates), RELATED (thematic relation only), and NONE (no mapping). These are mapping dispositions, not decisions or gate closures. `GAP` is a coverage-gap marker, not a relation; `NEW SUB-QUESTION` marks a derived, unratified question that is not a canonical gate or approved requirement.
 
 | A3 ID | Canonical A1 gate(s) | This report's decision | This report's gap | Affected FR/NFR/PS | Relation | Confidence |
 |---|---|---|---|---|---|---|
@@ -380,7 +380,7 @@ Relation labels follow the definitions in [MVP_FOUNDATION_SPEC.md](../../docs/MV
 | `A3-U-09` | `U-10` (primary); `U-13` (A3 §8/§9 test-command cross-reference only) | D3 | G1, G8 | FR-08, NFR-05, NFR-07 | SUBSET of `U-10`; `U-13` is cross-reference only | HIGH |
 | `A3-U-10` | `U-09` | D3 (part) | G1 | FR-07, UX-02, NFR-06 | SUBSET | HIGH |
 
-**Method and limits of §11.2.** Each row was checked against A3 §2.3 and the canonical gate wording in spec §8. A relation label describes scope only; it does not approve or close a gate. `A3-U-09`'s U-13 reference is limited to A3's test-command mentions in §8/§9 and is not its primary mapping. Confidence records the strength of the textual mapping judgement, not owner approval.
+**OD-02 limitation traceability:** A3-U-02's mandatory statement that secret detection/redaction is imperfect is covered by canonical gate U-02's false-positive/false-negative policy. In the requirements matrix this flows to REQ-10 and test T-10; the separate opt-in aspect maps only partially to U-03/REQ-12/T-12. This mapping does not imply perfect detection or close either gate.\n\n**Method and limits of §11.2.** Each row was checked against A3 §2.3 and the canonical gate wording in spec §8. A relation label describes scope only; it does not approve or close a gate. `A3-U-09`'s U-13 reference is limited to A3's test-command mentions in §8/§9 and is not its primary mapping. Confidence records the strength of the textual mapping judgement, not owner approval.
 
 ### 11.3 Cross-reference to decisions already closed elsewhere (not re-opened here)
 
