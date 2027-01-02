@@ -45,3 +45,13 @@ No other paths are authorized. In particular, do not modify the A1 crosswalk doc
 
 ## Progress record
 - 2027-01-02: Created this follow-up after A5 returned CHANGES REQUESTED on FOLLOWUP-07. Owner requested that the coordinator perform the repair directly. No product code or product tests are in scope.
+
+## Progress record — coordinator remediation (2027-01-02)
+
+- Created isolated branch agent/chatgpt/task-001-followup-08-checker-repair-20270102 from the owner-authorized integration head a71b6ccdb4801336fb011c9e5cdad0ea8e52c451. FOLLOWUP-07 itself was not changed.
+- Current implementation commit at this record: f7ca307e0f24622acf5ec9f84d1dcb302dd8127b (4 commits ahead / 0 behind the task base; exactly three changed paths versus that base).
+- Updated only the checker and added a standard-library regression suite. The checker now retains every gate across ordinary semicolon punctuation; excludes U-13 only when the segment explicitly identifies it as a test-command/cross-reference; recognizes both "cross-reference only" and "this cross-reference is not ... the primary mapping"; decodes HTML entities; strips Unicode format controls; and detects 1:1, one-to-one, EQUIV and EQUIVALENT forms.
+- Exact-source validation: the coordinator copied the GitHub-fetched checker and test file into a temporary Python workspace and verified their Git blob SHA-1 values against GitHub (e4a4203b17067955b8ad59722330e98d1351f049 and bd9b39d11c281a61c58482f8dfd573807bf6150e). python -m py_compile exited 0; python -m unittest discover -s tests -v ran 10 tests, all PASS, exit 0. The Python tool emitted an unrelated spreadsheet-runtime warmup warning before the test output; it did not affect the test exit/result.
+- NOT RUN: the full checker against the unmodified three-document repository tree; git diff --check; repository Markdown links/tables; full A5 37-case adversarial matrix. The local environment did not provide a complete Git checkout of the three source documents. The helper tests are not a substitute for the clean-tree positive run.
+- X1–X4 have regression tests and pass as rejected cases. X5 remains an inherent semantic limit: a coordinated, internally consistent relabel cannot be judged by lexical comparison and requires independent human review.
+- V1–V4, product build/tests, CI, runtime/device, security scan and performance/benchmark remain NOT RUN. No PR opened, no merge, no main update. AF-02 remains OPEN/BLOCKER.
