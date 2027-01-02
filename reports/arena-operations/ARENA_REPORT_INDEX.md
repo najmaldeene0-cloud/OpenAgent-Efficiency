@@ -28,3 +28,6 @@
 **تصحيح 2027-01-02 (تدقيق MEM-001-AUDIT؛ الاستقلالية NOT VERIFIED):** نُقلت صفوف تقارير MEM-001 الخمسة المنفصلة سابقاً بعد هذا الفقرة إلى الجدول أعلاه دون حذف محتواها؛ صُحح SHA تقرير A3 التالف، ونُسب تقرير الاستطلاع إلى commitه الصحيح beb0036ac30747b02668fe9b183898c1056163ed، وأُضيف صف وثيقة معمارية A3، وكُمّلت SHAs القصيرة bdce1ce و5d3105e بالتحقق من GitHub API.
 
 | MEM-001-AUDIT-FINAL-RECHECK | ChatGPT coordinator | MEM-001-AUDIT-FINAL-RECHECK | docs/PROJECT_STATE.md + docs/VERIFICATION_LOG.md + Arena operation ledgers | #10 / c5ae8d27844f80e44fe39f0040fa047bc17111ec (HEAD at PR #10 creation; latest read live from PR #10) | Consolidated corrections targeting PR #8; owner review pending; PR #9 superseded |
+
+
+| COORD-SYNC-2027-01-02 | ChatGPT coordinator | COORD-SYNC-2027-01-02 | reports/reviews/COORD-SYNC-2027-01-02.md | branch `agent/chatgpt/project-sync-2027-01-02` / commit `eb46b79e7c5319b65833848014a0b01ab824cc1f` | تقرير مزامنة V0؛ على فرع متابعة؛ غير مدمج؛ لا يثبت اختبارات منتج أو Arena runtime |
