@@ -12,7 +12,7 @@ PROJECT_STAGE: مرحلة التأسيس الهندسي — ما قبل التن
 CURRENT_PHASE: المرحلة 0 — الاستلام ومراجعة التكامل الوثائقي
 CURRENT_STEP: 0.3 — بعد اعتماد نظام الذاكرة في main، استكمال مراجعة محتوى PR #2–#6 ومعالجة AF-01..AF-17 بعقود مستقلة قبل أي تنفيذ.
 
-هذه اللقطة تسجل آخر رأس main تم التحقق منه: `3aab4ff655b126aaaa85fda196e6063716ed53d3`، وهو merge commit الخاص بـPR #17 بتاريخ 2027-01-02T17:15:01Z. أي دمج لاحق يقتضي إعادة التحقق من main. أي دمج لاحق يقتضي إعادة التحقق من main وتحديث هذه القيمة في سجل تالٍ؛ لا يمكن لطلب PR مفتوح أن يتنبأ برأس الدمج المستقبلي.
+هذه اللقطة تسجل آخر رأس main تم التحقق منه: `3aab4ff655b126aaaa85fda196e6063716ed53d3`، وهو merge commit الخاص بـPR #17 بتاريخ 2027-01-02T17:15:01Z. أي دمج لاحق يقتضي إعادة التحقق من main وتحديث هذه القيمة في سجل تالٍ؛ لا يمكن لطلب PR مفتوح أن يتنبأ برأس الدمج المستقبلي.
 
 ## ملخص الاستئناف
 المشروع ما زال قبل التنفيذ البرمجي. لا يوجد في خط الأساس المعتمد تطبيق Rust أو Cargo manifest أو اختبارات منتج أو CI أو LICENSE رسمي وفق الاستطلاع الموثق. تقارير A1–A5 ما زالت في PRs مفتوحة وليست جزءاً من main.
@@ -38,7 +38,7 @@ CURRENT_STEP: 0.3 — بعد اعتماد نظام الذاكرة في main، ا
 | #15 | MEM-001-PR15-INTEGRITY-REPAIR | MERGED | agent/chatgpt/mem-001-merge-closeout | bb83a9336593ff43e9bf80743d44799d9d990a91 | 00767b6238b4818797c80c8e3342a1e8a82ade4d | merge commit `af73e9cacad012cb25cf2c377b1813405a5c7b79`; 9 ملفات وثائقية وفق المراجعة السابقة؛ لا CI أو اختبارات منتج مثبتة |
 | #16 | MEM-001-PR15-INTEGRITY-REPAIR | MERGED | agent/chatgpt/mem-001-pr15-integrity-repair | af73e9cacad012cb25cf2c377b1813405a5c7b79 | 3737cb0109830065a92ec3cd54aff6bacbb5eb67 (HEAD عند الدمج) | 10 ملفات وثائقية؛ merge commit `7648181d01fcb5dca8ed9e86a721534b5eb808c8` بتاريخ 2027-01-02T17:06:10Z؛ لا CI أو اختبارات منتج |
 | #17 | DOC-OD-ALIGN-001 | MERGED | agent/chatgpt/od-01-od-06-doc-alignment | af73e9cacad012cb25cf2c377b1813405a5c7b79 | 707af6279aef0573c58ff45305df8a19ee6eed30 | merge commit `3aab4ff655b126aaaa85fda196e6063716ed53d3` بتاريخ 2027-01-02T17:15:01Z؛ 5 ملفات وثائقية؛ لا CI أو اختبارات منتج/أمن/Benchmark |
-| #18 | MEM-001-PR17-CONTINUITY-CLOSEOUT | OPEN | agent/chatgpt/mem-001-pr17-continuity-closeout | 7648181d01fcb5dca8ed9e86a721534b5eb808c8 | 0df64d0b2537308972c5230ff8af1460089658ac (HEAD عند فتح PR) | 10 ملفات استمرارية فقط؛ 25 commits ahead / 1 behind بعد دمج PR #17؛ يوثق دمج PR #16 وPR #17؛ لا تعديل على OD أو المنتج؛ لا CI أو اختبارات منتج |
+| #18 | MEM-001-PR17-CONTINUITY-CLOSEOUT | OPEN | agent/chatgpt/mem-001-pr17-continuity-closeout | 7648181d01fcb5dca8ed9e86a721534b5eb808c8 | 0df64d0b2537308972c5230ff8af1460089658ac (HEAD عند فتح PR) | 10 ملفات استمرارية فقط؛ 27 commits ahead / 1 behind بعد دمج PR #17؛ يوثق دمج PR #16 وPR #17؛ لا تعديل على OD أو المنتج؛ لا CI أو اختبارات منتج |
 
 ## القرارات والقيود
 OD-01 إلى OD-10 في docs/OWNER-DECISIONS.md معتمدة ولا يغيرها هذا التحديث. لا يبدأ تنفيذ Rust قبل إغلاق بوابات المتطلبات والاعتماديات والخصوصية والتخزين والمحللات وعقد التنفيذ. لا دمج إلا بقرار المالك. لا rebase أو force-push للفروع المتباعدة تلقائياً.
@@ -83,14 +83,14 @@ MEM-001 مدمج في main. الخطوة التالية هي مراجعة محت
 - The next integrity repair is proposed on a separate branch; this file records the last verified main snapshot, not a predicted future merge SHA.
 
 
-## متابعة PR #17 — فحص الاستئناف الحالي
-- GitHub يؤكد PR #17 OPEN وغير مدمج؛ الفرع `agent/chatgpt/od-01-od-06-doc-alignment`؛ HEAD `707af6279aef0573c58ff45305df8a19ee6eed30`؛ 5 ملفات وثائقية مسموحة فقط؛ المقارنة مع main snapshot `af73e9cacad012cb25cf2c377b1813405a5c7b79` = ahead 5 / behind 0.
-- PR #17 يصحح تناقضات الخصوصية والنطاق والـ Stage 1 في README وPROJECT_VISION وMVP_ROADMAP وARCHITECTURE وFEATURE_MATRIX؛ لا يغير OWNER-DECISIONS أو المنتج.
+## لقطة تاريخية قبل دمج PR #17 — فحص الاستئناف
+- في لقطة الفحص السابقة للدمج كان PR #17 OPEN وغير مدمج؛ الفرع `agent/chatgpt/od-01-od-06-doc-alignment`؛ HEAD `707af6279aef0573c58ff45305df8a19ee6eed30`؛ 5 ملفات وثائقية مسموحة فقط؛ المقارنة مع main snapshot `af73e9cacad012cb25cf2c377b1813405a5c7b79` = ahead 5 / behind 0.
+- نطاق PR #17 كان تصحيح تناقضات الخصوصية والنطاق والـ Stage 1 في README وPROJECT_VISION وMVP_ROADMAP وARCHITECTURE وFEATURE_MATRIX؛ لا يغير OWNER-DECISIONS أو المنتج.
 - PR #16 أُغلق بالدمج عند HEAD `3737cb0109830065a92ec3cd54aff6bacbb5eb67`؛ merge commit `7648181d01fcb5dca8ed9e86a721534b5eb808c8` بتاريخ `2027-01-02T17:06:10Z`؛ 10 ملفات وثائقية.
-- PR #16 وPR #17 لم يكن لديهما formal review أو review threads قبل الدمج. لا workflow runs ولا commit statuses للرأسين المفحوصين؛ CI وبناء المنتج واختباراته والأمن التنفيذي وBenchmark NOT RUN.
+- PR #16 وPR #17 لم يكن لديهما formal review أو review threads عند الفحص السابق للدمج. لا workflow runs ولا commit statuses للرأسين المفحوصين في ذلك الفحص؛ CI وبناء المنتج واختباراته والأمن التنفيذي وBenchmark NOT RUN.
 
 
-## إغلاق PR #16 ومتابعة PR #17 — 2027-01-02T17:06:10Z
+## إغلاق PR #16 — 2027-01-02T17:06:10Z
 - GitHub يؤكد PR #16 MERGED/CLOSED؛ HEAD عند الدمج `3737cb0109830065a92ec3cd54aff6bacbb5eb67`؛ merge commit ورأس main `7648181d01fcb5dca8ed9e86a721534b5eb808c8`.
 - PR #17 دُمج عند HEAD `707af6279aef0573c58ff45305df8a19ee6eed30`؛ merge commit/main `3aab4ff655b126aaaa85fda196e6063716ed53d3` بتاريخ `2027-01-02T17:15:01Z`.
 - التحديث التكميلي لسجلات PR #17 يجري على فرع مستقل من main بعد PR #16؛ لا يغير OD ولا المنتج.
