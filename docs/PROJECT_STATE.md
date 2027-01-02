@@ -1,18 +1,18 @@
 # PROJECT_STATE — OpenAgent-Efficiency
 
-STATE_VERSION: 2.6
+STATE_VERSION: 2.7
 LAST_UPDATED: 2027-01-02
 LAST_UPDATED_FIX02_UTC: 2027-01-02T15:31:42Z..15:31:58Z (historical FIX-02 recheck; see VER-029..VER-033)
-LAST_GITHUB_RECHECK_UTC: 2027-01-02T17:18:31Z (PR #19 merged; verified main HEAD 17911592147a3b01a31bc9e2a8369a01a617d6cb)
-STATE_STATUS: PR #16/#17/#19 merged; PR #13 closed unmerged after archival; PR #2–#6 remain open and unmerged
+LAST_GITHUB_RECHECK_UTC: 2027-01-02T17:19:54Z (PR #20 merged; verified main HEAD c7fbb7f7e9b09cb97c865d410fe1cde172b5291f)
+STATE_STATUS: PR #16/#17/#19/#20 merged; PR #13 closed unmerged after archival; PR #18 superseded/closed unmerged; PR #2–#6 remain open and unmerged
 REPOSITORY: najmaldeene0-cloud/OpenAgent-Efficiency
 MAIN_BRANCH: main
-VERIFIED_MAIN_COMMIT: 17911592147a3b01a31bc9e2a8369a01a617d6cb
+VERIFIED_MAIN_COMMIT: c7fbb7f7e9b09cb97c865d410fe1cde172b5291f
 PROJECT_STAGE: مرحلة التأسيس الهندسي — ما قبل التنفيذ البرمجي
 CURRENT_PHASE: المرحلة 0 — الاستلام ومراجعة التكامل الوثائقي
-CURRENT_STEP: 0.4 — بعد توثيق دمج #16/#17 وإغلاق #13، استكمال مراجعة ومتابعة PR #2–#6 وAF-01..AF-17؛ لا تبدأ مرحلة التنفيذ قبل عقود المتطلبات والأمن والاعتماديات.
+CURRENT_STEP: 0.5 — بعد دمج PR #20 وتثبيت لقطة main، استكمال مراجعة PR #2–#6 ومعالجة AF-01..AF-17 بعقود حصرية؛ لا تبدأ مرحلة التنفيذ قبل إغلاق بوابات المتطلبات والأمن والاعتماديات.
 
-الفقرة التالية تاريخية وتصف لقطة PR #15 فقط؛ لم تعد تمثل رأس main الحالي. آخر رأس main تم التحقق منه في هذه المراجعة هو `3aab4ff655b126aaaa85fda196e6063716ed53d3` بعد دمج PR #17. أي دمج لاحق يقتضي إعادة التحقق من main وتحديث القيمة في سجل تالٍ.
+الفقرة التالية تاريخية وتصف لقطة PR #15 فقط؛ لم تعد تمثل رأس main الحالي. آخر رأس main تم التحقق منه في هذه المراجعة هو `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` بعد دمج PR #20. أي دمج لاحق يقتضي إعادة التحقق من main وتحديث القيمة في سجل تالٍ.
 
 ## ملخص الاستئناف
 المشروع ما زال قبل التنفيذ البرمجي. لا يوجد في خط الأساس المعتمد تطبيق Rust أو Cargo manifest أو اختبارات منتج أو CI أو LICENSE رسمي وفق الاستطلاع الموثق. تقارير A1–A5 ما زالت في PRs مفتوحة وليست جزءاً من main.
@@ -105,6 +105,19 @@ MEM-001 مدمج في main. الخطوة التالية هي مراجعة محت
 - GitHub يؤكد PR #19 MERGED/CLOSED عبر squash؛ merge commit ورأس main المتحقق عند الفحص: `17911592147a3b01a31bc9e2a8369a01a617d6cb`.
 - PR #19 اعتمد أرشيف مراجعة COORD-REVIEW-001، وصحح سجلات الحالة والتاريخ والتحقق والتكامل والنشاط والمهام بعد دمج #16/#17 وإغلاق #13.
 - PR #13 CLOSED / NOT MERGED؛ PR #16 و#17 و#19 MERGED.
-- PR #2–#6 تبقى OPEN / NOT MERGED. المقارنة مع main عند هذا الفحص (ahead/behind): #2 3/90؛ #3 3/91؛ #4 3/90؛ #5 1/91؛ #6 2/91.
+- PR #2–#6 تبقى OPEN / NOT MERGED. المقارنة مع main عند هذا الفحص (ahead/behind): #2 3/91؛ #3 3/92؛ #4 3/91؛ #5 1/92؛ #6 2/92.
 - AF-01..AF-17 ما زالت OPEN. لا CI/build/product/security runtime/benchmark PASS مدعى.
 - هذا التحديث يسجل لقطة main قبل PR تحديث الحالة الحالي؛ سيعاد التحقق من الرأس في الجلسة التالية.
+
+
+## إغلاق PR #20 والتحقق من الحالة المرجعية — 2027-01-02T17:19:54Z
+- GitHub يؤكد PR #20 MERGED/CLOSED؛ merge commit ورأس main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`.
+- PR #20 سجّل دمج PR #19 ورفع STATE_VERSION إلى 2.6؛ هذا الإصلاح يحدّث لقطة الحالة إلى 2.7 بعد دمج PR #20 نفسه.
+- PR #18 لم يُدمج، وأصبح متقادماً بعد PR #19 و#20 اللذين حدّثا الحالة والتاريخ؛ يُغلق بوصفه SUPERSEDED بعد حفظ الأحداث الضرورية في متابعة جديدة.
+- PR #13 CLOSED / NOT MERGED مع أرشفة مراجعته. PR #2–#6 ما زالت OPEN / NOT MERGED؛ المقارنة مع main `c7fbb7f`: #2 3/91؛ #3 3/92؛ #4 3/91؛ #5 1/92؛ #6 2/92 (ahead/behind).
+- AF-01..AF-17 ما زالت OPEN؛ لا CI أو build أو product tests أو runtime security أو benchmark PASS مدعى.
+
+
+## متابعة ذاكرة ما بعد PR #20
+- PR #18: CLOSED / NOT MERGED / SUPERSEDED؛ لا يُعاد دمج فرعه القديم لأنه مبني على main سابق وتكررت بعض مخرجاته في PR #19/#20.
+- PR #21: طلب متابعة توثيقي جديد مبني على main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` لتحديث PROJECT_MEMORY_SYSTEM وسجلات السلامة والبيئة والتسليم والحالة بعد PR #20.
