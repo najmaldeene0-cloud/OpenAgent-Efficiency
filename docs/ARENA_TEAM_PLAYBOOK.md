@@ -88,13 +88,15 @@ Rules:
 
 ## 6. Verification levels
 
-- **V0 — Documentation:** links, claims, and consistency checked; no runtime behavior claimed.
-- **V1 — Static:** formatting, lint, type checks, static analysis, or compilation actually executed.
-- **V2 — Automated behavior:** unit/integration tests executed with observed results.
-- **V3 — Real environment:** reproducible end-to-end test on the declared target environment.
-- **V4 — Performance claim:** baseline and candidate measured under the same controlled workload, with raw results and methodology retained.
+The authoritative gate definitions are the owner-approved **OD-08** in `docs/OWNER-DECISIONS.md`. This section must remain aligned with OD-08; do not redefine a gate locally.
 
-A task must state its required verification level. Passing a lower level does not imply passing a higher one. If the environment is unavailable, report `BLOCKED` or `NOT RUN`, never `PASS`.
+- **V0 — Documentation and repository hygiene:** documentation traceability and repository hygiene checked. This does not establish runtime behavior.
+- **V1 — Deterministic unit behavior:** deterministic unit-level behavior verified once implementation exists.
+- **V2 — Integration and storage integrity:** integration, storage, integrity and recovery behavior verified.
+- **V3 — Security, failure and regression:** security controls, failure modes and regression scenarios verified.
+- **V4 — Controlled benchmark:** candidate compared with an unchanged baseline under equivalent workloads and settings, with reproducible raw results retained.
+
+A task must state its required verification level and provide evidence for that level. Passing a lower level does not imply passing a higher one. V4 is the only gate that supports efficiency/performance claims; do not claim token, cost, latency or quality improvements without reproducible V4 evidence and an explicit quality non-regression assessment. If the required environment or evidence is unavailable, report `BLOCKED` or `NOT RUN`, never `PASS`.
 
 ## 7. Daily / per-task coordination protocol
 
