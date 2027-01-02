@@ -20,3 +20,5 @@
 
 | 2027-01-02 | إضافة طبقة أرشفة تعليمات Arena والبيئات والأدلة | إنشاء أربعة ملفات جديدة وتحديث AGENTS وبروتوكول الذاكرة والحالة وسجلات Arena؛ PR #8 ما زال مفتوحاً | PR #8؛ فرع agent/chatgpt/mem-001-project-memory-system |
 | 2027-01-02 | توثيق حدود الاستمرارية التاريخية | لا تتوفر كل نصوص prompts الأصلية أو تقارير git status النهائية؛ تم وسمها NOT VERIFIED بدلاً من التخمين | ARENA_PROMPT_ARCHIVE.md؛ ARENA_ENVIRONMENT_LOG.md؛ ARENA_EVIDENCE_INDEX.md |
+
+| 2027-01-02 | إضافة بوابة منع تعارض المهام وسجل المراجعات وقائمة سلامة الذاكرة | توثيق فحص الملكية والتداخل قبل الإسناد، وتمييز المراجعة المستقلة عن self-check، وإضافة فحوص سلامة دورية | PR #8؛ فرع agent/chatgpt/mem-001-project-memory-system |
