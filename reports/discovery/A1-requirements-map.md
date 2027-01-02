@@ -369,7 +369,7 @@ The `D`-series collision is recorded and **deliberately not mapped item-by-item*
 |---|---|---|---|---|---|---|
 | `A3-U-01` | `U-04` | D1 (pre-OD framing only — the vault is one resolution path for C1/C2; OD-02 (C) now governs, see `CF-01`) | — | FR-02, NFR-02, PS-02, PS-06 | RELATED, not equivalent | MEDIUM |
 | `A3-U-02` | `U-02` (+ `U-03`) | D8 | G4 | FR-01, PS-02, PS-07, NFR-08 | EQUIVALENT for the `U-02` half | HIGH |
-| `A3-U-03` | `U-08`, `U-06`, `U-07` (range limits), `U-12` | D4 | G3 | FR-02, NFR-08, PS-06, PS-07 | EQUIVALENT inside a split item | MEDIUM |
+| `A3-U-03` | `U-08`, `U-06`, `U-07` (range limits), `U-12` | D4 | G3 | FR-02, NFR-08, PS-06, PS-07 | SPLIT (one A3 item decomposed across four canonical A1 gates) | MEDIUM |
 | `A3-U-04` | `U-05` | D6 | G6 | FR-03, NFR-08, PS-05 | EQUIVALENT | HIGH |
 | `A3-U-05` | `U-07` | D5, D7 | G6, G10 | FR-04, FR-06, NFR-02, UX-03 | EQUIVALENT for schema/range; omits fallback record format | HIGH |
 | `A3-U-06` | `U-09` | D3 (part) | G1 | FR-07, PS-07, UX-02 | PARTIAL | MEDIUM |
