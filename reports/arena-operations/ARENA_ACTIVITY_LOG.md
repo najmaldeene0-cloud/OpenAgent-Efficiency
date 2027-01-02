@@ -74,3 +74,6 @@
 
 
 | 2027-01-02 | ChatGPT coordinator | تصحيح MEM-002 في سجلات PR #21 العشرة وإعادة تصنيف GOV-02 | MEM-COMPLETE / PR #21–#24 | PR #21 قبل التصحيح 65068adb / 32/0 / 10 files؛ PR #22 6dc5a1e / 2/0؛ PR #23 6253a7f / 3/0؛ PR #24 09c9836 / 32/0 / 4 files. | أضيفت سجلات إلحاقية؛ metadata PR #21 تتغير بسبب commits التصحيح؛ لا merge/CI/product tests/Arena runtime. | VER-072..073 |
+
+
+| 2027-01-02 | ChatGPT coordinator | إعادة فحص PR #21–#25 وإصلاح قاموس حالات التبادلات في PR #25 | MEM-TRACE-001 / PR #25 / agent/chatgpt/conversation-arena-traceability-v1 | main c7fbb7f؛ PR #25 بعد التصحيح HEAD 2345817 (9/0، 6 ملفات)؛ PR #21 HEAD 358ab505 (42/0، 10 ملفات قبل إلحاق هذا التحديث)؛ #22 6dc5a1e؛ #23 c662c5d؛ #24 aa911d2. | قاموس الحالات صار يعرّف الحالات التاريخية ويفصل الإغلاق الإداري عن التحقق. PR #25 OPEN وmergeable=false؛ يلزم تشخيص التعارض قبل أي دمج. لا CI/product/Arena runtime. | VER-074؛ EVD-039 |
