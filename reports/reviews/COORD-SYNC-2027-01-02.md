@@ -278,3 +278,72 @@ PR #19 حفظ المراجعة الفريدة في:
 5. A5: إعادة مراجعة مستقلة بعد تحديث A1/A3/A4، ومراجعة AF-07 بعد PR #22.
 6. المالك: يراجع PR #21/#22/#23/#24 ويقرر الدمج؛ لا دمج تلقائي.
 
+
+
+---
+
+## 12. مزامنة لاحقة وتصحيح الحالة الحية بعد دمج PR #21 وPR #25 — 2027-01-02
+
+**هذه الإضافة تتقدم على اللقطات السابقة في الأقسام 1 و11، ولا تحذفها؛ تلك اللقطات تاريخية صحيحة لوقت تسجيلها لكنها أصبحت متقادمة.**
+
+### 12.1 مرجع main الحي
+
+- GitHub branch API يعيد رأس `main`: **`b51d2c319e528867600d1e87615f876406a7e31d`**.
+- رسالة commit: `MEM-TRACE-001: add conversation and Arena exchange traceability`.
+- وقت commit: `2027-01-02T18:22:18Z`.
+- GitHub signature verification: `verified=true`.
+- هذا الرأس يتضمن دمج PR #25، ويأتي بعد دمج PR #21.
+
+### 12.2 حالة PRs
+
+| PR | الحالة الحية | HEAD | قاعدة PR | Ahead / Behind مقابل main الحالي | النتيجة |
+|---|---|---|---|---:|---|
+| #21 | CLOSED / MERGED | `6c770173971dc341d7e679be923b6ec1d7aa52bf` | `c7fbb7f...` | مدمج | تحديث ذاكرة/حالة؛ PROJECT_STATE version 3.1 موجود في التاريخ الذي دخل main. |
+| #22 | OPEN / NOT MERGED | `6dc5a1e78d784d847a7246fa5300b332018d03d7` | `c7fbb7f...` | 2 / 2، diverged | AF-07 لا تغلق؛ يلزم A1 traceability وA5 re-review. |
+| #23 | OPEN / NOT MERGED | `c662c5d8ecb31314aea9b1e916122037f4869a0b` | `c7fbb7f...` | 4 / 2، diverged | تقرير تصحيحي؛ self-review لا يعادل مراجعة مستقلة. |
+| #24 | OPEN / DRAFT / NOT MERGED | `aa911d2da2207c34764986691e52c6c342ca27d4` | `c7fbb7f...` | 38 / 2، diverged | أربعة ملفات فقط؛ لا rebase أو دمج تلقائي. |
+| #25 | CLOSED / MERGED | `deb560107fa9b59cf3c74422d2f275573f71c928` | `c7fbb7f...` | مدمج | بروتوكول تتبع المحادثة/Arena والسجلات الستة دخلت main. |
+| #26 | OPEN / NOT MERGED | `56f29d32e1fb0a512b072d67a9eec38243be4232` | `b51d2c3...` | 51 / 0 | 12 ملفاً؛ يتداخل في 9 ملفات مع PR #27. |
+| #27 | OPEN / NOT MERGED | `6e63879667acec8e878a86fd9b215ca48a4762ff` | `b51d2c3...` | 9 / 0 | 9 ملفات؛ جميعها ضمن نطاق PR #26. يلزم حسم الملكية/التبعية قبل أي دمج. |
+
+### 12.3 PRs التاريخية A1–A5
+
+مقارنة رؤوس الفروع مباشرة مع main `b51d2c319e528867600d1e87615f876406a7e31d`:
+
+| PR | Ahead / Behind | الحالة | changed paths |
+|---|---:|---|---|
+| #2 | 3 / 93 | OPEN / NOT MERGED | 3 ملفات A1 |
+| #3 | 3 / 94 | OPEN / NOT MERGED | ملفا A2 |
+| #4 | 3 / 93 | OPEN / NOT MERGED | ملفا A3 |
+| #5 | 1 / 94 | OPEN / NOT MERGED | ملف A4 |
+| #6 | 2 / 94 | OPEN / NOT MERGED | ملفا A5 |
+
+كل الفروع الخمسة diverged عن main. الأعداد تصف Git graph فقط، ولا تثبت سلامة المحتوى أو جاهزيته. لا rebase/force-push/merge دون عقد وموافقة.
+
+### 12.4 findings والإصلاحات
+
+- سجل `docs/ISSUES_SOLUTIONS.md` لا يزال يسجل AF-01..AF-17 كـOPEN. لا دليل في هذه المزامنة على إغلاق أي finding بعد PR #21/#25.
+- AF-07: نص Playbook في PR #22 يتضمن ضوابط OD-08 حسب وصف PR، لكن A1 traceability وA5 re-review لم يكتملَا؛ تبقى OPEN.
+- AF-16: PR #17 مرشح لإصلاح وثائقي جزئي؛ لم يُنفذ في هذه المزامنة فحص دلالي كامل ولا إغلاق رسمي؛ تبقى OPEN.
+- PR #21 وPR #25 مدمجان؛ هذا يثبت اعتماد التغييرات الوثائقية في main، لا يثبت صحة كل آلية ذاكرة عملياً أو اختبار runtime/التقاط تلقائي.
+- لا product code/build/tests، ولا runtime security/penetration tests، ولا V4 benchmark مثبتة في هذه المزامنة. لا Arena runtime/worktree proof.
+
+### 12.5 تداخل ملكية جديد
+
+PR #26 يغير 12 ملفاً من سجلات الذاكرة، وPR #27 يغير 9 ملفات كلها ضمن مجموعة PR #26. التداخل هو:
+`docs/MEMORY_INTEGRITY_CHECKLIST.md`, `docs/PROJECT_HISTORY.md`, `docs/PROJECT_MEMORY_SYSTEM.md`, `docs/PROJECT_STATE.md`, `docs/VERIFICATION_LOG.md`, `reports/arena-operations/ARENA_ACTIVITY_LOG.md`, `ARENA_EVIDENCE_INDEX.md`, `ARENA_HANDOVER_LOG.md`, `ARENA_TASK_LEDGER.md`.
+الحالة: **OWNERSHIP / DUPLICATE-SCOPE CONFLICT — OPEN**. لا يثبت مجرد وجود PRين أن أحدهما صحيح أو أن أحدهما supersedes الآخر. يلزم مقارنة diff والاتفاق على PR واحد مالكاً لهذه الملفات أو عقد تكامل/تسلسل واضح؛ لا دمج الاثنين كما هما.
+
+### 12.6 GOV-02 والصلاحيات
+
+- GitHub يثبت أن PR #21 وPR #25 دُمجا؛ لا أعيد تصنيف ذلك كمخالفة مؤكدة. سياق المالك المسترجع يحتوي توجيهاً عاماً مشروطاً «إذا كان الأمر يستحق الدمج فادمج»، لكنه لا يوثق موافقة مسماة لكل PR ولا يثبت وحده تحقق الشرط لكل واحد. يبقى التصنيف: **AUTHORIZATION SCOPE / EVIDENCE AMBIGUITY — NOT A CONFIRMED VIOLATION**.
+- هذه المزامنة لم تكتب إلى main، ولم تدمج أو تغلق PRs، ولم تعد تأسيس أي فرع. التغييرات المقترحة تقتصر على ملفات PR #24 الأربعة.
+- لا تعديل على OD-01..OD-10.
+
+### 12.7 ما نفذ وما لم ينفذ في هذه المزامنة
+
+**تم التحقق:** GitHub main branch API؛ PR metadata #2–#6 و#21–#27؛ مقارنات الفروع؛ changed-file lists لـPR #24/#26/#27؛ ملفات main الأساسية وسجلات المشكلات والذاكرة والتبادلات.
+
+**لم ينفذ:** Arena session، Rust build، Cargo resolution/audit، product/integration tests، runtime security/penetration tests، crash/concurrency tests، V4 benchmark، ولا اختبار عملي لالتقاط كل محادثة/إرسال Arena.
+
+**المتبقي:** تدقيق محتوى PR #22–#24؛ حسم تعارض #26/#27؛ متابعة AF-01..AF-17 بعقود مستقلة؛ وإعادة فحص كل حالة قبل اعتمادها.
