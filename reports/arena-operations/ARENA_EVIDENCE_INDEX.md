@@ -42,4 +42,6 @@
 ## Evidence IDs for future sessions
 Use sequential EVD-NNN. Each Arena completion report must cite evidence IDs and provide exact links/SHAs. Add command/test evidence only after observing it.
 
-| EVD-013 | Final GitHub recheck and record-consistency correction after FIX-02 | GITHUB_PR / GITHUB_FILE | 2027-01-02T15:47:52.722Z; PR #9 head 1ebebb88d02d20f23e3b8d8b7485ce68515429c1; 2 commits / 14 files; PR #8 head 26335fa788db2b6c99bd01c0e5cc4a4046305e28; main f5b970991e9315a332b594ce5303e451f5f93236; VER-034..VER-037 | Remote GitHub state and document content only; local Arena runtime/worktree NOT VERIFIED; CI/product tests NOT RUN | PASS |
+| EVD-013 | Final GitHub recheck and record-consistency correction after FIX-02 | GITHUB_PR / GITHUB_FILE | PR #9 head 1ebebb88d02d20f23e3b8d8b7485ce68515429c1; 2 commits / 14 files; PR #8 head 26335fa788db2b6c99bd01c0e5cc4a4046305e28; main f5b970991e9315a332b594ce5303e451f5f93236; VER-034..VER-037 | Remote GitHub state and document content only; local Arena runtime/worktree NOT VERIFIED; CI/product tests NOT RUN | PASS |
+
+| EVD-014 | Consolidated final review PR targeting PR #8 | GITHUB_PR / GITHUB_COMMIT | 2027-01-02T15:49:53.753Z; PR #10 head c5ae8d27844f80e44fe39f0040fa047bc17111ec; base PR #8 head 26335fa788db2b6c99bd01c0e5cc4a4046305e28; 3 commits / 14 files; main f5b970991e9315a332b594ce5303e451f5f93236; VER-038..VER-039 | Consolidated branch contains PR #9 changes; PR #9 is superseded; CI/product tests NOT RUN; no merge performed | PASS |

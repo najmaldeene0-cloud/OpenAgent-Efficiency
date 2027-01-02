@@ -58,3 +58,5 @@
 
 ## Current conclusion
 Arena's current runtime availability cannot be inferred from GitHub. The last verified PR state proves that work was pushed for the listed PRs; it does not prove that any of the five Arena sessions is currently running or that no uncommitted local work remains.
+
+| ENV-009 | ChatGPT coordinator / MEM-001-AUDIT-FINAL-RECHECK | UNKNOWN (no Arena session; GitHub connector operation) | GitHub connector-backed branch/PR work; no local Arena runtime or worktree used | agent/chatgpt/mem-001-final-review | 1ebebb88d02d20f23e3b8d8b7485ce68515429c1 | c5ae8d27844f80e44fe39f0040fa047bc17111ec (HEAD at PR #10 creation; latest head must be read live) | PR #10 OPEN targeting PR #8 branch; PR #9 superseded | Arena runtime NOT APPLICABLE; local git status NOT APPLICABLE / NOT OBSERVED |
