@@ -71,3 +71,6 @@ Use sequential EVD-NNN. Each Arena completion report must cite evidence IDs and 
 
 
 | EVD-027 | دمج PR #19 واعتماد أرشيف COORD-REVIEW-001 | GITHUB_PR / GITHUB_COMMIT / GITHUB_FILE | PR #19 MERGED؛ main `17911592147a3b01a31bc9e2a8369a01a617d6cb`; archive `reports/reviews/COORD-REVIEW-001-PR2-6-ARCHIVE.md` | يثبت merge وحفظ السجل في main؛ لا CI أو product tests أو Arena runtime. | PASS |
+| EVD-028 | PR #20 merge and verified main snapshot | GITHUB_PR / GITHUB_COMMIT | PR #20 MERGED/CLOSED at 2027-01-02T17:19:54Z; merge/main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; 5 documentation files | Proves remote merge only; no CI/product/runtime-security/benchmark pass. | PASS |
+| EVD-029 | Current divergence of PR #2–#6 from main after PR #20 | GITHUB_COMPARE / GITHUB_PR | main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92 (ahead/behind); all remain OPEN | Git graph metadata only; no content quality, test, or mergeability conclusion. | PASS |
+| EVD-030 | PR #18 superseded without merge | GITHUB_PR / GITHUB_COMPARE | PR #18 branch based on `7648181d01fcb5dca8ed9e86a721534b5eb808c8`; 10 continuity files; later main advances through PR #19/#20 made its state snapshot stale; no merge commit | Supersession only; unique remaining corrections are carried by PR #21; no loss of A5 findings or owner decisions. | PASS |
