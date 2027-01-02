@@ -521,8 +521,9 @@ This subsection verifies **only** the identifier reconciliation added on 2027-01
 - The three mapping tables were re-read from GitHub and their row IDs, primary gate assignments, and U-13 cross-reference wording were checked for agreement. A3-U-03 is explicitly SPLIT; A3-U-01, U-04, U-05, U-06, U-09 and U-10 are SUBSET; A3-U-02 and U-08 are PARTIAL; A3-U-07 remains a new sub-question without a canonical gate.
 - U-13 now records only A3 §8/§9 test-command cross-reference mentions; A3-U-09's primary mapping remains U-10.
 - The source-to-requirement reverse index now includes REQ-11 and REQ-29 under both docs/ARCHITECTURE.md and docs/SECURITY.md, matching their declared sources.
-- Relative inline Markdown links in the three changed A1 documents were checked against the current branch tree: 0 broken links.
+- Relative inline Markdown links in the three changed A1 documents were checked against the current branch tree: 79 links checked, 0 broken links.
 - Pipe-count consistency checks across Markdown table rows in the three changed A1 documents: 0 inconsistent rows.
+- Final pre-amendment GitHub readback snapshot: branch head 512d76b074e4b521052aeb9fcb1021f6cafbd218; comparison with main was 11 ahead / 0 behind, with exactly the four allowed paths changed.
 
 **Not run / limits**
 - Repository-wide Markdown link check and the earlier 113-link count were NOT independently rerun in this task. The prior 49-file count in §12.3 is historical; it is not the current branch inventory.
