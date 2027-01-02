@@ -36,3 +36,6 @@ Task ID؛ الوكيل والمنسق؛ وقت الإسناد؛ الهدف وا�
 PR #4 لا يقتصر على استطلاع A3؛ يحتوي أيضاً وثيقة معمارية A3. كما أن PR #2 يحتوي مخرجين إضافيين إلى خريطة المتطلبات. يجب أن تُراجع كل الملفات الثلاثة في #2 والملفين في #4 ضمن نطاقيهما الفعليين، ولا يُعتمد وصف المهمة المختصر بديلاً عن قائمة الملفات.
 
 | MEM-001-AUDIT-FINAL-RECHECK | ChatGPT coordinator | مراجعة نهائية وتصحيح سجلات التسليم بعد FIX-02 | agent/chatgpt/mem-001-final-review | #10 targeting agent/chatgpt/mem-001-project-memory-system (PR #8) | 26335fa788db2b6c99bd01c0e5cc4a4046305e28 | c5ae8d27844f80e44fe39f0040fa047bc17111ec (HEAD at PR #10 creation; latest HEAD read live from PR #10) | OPEN; 3 commits / 14 files; ahead 66 / behind 0 vs main; AF-01..AF-17 remain OPEN | Consolidates PR #9 changes and final-state record corrections; VER-034..VER-039 |
+
+
+| COORD-REVIEW-001 | ChatGPT coordinator | مراجعة محتوى PR #2–#6 ومطابقة النقد الخارجي وتحديث سجلات الحالة | agent/chatgpt/coordinator-review-pr2-6-state-sync | متابعة توثيقية (PR جديد) | 407ba26594c3076cb26c7d7087b5cd65825550fd | يثبت بعد إنشاء commit | IN PROGRESS — review performed; no Arena runtime implied | VER-042..VER-044؛ AF-01..AF-17 ما زالت OPEN؛ لا تعديل OD ولا منتج |
