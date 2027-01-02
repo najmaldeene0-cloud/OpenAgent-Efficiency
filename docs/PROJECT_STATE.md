@@ -1,6 +1,6 @@
 # PROJECT_STATE — OpenAgent-Efficiency
 
-STATE_VERSION: 1.5
+STATE_VERSION: 1.6
 LAST_UPDATED: 2027-01-02
 STATE_STATUS: PROPOSED_IN_PR — NOT YET MERGED
 REPOSITORY: najmaldeene0-cloud/OpenAgent-Efficiency
@@ -22,11 +22,11 @@ CURRENT_STEP: 0.2 — مراجعة PR #2 إلى #8 وتصحيح سجلات ال�
 |---|---|---|---|---|---|---|
 | #2 | A1 TASK-001 | OPEN | arena/907d5a0e-openagent-efficiency | f5b970991e9315a332b594ce5303e451f5f93236 | 96dceebed524e15ee5e365231bf366eb679e1c9a | 3 ملفات؛ ahead 3 / behind 0 |
 | #3 | A2 TASK-002 | OPEN | arena/de1684f5-openagent-efficiency | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | d11303e6bc4286511aae90f9a7809f04cc50f6fd | ملفان؛ ahead 3 / behind 1؛ توصيات اعتماديات فقط |
-| #4 | A3 TASK-003 | OPEN | arena/1746d88f-openagent-efficiency | f5b970991e9315a332b594ce5303e451f5f93236 | 350f97e8de3bbe69ff0c03f828a450431dddc5fe | ملفان؛ استطلاع + معمارية A3 |
+| #4 | A3 TASK-003 | OPEN | arena/1746d88f-openagent-efficiency | f5b970991e9315a332b594ce5303e451f5f93236 | 350f97e8de3bbe69ff0c03f828a450431dddc5fe | ملفان؛ استطلاع + معمارية A3؛ ahead 3 / behind 0 |
 | #5 | A4 TASK-004 | OPEN | arena/92b5974a-openagent-efficiency | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | 2989257c791d437e79a977cf062d1d1921a2d27f | ملف واحد؛ ahead 1 / behind 1 |
 | #6 | A5 TASK-005 + مراجعة Stage 1 | OPEN | arena/d9e0d6eb-openagent-efficiency | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | 65912e2d336b222f1099923ad063adca28852780 | ملفان؛ ahead 2 / behind 1؛ تعليق A5 يطلب تغييرات |
-| #7 | قرارات المالك | MERGED | — | — | f5b970991e9315a332b594ce5303e451f5f93236 | OD-01..OD-10؛ main عند f5b9709 |
-| #8 | MEM-001 + Arena operations | OPEN | agent/chatgpt/mem-001-project-memory-system | f5b970991e9315a332b594ce5303e451f5f93236 | 5f0e6f6cbbe55b852ec5b1dbadfb86ccd602dde8 (قبل commit التصحيح) | 62 commits / 27 files؛ لا دمج |
+| #7 | قرارات المالك | MERGED | docs/owner-decisions-phase2 | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | bf1968d6716af3b12a45ceca62803ea816880e67 | OD-01..OD-10؛ merge commit f5b970991e9315a332b594ce5303e451f5f93236 في 2027-01-01T19:49:00Z؛ main عند f5b9709 |
+| #8 | MEM-001 + Arena operations | OPEN | agent/chatgpt/mem-001-project-memory-system | f5b970991e9315a332b594ce5303e451f5f93236 | 26335fa788db2b6c99bd01c0e5cc4a4046305e28 (رأس PR #8 عند بدء التدقيق المستقل 2027-01-02؛ القيمة السابقة 5f0e6f6c…/62 commits تخص الفحص التصحيحي السابق فقط) | 63 commits / 27 files عند بدء التدقيق؛ لا دمج؛ التصحيحات المستقلة في PR تصحيحي يستهدف هذا الفرع |
 
 ## القرارات والقيود
 OD-01 إلى OD-10 في docs/OWNER-DECISIONS.md معتمدة ولا يغيرها هذا التحديث. لا يبدأ تنفيذ Rust قبل إغلاق بوابات المتطلبات والاعتماديات والخصوصية والتخزين والمحللات وعقد التنفيذ. لا دمج إلا بقرار المالك. لا rebase أو force-push للفروع المتباعدة تلقائياً.
@@ -38,18 +38,18 @@ OD-01 إلى OD-10 في docs/OWNER-DECISIONS.md معتمدة ولا يغيرها
 4. حسم A4-mvp-test-plan.md بعقد مستقل؛ لا تنشئه من دون عقد وallowlist.
 5. لا توجد اختبارات منتج أو بناء Rust منفذ في هذه المرحلة.
 6. PR #3/#5/#6 متأخرة عن main بمقدار commit واحد؛ لا تعالج ذلك بإعادة تأسيس آلية.
-7. تدقيق الروابط الشامل لكل 27 ملفاً في PR #8 لم يُنفذ بعد؛ الفحص السابق كان محدوداً.
+7. (أُغلق جزئياً بالتدقيق المستقل 2027-01-02) اكتمل فحص الروابط الشامل للملفات الـ27 وفحص الاتساق/المراجع؛ بقيت أخطاء A5 السبعة عشر (AF-01..AF-17) مفتوحة دون معالجة مثبتة، وتحتاج قرار المالك وعقوداً مستقلة. انظر docs/VERIFICATION_LOG.md (VER-022..VER-028).
 
 ## نتيجة التدقيق التصحيحي
 - تم تصحيح سجل المراجعات لتمييز تعليق A5 عن formal GitHub review.
 - تم تحديث ENV-006 إلى رأس PR #8 المرصود قبل commit التصحيح، مع حفظ SHA السابق بوصفه قيمة تاريخية خاطئة.
 - تم توثيق ملفات PR #2 و#4 الفعلية، وقواعد ahead/behind لكل PR #2–#6.
 - تم الإبقاء على كل PRs مفتوحة؛ لا دمج أو rebase أو force-push.
-- فحص الروابط الشامل لكل 27 ملفاً: NOT RUN.
-- التحقق الدلالي الشامل من جميع 27 ملفاً: NOT RUN.
+- فحص الروابط الشامل لكل 27 ملفاً: PASS — نُفذ في التدقيق المستقل 2027-01-02 (35 وصلة Markdown + 6 URLs عارية؛ 0 مكسور). القيمتان السابقتان «NOT RUN» تخصان التصحيح التصحيحي السابق فقط.
+- التحقق الدلالي الشامل من جميع 27 ملفاً: PASS للنطاق الوثائقي — قُرئت الملفات الـ27 كاملة وقُورنت مع GitHub الحي (PR #2–#8)؛ وُجدت أخطاء موثقة صُححت في هذا PR التصحيحي (SHA تالف في ملفين، جداول مبتورة، مراجع PR #8 قديمة، حالات غير معتمدة، تضارب عدّ روابط). اختبارات المنتج/البناء التجريبي ما زالت NOT RUN أو BLOCKED كما في VERIFICATION_LOG.
 
 ## الخطوة التالية الدقيقة
 استكمال تدقيق الروابط والاتساق لجميع ملفات PR #8، ثم مراجعة المالك للـdiff النهائي. لا دمج تلقائي. بعد ذلك مراجعة PR #2–#6 من حيث المضمون ونتائج A5، مع إبقاء قرارات الدمج للمالك.
 
 ## حالة الذاكرة
-PR #8 مفتوح وغير مدمج. الملفات المقترحة على فرع PR وليست ذاكرة معتمدة في main. STATE_VERSION 1.5 يعكس تحديث الحالة المقترح على هذا الفرع؛ لا يصبح معتمداً قبل دمج PR #8.
+PR #8 مفتوح وغير مدمج. الملفات المقترحة على فرع PR وليست ذاكرة معتمدة في main. STATE_VERSION 1.6 يعكس تحديث الحالة المقترح على هذا الفرع بعد التدقيق المستقل؛ لا يصبح معتمداً قبل دمج PR #8 (مع PR التصحيحي المستهدف لفرعه).

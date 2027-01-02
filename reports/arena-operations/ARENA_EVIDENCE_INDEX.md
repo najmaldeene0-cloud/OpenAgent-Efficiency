@@ -27,6 +27,7 @@
 | EVD-008 | Arena runtime is currently running | SESSION_EVIDENCE | No live Arena session evidence available in current GitHub inspection | Cannot infer from remote PRs | NOT VERIFIED |
 | EVD-009 | No local uncommitted work remains in prior Arena sessions | COMMAND_RESULT / SESSION_EVIDENCE | No current per-session final git status reports available | Remote branch state does not prove local cleanliness | NOT VERIFIED |
 | EVD-010 | Exact historic Arena prompts are fully archived | ARENA_PROMPT_ARCHIVE | Historic prompt text unavailable for full verbatim recovery | Only known summaries are indexed | NOT VERIFIED |
+| EVD-011 | Independent audit of PR #8 records (27 files, links, SHAs, PR #2–#8, A5 counts) | GITHUB_PR / COMMAND_RESULT | Audit start head 26335fa788db2b6c99bd01c0e5cc4a4046305e28; live GitHub API checks 2027-01-02; VER-022..VER-028 | Documentation scope only; proves pushed refs/content at check time, not Arena runtime liveness, product tests, or CI | PASS |
 
 ## Evidence quality rules
 1. A URL without a specific claim is not sufficient; identify the fact it supports.

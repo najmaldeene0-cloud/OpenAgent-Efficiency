@@ -35,7 +35,8 @@
 ## سجل فحوص سلامة الذاكرة
 | Check ID | Date | Scope | Result | Evidence | Limitations |
 |---|---|---|---|---|---|
-| MEMCHK-001 | 2027-01-02 | GitHub tree + selected internal links in README and four new Arena files | PASS | PR #8 branch tree; 30 internal links checked across 7 files, 0 broken | Not a full repository-wide link audit; no local backup integrity test |
+| MEMCHK-001 | 2027-01-02 | GitHub tree + selected internal links in README and four new Arena files | PASS | PR #8 branch tree; 30 internal links checked across 7 files, 0 broken | Not a full repository-wide link audit; no local backup integrity test. تصحيح 2027-01-02: وصف النطاق هنا (README + أربعة ملفات = 5) لا يطابق «7 ملفات» في الدليل؛ صُحح العدد الشامل في MEMCHK-002 ويُحتفظ بهذا الصف كسجل تاريخي محدود |
+| MEMCHK-002 | 2027-01-02 | Full PR #8 scope: all 27 changed files — markdown links, bare URLs, full SHAs, cross-file consistency vs live GitHub PR #2–#8 | PASS | Independent audit from 26335fa788db2b6c99bd01c0e5cc4a4046305e28: 35 markdown links (README 30 + ARENA_REGISTRY 5) + 6 bare URLs, 0 broken; 1 corrupted full SHA found pre-fix and corrected (VER-024). Post-fix recheck required before merge | Documentation scope only; product build/tests/CI NOT RUN; A5 AF-01..AF-17 remain OPEN |
 
 ## حدود مهمة
 - لا توجد عملية خلفية تلقائية تضمن كتابة كل حدث؛ يجب أن يرسل Arena تقرير الجلسة ويحدّث المنسق السجلات.
