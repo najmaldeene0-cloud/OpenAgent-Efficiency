@@ -121,3 +121,5 @@ MEM-001 مدمج في main. الخطوة التالية هي مراجعة محت
 ## متابعة ذاكرة ما بعد PR #20
 - PR #18: CLOSED / NOT MERGED / SUPERSEDED؛ لا يُعاد دمج فرعه القديم لأنه مبني على main سابق وتكررت بعض مخرجاته في PR #19/#20.
 - PR #21: طلب متابعة توثيقي جديد مبني على main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` لتحديث PROJECT_MEMORY_SYSTEM وسجلات السلامة والبيئة والتسليم والحالة بعد PR #20.
+
+| #21 | MEM-FINAL-CLOSEOUT-PR20 | OPEN | agent/chatgpt/mem-final-closeout-pr20-2027-01-02 | c7fbb7f7e9b09cb97c865d410fe1cde172b5291f | f2a7c5a27b64f0176b651188877ee4c7325ed676 (HEAD عند فتح PR) | 10 ملفات ذاكرة/استمرارية فقط؛ 10 commits ahead / 0 behind عند الفتح؛ يحدّث الحالة بعد PR #20؛ لا OD أو منتج؛ CI/product/security/benchmark NOT RUN |
