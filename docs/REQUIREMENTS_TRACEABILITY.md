@@ -122,9 +122,9 @@ Each row defines the observable proof for the corresponding REQ. No fixture file
 | [AGENTS.md](../AGENTS.md) | REQ-06, REQ-09, REQ-30, REQ-32, REQ-35 |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | REQ-09, REQ-16 |
 | [docs/PROJECT_VISION.md](PROJECT_VISION.md) | REQ-01, REQ-12, REQ-15, REQ-16, REQ-17, REQ-36 |
-| [docs/ARCHITECTURE.md](ARCHITECTURE.md) | REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06, REQ-07, REQ-08, REQ-13, REQ-14, REQ-15, REQ-18, REQ-19, REQ-20, REQ-24, REQ-27, REQ-28, REQ-31, REQ-38 |
+| [docs/ARCHITECTURE.md](ARCHITECTURE.md) | REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06, REQ-07, REQ-08, REQ-11, REQ-13, REQ-14, REQ-15, REQ-18, REQ-19, REQ-20, REQ-24, REQ-27, REQ-28, REQ-29, REQ-31, REQ-38 |
 | [docs/MVP_ROADMAP.md](MVP_ROADMAP.md) | REQ-01, REQ-02, REQ-05, REQ-13, REQ-14, REQ-20, REQ-21, REQ-30, REQ-34, REQ-37, REQ-38 |
-| [docs/SECURITY.md](SECURITY.md) | REQ-04, REQ-05, REQ-06, REQ-08, REQ-09, REQ-10, REQ-22, REQ-23, REQ-24, REQ-25, REQ-26, REQ-31, REQ-38 |
+| [docs/SECURITY.md](SECURITY.md) | REQ-04, REQ-05, REQ-06, REQ-08, REQ-09, REQ-10, REQ-11, REQ-22, REQ-23, REQ-24, REQ-25, REQ-26, REQ-29, REQ-31, REQ-38 |
 | [docs/BENCHMARK_PLAN.md](BENCHMARK_PLAN.md) | REQ-16, REQ-17, REQ-33, REQ-36 |
 | [docs/LICENSE_REVIEW.md](LICENSE_REVIEW.md) | REQ-32 |
 | [docs/REPOSITORY_AUDIT.md](REPOSITORY_AUDIT.md) | REQ-32 |
@@ -191,7 +191,7 @@ All 15 gates remain open; affected tests cannot be executed or ratified before t
 | U-10 | REQ-02, REQ-32 | T-02, T-32 | Toolchain pin, dependency plan, trait signatures |
 | U-11 | REQ-05 | T-05 | Working-directory identifier minimization |
 | U-12 | REQ-21, REQ-26 | T-21, T-26 | Orphan reconciliation and backup procedure |
-| U-13 | REQ-33, REQ-34, REQ-37 | T-33, T-34, T-37 | Test runner, fixtures and exact commands |
+| U-13 | REQ-33, REQ-34, REQ-37 | T-33, T-34, T-37 | Test runner, fixtures and exact commands; A3-U-09 mentions this only as an A3 §8/§9 cross-reference, not as its primary scope |
 | U-14 | REQ-36 | T-36 | V4 benchmark corpus and thresholds (deferred) |
 | U-15 | REQ-35 | T-35 | PR #2 separation and repository history anomaly |
 
@@ -203,16 +203,16 @@ A3's items map onto canonical gates, so the REQ/T coverage of an A3 item is obta
 
 | A3 ID | Canonical A1 gate(s) | Inherited REQ coverage | Inherited T coverage | Note |
 |---|---|---|---|---|
-| `A3-U-01` | `U-04` | REQ-12, REQ-23 | T-12, T-23 | 1:1 with `U-04` |
-| `A3-U-02` | `U-02`; opt-in scope → `U-03` | REQ-08, REQ-09; opt-in part also REQ-12 | T-08, T-09; opt-in part also T-12 | A3 merges two canonical gates into one item |
-| `A3-U-03` | `U-08`, `U-06`, `U-07` (range limits), `U-12` | REQ-24, REQ-25; REQ-05, REQ-38; REQ-15, REQ-17, REQ-28, REQ-38; REQ-21, REQ-26 | T-24, T-25; T-05, T-38; T-15, T-17, T-28, T-38; T-21, T-26 | one A3 item → four canonical gates |
-| `A3-U-04` | `U-05` | REQ-13 | T-13 | 1:1 with `U-05` |
-| `A3-U-05` | `U-07` | REQ-15, REQ-17, REQ-28, REQ-38 | T-15, T-17, T-28, T-38 | narrower than `U-07` (adds no fallback record format) |
-| `A3-U-06` | `U-09` | REQ-02 | T-02 | fully inside `U-09`, which already names stdin/file input mode |
+| `A3-U-01` | `U-04` | REQ-12, REQ-23 | T-12, T-23 | SUBSET: A3 does not cover the full narrow-access-control scope of `U-04` |
+| `A3-U-02` | `U-02` (partial); opt-in scope → `U-03` (partial) | REQ-08, REQ-09; opt-in part also REQ-12 | T-08, T-09; opt-in part also T-12 | PARTIAL: A3 overlaps parts of two gates; neither gate is fully covered |
+| `A3-U-03` | `U-08`, `U-06`, `U-07` (range limits only), `U-12` | REQ-24, REQ-25; REQ-05, REQ-38; REQ-15, REQ-17, REQ-28, REQ-38; REQ-21, REQ-26 | T-24, T-25; T-05, T-38; T-15, T-17, T-28, T-38; T-21, T-26 | SPLIT: one A3 item decomposes across four canonical gates; only part of `U-07` is covered |
+| `A3-U-04` | `U-05` | REQ-13 | T-13 | SUBSET: allowlist named, exact grammars not covered |
+| `A3-U-05` | `U-07` | REQ-15, REQ-17, REQ-28, REQ-38 | T-15, T-17, T-28, T-38 | SUBSET: fallback taxonomy and record format remain outside A3's narrower item |
+| `A3-U-06` | `U-09` | REQ-02 | T-02 | SUBSET: input mode is only one part of the full CLI contract |
 | `A3-U-07` | `U-07.a` — **no canonical gate** | *(derived only)* REQ-15 | *(derived only)* T-15 | summary persistence vs recompute; flagged, not ratified |
 | `A3-U-08` | `U-11` (sub-item `U-11.a` for timestamps) | REQ-05 | T-05 | timestamp precision/source half has no canonical gate |
-| `A3-U-09` | `U-10`; A3 §8 use for "exact test commands" → `U-13` | REQ-02, REQ-32; test-command half also REQ-33, REQ-34, REQ-37 | T-02, T-32; test-command half also T-33, T-34, T-37 | narrower than `U-10`; one cross-over into A4-owned `U-13` |
-| `A3-U-10` | `U-09` | REQ-02 | T-02 | narrower than `U-09` |
+| `A3-U-09` | `U-10` (primary); A3 §8/§9 test-command cross-reference → `U-13` only | REQ-02, REQ-32; test-command cross-reference also REQ-33, REQ-34, REQ-37 | T-02, T-32; test-command cross-reference also T-33, T-34, T-37 | SUBSET of `U-10`; `U-13` is a cross-reference only, not A3-U-09's primary mapping |
+| `A3-U-10` | `U-09` | REQ-02 | T-02 | SUBSET: output/error details are only part of the full CLI contract |
 
 Rows marked *derived only* (`A3-U-07`) are **not** ratified coverage. They are listed so a reviewer can see which requirements a future decision on `U-07.a` would touch; no REQ or T ID is created for them.
 
