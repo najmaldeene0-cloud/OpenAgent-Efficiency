@@ -65,7 +65,7 @@
 
 **Repository:** `najmaldeene0-cloud/OpenAgent-Efficiency`
 **Task branch:** `agent/chatgpt/task-001-followup-07-a5-remediation-20270102`
-**Exact required HEAD:** `3b6f2208ab406def1ac8ed7727b44e9f0f058195`
+**Exact required HEAD:** Resolve the live branch tip at dispatch; the coordinator will provide the exact SHA in the relay message. Stop if the branch tip and supplied SHA differ.
 **Base:** `bab2433080f76aa70b1e097fab310220a68f15dd`
 **Role:** A5 independent reviewer only. Do not implement fixes.
 
@@ -78,7 +78,7 @@
 
 ### A. Branch and scope integrity
 - Verify exact HEAD, parent ancestry, task base ancestor, ahead/behind versus task base and live main.
-- Verify exact changed paths versus base. Expected five paths: this task contract, `scripts/validate_a1_a3_traceability.py`, `docs/MVP_FOUNDATION_SPEC.md`, `reports/discovery/A1-requirements-map.md`, and `docs/REQUIREMENTS_TRACEABILITY.md`. Any additional path is a failure.
+- Verify exact changed paths versus base. Expected six paths: this task contract, `scripts/validate_a1_a3_traceability.py`, `docs/MVP_FOUNDATION_SPEC.md`, `reports/discovery/A1-requirements-map.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, and this append-only prompt archive. Any additional path is a failure.
 - Confirm no change to owner decisions, A3 source, main, PR #2/#4/#29, or PR #29-owned memory paths.
 - Confirm no PR was opened by this task.
 
