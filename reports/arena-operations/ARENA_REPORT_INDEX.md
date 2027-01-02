@@ -30,8 +30,10 @@
 | MEM-001-AUDIT-FINAL-RECHECK | ChatGPT coordinator | MEM-001-AUDIT-FINAL-RECHECK | docs/PROJECT_STATE.md + docs/VERIFICATION_LOG.md + Arena operation ledgers | #10 / c5ae8d27844f80e44fe39f0040fa047bc17111ec (HEAD at PR #10 creation; latest read live from PR #10) | Consolidated corrections targeting PR #8; owner review pending; PR #9 superseded |
 
 
-| COORD-SYNC-2027-01-02 | ChatGPT coordinator | COORD-SYNC-2027-01-02 | reports/reviews/COORD-SYNC-2027-01-02.md | `agent/chatgpt/project-sync-2027-01-02-r2` / `17089900b7d6a1e06387fb859239e8035b4fe2eb` | تقرير مزامنة V0؛ مبني على main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`؛ غير مدمج؛ لا يثبت product tests أو Arena runtime |
+| COORD-SYNC-2027-01-02 | ChatGPT coordinator | COORD-SYNC-2027-01-02 | reports/reviews/COORD-SYNC-2027-01-02.md | `agent/chatgpt/project-sync-2027-01-02-r2` / `ca4cf2c8c0097fa6f049baf22c7cb4a9b1ebde64` | تقرير مزامنة V0؛ مبني على main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`؛ غير مدمج؛ لا يثبت product tests أو Arena runtime |
 
 
 | COORD-SYNC-2027-01-02-ERRATA | ChatGPT coordinator | COORD-SYNC-2027-01-02 | reports/reviews/COORD-SYNC-2027-01-02.md | PR #24 / branch `agent/chatgpt/project-sync-2027-01-02-r2` | نسخة مصححة بعد PR #21–#23؛ PR #24 scope narrowed إلى 4 ملفات غير متداخلة مع PR #21؛ غير مدمج |
 | REVIEW-PR21-PR22-ERRATA | ChatGPT coordinator | REVIEW-PR21-PR22-CORRECTIVE | reports/reviews/REVIEW-PR21-PR22-CORRECTIVE-2027-01-02.md | PR #23 / branch `agent/chatgpt/review-pr21-pr22-corrections` / commit `6253a7f5ab61ea7d3a840f6a8c613362431e4934` | إضافة errata: PR #21 سجلاته متأخرة عن metadata؛ PR #22 النصي corrected؛ GOV-02 ليس مخالفة مؤكدة؛ غير مدمج |
+
+| MEM-002-CORRECTION | ChatGPT coordinator | MEM-002 | docs/PROJECT_STATE.md + docs/VERIFICATION_LOG.md + ten PR21 continuity files | PR #21 / `agent/chatgpt/mem-final-closeout-pr20-2027-01-02` / `358ab505606f3c70a2bd99baddfa4d321fbff13b` | تم توثيق لقطة ما قبل التصحيح 32/0 ثم تحديث HEAD الحي إلى 42/0؛ MEM-002 RESOLVED توثيقياً؛ PR غير مدمج |
