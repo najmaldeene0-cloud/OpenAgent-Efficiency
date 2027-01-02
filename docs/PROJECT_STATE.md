@@ -1,16 +1,16 @@
 # PROJECT_STATE — OpenAgent-Efficiency
 
-STATE_VERSION: 3.1
+STATE_VERSION: 3.2
 LAST_UPDATED: 2027-01-02
 LAST_UPDATED_FIX02_UTC: 2027-01-02T15:31:42Z..15:31:58Z (historical FIX-02 recheck; see VER-029..VER-033)
-LAST_GITHUB_RECHECK_UTC: 2027-01-02T18:07:41Z (live GitHub recheck; main c7fbb7f; PR #21–#25 and #2–#6; see authoritative snapshot appended below)
-STATE_STATUS: PR #16/#17/#19/#20 merged; PR #13/#18 closed unmerged; PR #21–#25 open/unmerged; PR #2–#6 open/unmerged and diverged; AF-01..AF-17 remain open; no product build/tests/CI/runtime security/V4 benchmark executed
+LAST_GITHUB_RECHECK_UTC: 2027-01-02T18:22:18Z (post-merge GitHub recheck; main b51d2c3; PR #21 and #25 merged)
+STATE_STATUS: PR #16/#17/#19/#20/#21/#25 merged; PR #13/#18 closed unmerged; PR #22–#24 and PR #2–#6 remain open/unmerged; AF-01..AF-17 remain open; product build/tests/CI/runtime security/V4 benchmark NOT RUN
 REPOSITORY: najmaldeene0-cloud/OpenAgent-Efficiency
 MAIN_BRANCH: main
-VERIFIED_MAIN_COMMIT: c7fbb7f7e9b09cb97c865d410fe1cde172b5291f
+VERIFIED_MAIN_COMMIT: b51d2c319e528867600d1e87615f876406a7e31d
 PROJECT_STAGE: مرحلة التأسيس الهندسي — ما قبل التنفيذ البرمجي
 CURRENT_PHASE: المرحلة 0 — الاستلام ومراجعة التكامل الوثائقي
-CURRENT_STEP: 0.9 — مراجعة وتوحيد PR #21–#25 وفق الحالة الحية؛ ثم استكمال معالجة AF-01..AF-17 بعقود وملكية ملفات حصرية، بدءاً بتبعيات A1/A5؛ لا تنفيذ منتج قبل إغلاق بوابات المتطلبات والأمن والاعتماديات.
+CURRENT_STEP: 1.0 — مراجعة PR #22–#24 ومزامنة حالة المشروع؛ ثم معالجة AF-01..AF-17 بعقود وملكية ملفات حصرية؛ لا تنفيذ منتج قبل إغلاق بوابات المتطلبات والأمن والاعتماديات.
 
 الفقرة التالية تاريخية وتصف لقطة PR #15 فقط؛ لم تعد تمثل رأس main الحالي. آخر رأس main تم التحقق منه في هذه المراجعة هو `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` بعد دمج PR #20. أي دمج لاحق يقتضي إعادة التحقق من main وتحديث القيمة في سجل تالٍ.
 
@@ -228,7 +228,7 @@ CI/build/product/security/benchmark NOT RUN؛ Arena runtime/local worktrees NOT 
 | Runtime security / penetration testing | NOT RUN |
 | V4 benchmark | NOT RUN |
 | Arena runtime / live session / local worktree | NOT VERIFIED |
-| وثائق وسجلات PR #21–#25 | تغييرات مقترحة على فروع غير مدمجة، وليست جزءاً من main |
+| وثائق PR #21 و#25 | مدمجة في main؛ PR #22–#24 ما زالت مفتوحة وغير مدمجة |
 
 ### القرارات والملكية والخطوة التالية
 
@@ -238,3 +238,7 @@ CI/build/product/security/benchmark NOT RUN؛ Arena runtime/local worktrees NOT 
 4. الخطوة التالية: مراجعة PR #21–#25 على رؤوسها الحية؛ معالجة أي تعارضات وملكية الملفات؛ ثم معالجة AF-01..AF-17 بعقود منفصلة وتبعيات واضحة. يجب عدم بدء التنفيذ البرمجي قبل إغلاق البوابات ذات الصلة.
 5. **حدود هذا التحديث:** تم تحديث PROJECT_STATE.md فقط على فرع PR #21 لأنه الملف المملوك لهذا PR. لم يتم الدمج إلى main. لم تُشغّل Arena أو بناء Rust أو اختبارات المنتج أو الأمن التنفيذي أو Benchmark.
 
+
+
+## Post-merge verified snapshot — 2027-01-02T18:22:18Z
+PR #21 MERGED at 18:22:06Z, squash commit ab573f376516b028a0b8a1b0124d237717c5f8bb (10 documentation files). PR #25 MERGED at 18:22:18Z, squash commit and verified main HEAD b51d2c319e528867600d1e87615f876406a7e31d (6 documentation files). The traceability protocol is now adopted in main. PR #22–#24 and #2–#6 were not merged by this action. AF-01..AF-17 remain OPEN pending individual evidence. No workflow runs or commit statuses were returned; CI, builds, product/security tests, benchmark NOT RUN; Arena runtime/worktrees NOT VERIFIED.
