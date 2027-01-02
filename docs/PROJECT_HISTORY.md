@@ -50,3 +50,6 @@
 
 
 | 2027-01-02T17:18:31Z | دمج PR #19 لتحديث سجلات COORD-REVIEW-001 | squash merge؛ main HEAD المتحقق `17911592147a3b01a31bc9e2a8369a01a617d6cb`; أرشيف PR #13 والسجلات المصححة أصبحت في main | PR #19؛ EVD-027 |
+
+| 2027-01-02T17:19:54Z | دمج PR #20 وتثبيت لقطة main بعد PR #19 | GitHub يؤكد PR #20 MERGED/CLOSED؛ merge commit/main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; رفع PROJECT_STATE إلى 2.6 وسجل دمج PR #19. | PR #20؛ VER-059؛ لا CI/product/security/benchmark tests |
+| 2027-01-02T17:20Z | إغلاق PR #18 بوصفه متقادماً | لم يُدمج؛ مخرجات تحديث الحالة فيه أصبحت متداخلة/متجاوزة بعد PR #19 و#20؛ تُحفظ الحاجة المتبقية لتحديث بروتوكول الذاكرة وسجلات Arena في PR #21 مبني على main الحالي. | PR #18؛ PR #21؛ VER-060 |
