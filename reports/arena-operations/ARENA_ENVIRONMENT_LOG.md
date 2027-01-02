@@ -67,7 +67,9 @@ Arena's current runtime availability cannot be inferred from GitHub. The last ve
 **Post-merge status correction (2027-01-02):** PR #8, #9, #10 and #11 are MERGED according to live GitHub metadata. PR #9 is reported merged through ancestor history; no separate merge action is claimed. PR #2–#6 remain OPEN and are substantially behind current main. This does not establish liveness or cleanliness of any prior Arena session.
 
 
-**ENV-010 final remote update:** PR #14 is OPEN; live remote HEAD at the latest check is `1eaec56711d4349d570c9e5ba47a2bf196c6e2d4` (23 commits / 13 files). GitHub `check_runs.total_count=0` and commit `statuses.total_count=0`; current `mergeable_state=unknown` during recalculation. This is remote evidence only.
+**Historical ENV-010 pre-merge snapshot:** PR #14 was OPEN at remote HEAD `1eaec56711d4349d570c9e5ba47a2bf196c6e2d4` (23 commits / 13 files). At that historical check, GitHub returned `check_runs.total_count=0`, `statuses.total_count=0`, and `mergeable_state=unknown`. PR #14 was subsequently merged at 2027-01-02T16:35:59Z; this paragraph is not a current-state statement.
 
 
 | ENV-011 | ChatGPT coordinator / MEM-001-POST-MERGE-HARDENING closeout | NOT APPLICABLE (no Arena session) | GitHub connector only; no local worktree or Arena runtime used | agent/chatgpt/mem-001-post-merge-hardening | 407ba26594c3076cb26c7d7087b5cd65825550fd | ff6c9418229c5b2a5d64adb6458153300ca2e965 | PR #14 MERGED by squash; merge/main HEAD `bb83a9336593ff43e9bf80743d44799d9d990a91` | Arena runtime and local worktrees NOT VERIFIED; CI/product tests NOT RUN |
+
+| ENV-012 | ChatGPT coordinator / MEM-001-PR15-INTEGRITY-REPAIR | NOT APPLICABLE (no Arena session) | GitHub connector-backed documentation repair; no local worktree or Arena runtime used | agent/chatgpt/mem-001-pr15-integrity-repair | af73e9cacad012cb25cf2c377b1813405a5c7b79 | `846d70afc3fc0c2bc4d9b20be3dd6dd66741fd5a` (HEAD at PR opening) | PR #16 OPEN; mergeable=true at recheck; not merged | Arena runtime and local worktrees NOT VERIFIED; product tests NOT RUN |
