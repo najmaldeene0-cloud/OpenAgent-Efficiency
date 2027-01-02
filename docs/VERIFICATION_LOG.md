@@ -47,6 +47,8 @@
 
 | VER-038 | V0 | التحقق من PR #10 الموحّد | PASS | 2027-01-02T15:49:36.148Z: PR #10 OPEN، base هو فرع PR #8 عند 26335fa788db2b6c99bd01c0e5cc4a4046305e28، head branch agent/chatgpt/mem-001-final-review عند c5ae8d27844f80e44fe39f0040fa047bc17111ec؛ 3 commits / 14 files؛ المقارنة مع main f5b970991e9315a332b594ce5303e451f5f93236 = ahead 66 / behind 0؛ PR #9 باقٍ OPEN لكنه مستبدل في السجلات ولا يُدمج منفرداً |
 | VER-039 | V0 | فحوص CI والدمج لـPR #10 | NOT RUN | 2027-01-02T15:49:36.148Z: combined status لا يعرض statuses، وworkflow runs فارغة؛ PR #10 mergeable=true عند إعادة الجلب. لا يُدعى نجاح CI؛ لا دمج، ولا تغيير main |
+| VER-040 | V0 | إعادة التحقق النهائية من PR #10 قبل تحديث سجل الحالة | PASS | 2027-01-02T15:52:15.265Z: PR #10 OPEN، mergeable=true، head c33cf444e397faf59530c983f6c66fb90ed655e9، 6 commits / 14 files؛ base PR #8 عند 26335fa788db2b6c99bd01c0e5cc4a4046305e28؛ المقارنة مع main f5b970991e9315a332b594ce5303e451f5f93236 = ahead 69 / behind 0؛ PR #8 وPR #9 OPEN وغير مدمجين؛ PR #9 مستبدل بتعليق GitHub رقم 8310619297؛ main identical إلى f5b9709 |
+| VER-041 | V0 | CI/checks على PR #10 head c33cf444e397faf59530c983f6c66fb90ed655e9 | NOT RUN | 2027-01-02T15:52:15.265Z: combined status فارغ وworkflow_runs فارغة؛ لا CI ولا tests مدعاة PASS |
 ## نتائج التدقيق التصحيحي — 2027-01-02
 - main: PASS — `f5b970991e9315a332b594ce5303e451f5f93236`.
 - PR #8 قبل التصحيح: OPEN، غير مدمج، head `5f0e6f6cbbe55b852ec5b1dbadfb86ccd602dde8`، 62 commits، 27 changed files. mergeable=true لا يثبت صحة المحتوى.
