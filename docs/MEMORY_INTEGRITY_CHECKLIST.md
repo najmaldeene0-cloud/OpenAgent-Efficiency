@@ -1,0 +1,49 @@
+# قائمة سلامة ذاكرة المشروع — OpenAgent-Efficiency
+
+**الحالة:** مقترحة ضمن PR #8؛ لا تُعد فحصاً منفذاً إلا عند تسجيل نتيجة مؤرخة.
+**الغرض:** منع تلف سجلات المشروع أو انقطاع الروابط أو تضارب الحالة بين الوثائق وGitHub.
+
+## فحوص بداية الجلسة
+- [ ] اقرأ README.md وAGENTS.md وdocs/PROJECT_STATE.md وdocs/PROJECT_MEMORY_SYSTEM.md.
+- [ ] تحقق من رأس main وSHA الحالي، ولا تعتمد SHA مخزناً قديماً.
+- [ ] تحقق من حالة PRs ذات الصلة: OPEN / CLOSED / MERGED، والفرع وbase/head SHA.
+- [ ] قارن PROJECT_STATE مع GitHub؛ سجّل أي اختلاف ولا تصححه بصمت.
+- [ ] تحقق من آخر حدث في PROJECT_HISTORY وARENA_ACTIVITY_LOG.
+- [ ] افحص سجل المهام والتكامل والتقارير والإخفاقات والمراجعات للملفات المتأثرة.
+- [ ] تحقق من وجود ملفات الذاكرة المطلوبة في Git tree.
+
+## فحوص إغلاق الجلسة
+- [ ] كل حدث جوهري مسجل مرة واحدة على الأقل في السجل المناسب.
+- [ ] كل ادعاء إنجاز مربوط بcommit أو PR أو ملف أو نتيجة أمر.
+- [ ] كل Prompt جديد محفوظ كـVERBATIM أو SUMMARY مع مصدره.
+- [ ] لكل جلسة Arena تقرير تسليم؛ وإذا غاب، سُجلت الفجوة صراحة.
+- [ ] الحالة المحلية والمرفوعة والمفتوحة والمدمجة مفصولة بوضوح.
+- [ ] كل اختبار يحمل حالة PASS / FAIL / BLOCKED / NOT RUN مع أمر ونتيجة.
+- [ ] STATE_VERSION زيد بمقدار 0.1 عند تحديث الحالة.
+- [ ] الروابط الداخلية في الملفات المتغيرة تشير إلى مسارات موجودة.
+- [ ] لا أسرار أو بيانات حساسة خام في السجلات أو التقارير.
+- [ ] لا تغييرات غير مصرح بها على OD أو main أو ملفات خارج allowlist.
+
+## فحوص دورية
+- [ ] فحص تناقض branch/base/head SHAs بين السجلات وGitHub.
+- [ ] فحص وجود سجلات مكررة أو مهام تتشارك الملفات دون تصريح.
+- [ ] فحص الملاحظات المفتوحة في سجل المراجعات وعدم إغلاقها دون دليل.
+- [ ] فحص أن كل إصلاح مرتبط بالمشكلة والسبب والدليل واختبار الانحدار.
+- [ ] فحص أن نسخة احتياطية محلية لملفات الذاكرة أُنشئت فقط بإجراء يوافق سياسة المستخدم، والتحقق من سلامتها دون رفعها أو مزامنتها عن بُعد.
+- [ ] حفظ نتيجة الفحص وتاريخه والمرجع الذي فُحص.
+
+## سجل فحوص سلامة الذاكرة
+| Check ID | Date | Scope | Result | Evidence | Limitations |
+|---|---|---|---|---|---|
+| MEMCHK-001 | 2027-01-02 | GitHub tree + selected internal links in README and four new Arena files | PASS | PR #8 branch tree; 30 internal links checked across 7 files, 0 broken | Not a full repository-wide link audit; no local backup integrity test. تصحيح 2027-01-02: وصف النطاق هنا (README + أربعة ملفات = 5) لا يطابق «7 ملفات» في الدليل؛ صُحح العدد الشامل في MEMCHK-002 ويُحتفظ بهذا الصف كسجل تاريخي محدود |
+| MEMCHK-002 | 2027-01-02 | Full PR #8 scope: all 27 changed files — markdown links, bare URLs, full SHAs, cross-file consistency vs live GitHub PR #2–#8 | PASS | Independent audit from 26335fa788db2b6c99bd01c0e5cc4a4046305e28: 35 markdown links (README 30 + ARENA_REGISTRY 5) + 6 bare URLs, 0 broken; 1 corrupted full SHA found pre-fix and corrected (VER-024). Post-fix recheck required before merge | Documentation scope only; product build/tests/CI NOT RUN; A5 AF-01..AF-17 remain OPEN |
+| MEMCHK-003 | 2027-01-02T15:31:42Z..15:31:58Z | FIX-02 recheck: PR #9 head ecf57eb2a7c7cd8c4dd20b0e857c848facd16fdf, all 27 PR #8 files links/SHAs/consistency (post-edit working-tree rerun before commit) | PASS | VER-029..VER-033; 35 markdown links + 6 bare URLs, 0 broken on ecf57eb tree; asserted full SHAs verified via GitHub API (1 labelled historical corrupted quotation excepted, VER-024 preserved as FAIL) | Documentation scope only; independence NOT VERIFIED; CI/product NOT RUN; AF-01..AF-17 OPEN |
+
+## حدود مهمة
+- لا توجد عملية خلفية تلقائية تضمن كتابة كل حدث؛ يجب أن يرسل Arena تقرير الجلسة ويحدّث المنسق السجلات.
+- لا تُنشأ نسخ احتياطية سحابية أو مزامنة بعيدة؛ OD-06 يحكم بيانات المنتج، وهذه الوثائق لا تمنح استثناءً.
+- لا تدّعِ سلامة نسخة احتياطية لم تُنشأ وتُختبر فعلياً.
+
+| MEMCHK-004 | 2027-01-02T15:47:52.722Z | Final GitHub recheck after FIX-02: PR #8/PR #9/main, all PR #9 changed files and link references | PASS | PR #9 head 1ebebb88d02d20f23e3b8d8b7485ce68515429c1; 2 commits / 14 files; PR #8 head 26335fa788db2b6c99bd01c0e5cc4a4046305e28; main f5b970991e9315a332b594ce5303e451f5f93236; 35 Markdown links + 6 bare URLs in the 27-file PR #8 scope, 0 broken references in the checked paths | Documentation/GitHub scope only; CI, product build/tests, Arena runtime and local worktree NOT VERIFIED/NOT RUN |
+
+| MEMCHK-005 | 2027-01-02T15:50:09.125Z | Consolidated PR #10 state, 14-file scope, branch/base relation and recorded status vocabulary | PASS | PR #10 OPEN at head c5ae8d27844f80e44fe39f0040fa047bc17111ec when opened; base PR #8 head 26335fa788db2b6c99bd01c0e5cc4a4046305e28; compare main→PR10 ahead 66 / behind 0; no main or OD file in PR10 diff | Documentation/GitHub only; CI/product tests/local Arena runtime NOT RUN or NOT VERIFIED |

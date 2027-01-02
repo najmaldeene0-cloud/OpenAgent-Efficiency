@@ -59,3 +59,39 @@ The intended project license is Apache-2.0, subject to adding the official licen
 ## Contributing
 
 The project is in discovery. Please open an issue before proposing large implementation changes.
+
+## Project memory and continuity
+
+The project continuity records are maintained in Git:
+- [Current project state](docs/PROJECT_STATE.md)
+- [Project history](docs/PROJECT_HISTORY.md)
+- [Decision log](docs/DECISION_LOG.md)
+- [Issues and solutions](docs/ISSUES_SOLUTIONS.md)
+- [Execution plan](docs/EXECUTION_PLAN.md)
+- [Verification log](docs/VERIFICATION_LOG.md)
+- [Project memory protocol](docs/PROJECT_MEMORY_SYSTEM.md)
+
+## Arena operations and agent continuity
+
+The five Arena roles A1–A5 are tracked separately from session IDs and actual branch names:
+- [Arena registry](reports/arena-operations/ARENA_REGISTRY.md)
+- [Task ledger](reports/arena-operations/ARENA_TASK_LEDGER.md)
+- [Activity log](reports/arena-operations/ARENA_ACTIVITY_LOG.md)
+- [Integration and conflicts](reports/arena-operations/ARENA_INTEGRATION_LOG.md)
+- [Handover log](reports/arena-operations/ARENA_HANDOVER_LOG.md)
+- [Report index](reports/arena-operations/ARENA_REPORT_INDEX.md)
+- [Failures and recoveries](reports/arena-operations/ARENA_FAILURES_AND_RECOVERIES.md)
+
+Read the state and memory protocol before starting work. Verify live GitHub state and owner-approved decisions. At every session close, record material work, failures, fixes, evidence, and next steps. These records are proposed until PR #8 is merged by the owner; no background auto-recording is implied.
+
+
+Additional Arena continuity controls:
+- [Arena prompt archive](reports/arena-operations/ARENA_PROMPT_ARCHIVE.md)
+- [Arena environment and session log](reports/arena-operations/ARENA_ENVIRONMENT_LOG.md)
+- [Required Arena session report template](reports/arena-operations/templates/ARENA_SESSION_REPORT.md)
+- [Evidence index](reports/arena-operations/ARENA_EVIDENCE_INDEX.md)
+
+
+## Integrity and independent review
+- [Memory integrity checklist](docs/MEMORY_INTEGRITY_CHECKLIST.md)
+- [Arena independent review ledger](reports/arena-operations/ARENA_REVIEW_LEDGER.md)

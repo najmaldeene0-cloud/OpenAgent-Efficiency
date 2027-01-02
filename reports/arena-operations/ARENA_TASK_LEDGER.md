@@ -1,0 +1,38 @@
+# سجل مهام Arena
+
+| Task ID | الوكيل | الهدف/المخرج | الفرع الفعلي | PR | PR base SHA | آخر commit معروف | الحالة عند 2027-01-02 | الدليل/الملاحظة |
+|---|---|---|---|---|---|---|---|---|
+| TASK-001 | A1 | المتطلبات + مواصفة Stage 1 + traceability | arena/907d5a0e-openagent-efficiency | #2 | f5b970991e9315a332b594ce5303e451f5f93236 | 96dceebed524e15ee5e365231bf366eb679e1c9a | OPEN; ahead 3 / behind 0 | 3 ملفات: docs/MVP_FOUNDATION_SPEC.md؛ docs/REQUIREMENTS_TRACEABILITY.md؛ reports/discovery/A1-requirements-map.md |
+| TASK-002 | A2 | تدقيق النظام البيئي والاعتماديات والتراخيص | arena/de1684f5-openagent-efficiency | #3 | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | d11303e6bc4286511aae90f9a7809f04cc50f6fd | OPEN; ahead 3 / behind 1 | ملفان: reports/discovery/A2-ecosystem-audit.md؛ reports/foundation/A2-dependency-review.md؛ توصيات فقط، لا اعتماد فعلي |
+| TASK-003 | A3 | استطلاع جاهزية المستودع + وثيقة معمارية Stage 1 | arena/1746d88f-openagent-efficiency | #4 | f5b970991e9315a332b594ce5303e451f5f93236 | 350f97e8de3bbe69ff0c03f828a450431dddc5fe | OPEN; ahead 3 / behind 0 | مخرجان مع نسب commit صريح (F-04): Exploration ‏reports/discovery/A3-implementation-recon.md في commit ‏beb0036ac30747b02668fe9b183898c1056163ed؛ Architecture ‏reports/foundation/A3-rust-architecture.md في commit ‏350f97e8de3bbe69ff0c03f828a450431dddc5fe؛ PR #4 يجمعهما في فرع واحد، ولا يُفصل أو يُعاد تأسيسه تلقائياً |
+| TASK-004 | A4 | استراتيجية الاختبار والقياس V0–V4 | arena/92b5974a-openagent-efficiency | #5 | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | 2989257c791d437e79a977cf062d1d1921a2d27f | OPEN; ahead 1 / behind 1 | ملف واحد: reports/discovery/A4-test-strategy.md؛ لا اختبارات منتج منفذة |
+| TASK-005 | A5 | مراجعة الأمن والخصوصية V0 | arena/d9e0d6eb-openagent-efficiency | #6 | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | 5d3105e8e985d66e31533d1548ae9d258c457d90 | OPEN; part of PR #6, ahead 2 / behind 1 (vs current main) | reports/discovery/A5-security-review.md؛ مراجعة وثائقية. (حُلّ الـSHA القصير 5d3105e عبر GitHub API في التدقيق المستقل 2027-01-02) |
+| TASK-A5-STAGE1-REVIEW | A5 | مراجعة تأسيس Stage 1 | arena/d9e0d6eb-openagent-efficiency | #6 | 715eec9d951e6480cb0d53ce3705d34dca9cf344 | 65912e2d336b222f1099923ad063adca28852780 | CHANGES REQUESTED (issue comment); PR #6 OPEN | reports/foundation/A5-foundation-review.md؛ 3 BLOCKER و6 HIGH و7 MEDIUM و1 LOW وفق تعليق A5؛ لا formal GitHub review record في endpoint الذي فُحص |
+| MEM-001 | ChatGPT / coordinator | نظام ذاكرة المشروع + سجلات Arena | agent/chatgpt/mem-001-project-memory-system | #8 | f5b970991e9315a332b594ce5303e451f5f93236 | 26335fa788db2b6c99bd01c0e5cc4a4046305e28 (رأس PR #8 عند بدء التدقيق المستقل 2027-01-02؛ القيمة السابقة 5f0e6f6c… تخص فحصاً سابقاً) | OPEN; 63 commits / 27 files at audit start | توثيق مقترح؛ لا دمج؛ تصحيحات التدقيق المستقل في PR تصحيحي على فرع arena/3366af96-openagent-efficiency يستهدف فرع PR #8 |
+| MEM-001-AUDIT (+FIX-02) | UNKNOWN (identity/independence NOT VERIFIED) | تدقيق وتصحيح سجلات PR #8 ومتابعة F-01..F-08 | arena/3366af96-openagent-efficiency | #9 (SUPERSEDED BY #10) | 26335fa788db2b6c99bd01c0e5cc4a4046305e28 | 1ebebb88d02d20f23e3b8d8b7485ce68515429c1 | OPEN — do not merge separately; its 2 commits / 14 files are included in PR #10 | Original FIX-02 evidence VER-029..VER-033 |
+
+## مصدر المقارنة
+تمت مقارنة رؤوس PR #2–#6 مع main SHA f5b970991e9315a332b594ce5303e451f5f93236 في 2027-01-02:
+- #2: ahead_by=3, behind_by=0.
+- #3: ahead_by=3, behind_by=1.
+- #4: ahead_by=3, behind_by=0.
+- #5: ahead_by=1, behind_by=1.
+- #6: ahead_by=2, behind_by=1.
+- #7: MERGED في 2027-01-01T19:49:00Z (merge commit f5b970991e9315a332b594ce5303e451f5f93236).
+- #8 (عند بدء التدقيق الأول): ahead_by=63, behind_by=0 مقابل main الحالي.
+- #9 (عند بدء FIX-02 ‏2027-01-02T15:31:42Z): head ‏ecf57eb2a7c7cd8c4dd20b0e857c848facd16fdf على base ‏26335fa788db2b6c99bd01c0e5cc4a4046305e28، commit واحد/14 ملفاً قبل FIX-02.
+- #9 (إعادة المراجعة 2027-01-02T15:47:18.320Z): head ‏1ebebb88d02d20f23e3b8d8b7485ce68515429c1؛ commitان/14 ملفاً؛ OPEN وغير مدمج؛ ahead 65 / behind 0 مقابل main.
+هذه أعداد مقارنة GitHub عند الفحص، وليست حكماً على صحة المحتوى أو قابلية الدمج.
+
+## الحقول الإلزامية لكل مهمة جديدة
+Task ID؛ الوكيل والمنسق؛ وقت الإسناد؛ الهدف والسياق والاعتماديات؛ الملفات المسموحة والممنوعة؛ الفرع وSHA الأساس؛ الحالة وسبب انتقالها؛ commits وPR والملفات؛ الأوامر والإصدارات وexit codes؛ نتائج PASS/FAIL/BLOCKED/NOT RUN؛ المخاطر وقرارات المالك؛ التسليم والمراجع والخطوة التالية.
+
+وجود المهمة في السجل لا يعني اكتمالها. حدّث SHA والحالة بعد كل تغيير مثبت.
+
+## تحديث MEM-001 — 2027-01-02
+تمت إضافة أرشيف prompts وسجل بيئات/جلسات Arena ونموذج handover وفهرس الأدلة. النصوص التاريخية غير المتاحة موسومة SUMMARY/NOT VERIFIED. حالة runtime للجلسات السابقة UNKNOWN؛ لا تستنتج من PRs.
+
+## ملاحظة جودة السجل
+PR #4 لا يقتصر على استطلاع A3؛ يحتوي أيضاً وثيقة معمارية A3. كما أن PR #2 يحتوي مخرجين إضافيين إلى خريطة المتطلبات. يجب أن تُراجع كل الملفات الثلاثة في #2 والملفين في #4 ضمن نطاقيهما الفعليين، ولا يُعتمد وصف المهمة المختصر بديلاً عن قائمة الملفات.
+
+| MEM-001-AUDIT-FINAL-RECHECK | ChatGPT coordinator | مراجعة نهائية وتصحيح سجلات التسليم بعد FIX-02 | agent/chatgpt/mem-001-final-review | #10 targeting agent/chatgpt/mem-001-project-memory-system (PR #8) | 26335fa788db2b6c99bd01c0e5cc4a4046305e28 | c5ae8d27844f80e44fe39f0040fa047bc17111ec (HEAD at PR #10 creation; latest HEAD read live from PR #10) | OPEN; 3 commits / 14 files; ahead 66 / behind 0 vs main; AF-01..AF-17 remain OPEN | Consolidates PR #9 changes and final-state record corrections; VER-034..VER-039 |
