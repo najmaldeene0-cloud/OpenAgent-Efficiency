@@ -65,7 +65,7 @@ GitHub main هو مصدر الحقيقة للحالة المقبولة بعد ا
 ## حدود الاستمرارية
 النظام لا يقرأ أو يكتب تلقائياً في الخلفية. يجب قراءة الملفات في بداية كل جلسة وتحديثها عند تغير الحالة. لا يوجد ضمان تسجيل حدث لم يُبلّغ به المنسق أو لم يظهر في مصادر المشروع؛ اطلب تقرير التسليم عند انتهاء كل جلسة Arena. إذا تعذر الوصول إلى GitHub أو الملفات، صرّح بذلك ولا تدّعِ المزامنة.
 
-## معيار الاعتماد والتشغيل
+## معيار الاعتماد والتشغيل — سجل تاريخي حتى PR #20 (تجاوزته تحديثات الدمج اللاحقة)
 - **الاعتماد في Git:** تحقق بدمج PR #8 في `main` عبر `cdc62a99a0f3a35ffd65fcd578f19c02a0c3a936`، بعد دمج PR #10 في فرع PR #8 عبر `c83faffd7d906f67bace5a6b6743c2c46ddf33f9`. سُجلت الحالة اللاحقة في PR #11، ثم سجل PR #14 وPR #15 وPR #16 وPR #17 وPR #19 وPR #20 تحديثات الاستمرارية؛ آخر رأس تم التحقق منه في هذه اللقطة هو `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`.
 - **التحقق الوثائقي:** فحوص النطاق الأصلي موثقة في VER-022..VER-041 وMEMCHK-002..MEMCHK-005؛ حدودها وثائقية/GitHub فقط ولا تثبت CI أو اختبارات المنتج أو استقلالية المراجعين.
 - **استخدام الاستئناف:** أُجري استئناف لاحق بعد الدمج في جلسة 2027-01-02 بقراءة ملفات المشروع والتحقق الحي من GitHub ومقارنة الحالة المسجلة بالمراجع. هذا يثبت استخدام البروتوكول في هذه الجلسة، ولا يثبت استعادة جلسات Arena أو وجود تسجيل خلفي.
@@ -113,7 +113,7 @@ GitHub main هو مصدر الحقيقة للحالة المقبولة بعد ا
 تحديث 2027-01-02: PR #20 مدمج في main عند `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`؛ PR #18 أُغلق دون دمج بوصفه متقادماً، وتُسجل المتابعة الحالية في PR #21. يجب إعادة التحقق من main في بداية كل جلسة وعدم اعتماد أي SHA محفوظ على أنه حيّ.
 
 
-## MEM-COMPLETE audit update — 2027-01-02
+## MEM-COMPLETE audit update — لقطة تاريخية قبل دمج PR #21 وPR #25 (2027-01-02؛ تجاوزتها التحديثات اللاحقة)
 The current memory closeout is not complete merely because its documents exist. For each session, preserve separate facts for role, task, Arena session ID, environment, branch, base/head SHA, local worktree status, push/PR state, and runtime liveness. If a source does not expose a value, record UNKNOWN / NOT VERIFIED. Do not infer live Arena execution from a GitHub branch or PR.
 
 The latest GitHub evidence snapshot is main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; PR #21 is 21 commits ahead / 10 changed files (current HEAD `b01b0087e48ca6b8f5fca7d052e6a9041009bf9e)); PR #22 is 1 commit ahead / 1 file and requires OD-08 corrections; PR #23 is 2 commits ahead / 1 file with mergeability false. These are point-in-time values and must be rechecked before future work.
@@ -121,7 +121,7 @@ The latest GitHub evidence snapshot is main `c7fbb7f7e9b09cb97c865d410fe1cde172b
 A memory audit may be marked PASS only for the exact documentation/GitHub checks executed. It cannot close AF-01..AF-17, approve unmerged A1–A5 reports, certify product security, or establish tests/build/benchmark/runtime that were not run. The project owner alone authorizes merges; the coordinator must stop at review-ready PRs.
 
 
-**Latest recheck correction (2027-01-02):** PR #21 is at HEAD `c7c979f2e01ccffead6c3eb3591900a6a1ac45cd`, 31 commits ahead / 0 behind and 10 changed files; PR #22 is at HEAD `6dc5a1e78d784d847a7246fa5300b332018d03d7`, 2 commits ahead / 0 behind and one changed file; PR #23 is at HEAD `ad6827de49779cbba3c2399f044880871d67cc17`, 2 commits ahead / 0 behind and one changed file. All three are OPEN and currently mergeable=true. Empty formal-review endpoints mean no formal approval is recorded. Recheck these values at next session start.
+**Latest recheck correction — historical pre-merge snapshot (2027-01-02; superseded by the later post-merge section):** PR #21 is at HEAD `c7c979f2e01ccffead6c3eb3591900a6a1ac45cd`, 31 commits ahead / 0 behind and 10 changed files; PR #22 is at HEAD `6dc5a1e78d784d847a7246fa5300b332018d03d7`, 2 commits ahead / 0 behind and one changed file; PR #23 is at HEAD `ad6827de49779cbba3c2399f044880871d67cc17`, 2 commits ahead / 0 behind and one changed file. All three are OPEN and currently mergeable=true. Empty formal-review endpoints mean no formal approval is recorded. Recheck these values at next session start.
 
 
 ## تصحيح لقطة PR #21 وإعادة المزامنة — 2027-01-02 (لقطة ما قبل هذا التصحيح)
