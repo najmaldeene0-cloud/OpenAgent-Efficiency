@@ -102,3 +102,6 @@ Use sequential EVD-NNN. Each Arena completion report must cite evidence IDs and 
 
 
 | EVD-038 | PR #21 metadata/state mismatch and corrective append-only synchronization | GITHUB_PR / GITHUB_COMPARE / GITHUB_FILE | Pre-correction PR #21 HEAD `65068adb334ad6d1f06cacbda6650e939a53fbda`, 32/0, 10 files; state/log still contained `c7c979f...` / 31/0; corrective append added to all 10 PR #21 continuity files. PR #22 `6dc5a1e...` 2/0; PR #23 `6253a7f...` 3/0; PR #24 `09c9836...` 32/0, 4 files. | Snapshot before correction commits; re-read live PR #21 HEAD after batch. No tests or approval inferred. |
+
+
+| EVD-039 | Live main/PR #21–#25 state and MEM-TRACE-001 status-vocabulary correction | GITHUB_PR / GITHUB_COMPARE / GITHUB_FILE | main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; PR #21 `358ab505606f3c70a2bd99baddfa4d321fbff13b` (42/0 before this update); #22 `6dc5a1e78d784d847a7246fa5300b332018d03d7` (2/0); #23 `c662c5d8ecb31314aea9b1e916122037f4869a0b` (4/0); #24 `aa911d2da2207c34764986691e52c6c342ca27d4` (38/0); #25 `2345817ffc993ae0cb73049fa0a04e9030e5ddb4` (9/0). PR #25 docs commits `f5663a2` and `2345817`. | Proves remote refs and changed-file graph at check time, plus current branch file contents; PR #25 mergeable=false; no CI/product/Arena runtime or formal approval inferred. |
