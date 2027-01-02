@@ -100,7 +100,7 @@ If a command cannot run, report NOT RUN with the reason. No test is assumed to h
 
 ## Progress record — 2027-01-02
 
-- **Latest checked branch HEAD:** `5ac2ab4faf554d0988328755875ee52e880fa852`.
+- **Latest checked implementation HEAD before this progress-record commit:** `5ac2ab4faf554d0988328755875ee52e880fa852`.
 - **Comparison to task integration base** `2a71b492de758605deb3c5634090146414dfae29`: 7 ahead / 0 behind at this progress snapshot. **Comparison to live main** `b51d2c319e528867600d1e87615f876406a7e31d`: 19 ahead / 0 behind. These counts include the inherited 12-commit integration branch; they do not mean the inherited work is merged.
 - **Changed paths in this task diff:** this contract; `docs/MVP_FOUNDATION_SPEC.md`; `docs/REQUIREMENTS_TRACEABILITY.md`; `reports/discovery/A1-requirements-map.md`; `scripts/validate_a1_a3_traceability.py`. No other path appears in the GitHub compare response.
 - **NF-01:** RESOLVED in the current branch diff. U-04/U-05 reverse-index entries no longer say 1:1; both now explicitly say SUBSET. A focused readback parsed ten forward mappings and fifteen reverse-index rows; no SUBSET forward mapping is paired with a 1:1/EQUIVALENT reverse note.
