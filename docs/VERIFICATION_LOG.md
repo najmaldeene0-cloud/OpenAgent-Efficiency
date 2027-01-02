@@ -77,5 +77,5 @@
 
 | VER-042 | V0 | تحقق ما بعد الدمج من رأس main وحالة PRs #8–#11 | PASS | GitHub live check during 2027-01-02 session: main `407ba26594c3076cb26c7d7087b5cd65825550fd`; PR #8/#9/#10/#11 report merged; merge sequence PR #10→PR #8 branch, PR #8→main, PR #11 state correction; PR #9 merged via ancestor history. Remote state only. |
 | VER-043 | V0 | مقارنة رؤوس PR #2–#6 مع main الحالي | PASS | GitHub compare against main `407ba26594c3076cb26c7d7087b5cd65825550fd`: #2 ahead 3/behind 76; #3 3/77; #4 3/76; #5 1/77; #6 2/77. All PRs #2–#6 remain OPEN. This is graph metadata, not a content review. |
-| VER-044 | V0 | تصحيح حالة اعتماد الذاكرة في الملفات المحددة | NOT RUN | تم تحديث نصوص الحالة في البروتوكول وREADME وبعض سجلات الحوكمة على فرع المراجعة؛ الفحص الشامل للروابط والاتساق على HEAD النهائي لم يُنفذ بعد. |
+| VER-044 | V0 | تصحيح حالة اعتماد الذاكرة وفحص روابط ملفات PR #14 | PASS | PR #14 عند HEAD `089c70f19316051b39de91ffd13e60784a9b2d76` وقت الإنشاء؛ 13 ملفاً متغيراً؛ فُحصت 30 وصلة Markdown داخلية عبر الملفات الـ13، 0 مكسور؛ مقارنة الفرع مع main: ahead 18 / behind 0؛ لا تغيير على OWNER-DECISIONS.md أو كود المنتج. أُعيدت حالة PR بعد الإنشاء إلى `mergeable_state=clean`. |
 | VER-045 | V1–V4 | CI والبناء واختبارات المنتج والأمن التنفيذي وBenchmark | NOT RUN | لم تُشغّل في مهمة تصحيح الذاكرة الوثائقية؛ لا يُدعى أي نجاح. |
