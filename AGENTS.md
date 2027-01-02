@@ -76,3 +76,10 @@ Stop and report instead of proceeding if:
 - Require the report at reports/arena-operations/templates/ARENA_SESSION_REPORT.md at every session handoff, including failures and blocked work.
 - Link material claims to reports/arena-operations/ARENA_EVIDENCE_INDEX.md with exact refs and verification boundaries. A report is not independent proof of its own test claims.
 - Never store secrets, credentials, or raw sensitive output in prompts, reports, logs, or evidence records.
+
+
+## Review independence and memory integrity
+- Before assigning work, check the task ledger, integration log, open PRs, and exclusive path ownership. Stop on overlap or dependency on an unmerged PR unless an owner-approved integration contract exists.
+- Record independent reviews in reports/arena-operations/ARENA_REVIEW_LEDGER.md against the exact reviewed commit SHA. A coordinator's review of its own work is a self-check, not an independent review.
+- Follow docs/MEMORY_INTEGRITY_CHECKLIST.md at session start, session close, and periodic integrity checks. Record the actual scope and evidence; never mark a check PASS merely because it is listed.
+- Preserve failures and corrections in the append-only history and failure/recovery ledger. Close issues only after a committed fix, relevant verification, and required review.
