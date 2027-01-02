@@ -1,16 +1,16 @@
 # PROJECT_STATE — OpenAgent-Efficiency
 
-STATE_VERSION: 2.9
+STATE_VERSION: 3.0
 LAST_UPDATED: 2027-01-02
 LAST_UPDATED_FIX02_UTC: 2027-01-02T15:31:42Z..15:31:58Z (historical FIX-02 recheck; see VER-029..VER-033)
-LAST_GITHUB_RECHECK_UTC: 2027-01-02 (live GitHub metadata recheck; exact request timestamp not exposed)
-STATE_STATUS: PR #16/#17/#19/#20 merged; PR #13/#18 closed unmerged; PR #21–#24 open/unmerged; PR #21 continuity correction appended; AF-01..AF-17 open; PR #2–#6 open/unmerged
+LAST_GITHUB_RECHECK_UTC: 2027-01-02 (main and PR #21–#25 rechecked; see latest append-only verification record)
+STATE_STATUS: PR #16/#17/#19/#20 merged; PR #13/#18 closed unmerged; PR #21–#25 open/unmerged; PR #21 continuity records refreshed; PR #25 exchange-state vocabulary corrected; AF-01..AF-17 open; PR #2–#6 open/unmerged
 REPOSITORY: najmaldeene0-cloud/OpenAgent-Efficiency
 MAIN_BRANCH: main
 VERIFIED_MAIN_COMMIT: c7fbb7f7e9b09cb97c865d410fe1cde172b5291f
 PROJECT_STAGE: مرحلة التأسيس الهندسي — ما قبل التنفيذ البرمجي
 CURRENT_PHASE: المرحلة 0 — الاستلام ومراجعة التكامل الوثائقي
-CURRENT_STEP: 0.7 — إعادة تحقق PR #21 بعد التصحيح الإلحاقي؛ ثم A1 U-ID reconciliation، A3، A4، A5 بالتتابع؛ لا تنفيذ منتج قبل إغلاق البوابات.
+CURRENT_STEP: 0.8 — مراجعة PR #21–#25 بعد تحديث السجلات؛ تشخيص أي تعارض متبقٍ؛ انتظار مراجعة المالك وقراره بشأن الدمج؛ ثم A1 U-ID reconciliation وA3/A4/A5 بالتتابع. لا تنفيذ منتج قبل إغلاق البوابات.
 
 الفقرة التالية تاريخية وتصف لقطة PR #15 فقط؛ لم تعد تمثل رأس main الحالي. آخر رأس main تم التحقق منه في هذه المراجعة هو `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` بعد دمج PR #20. أي دمج لاحق يقتضي إعادة التحقق من main وتحديث القيمة في سجل تالٍ.
 
