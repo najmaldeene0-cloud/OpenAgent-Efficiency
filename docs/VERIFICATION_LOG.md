@@ -85,3 +85,8 @@
 
 | VER-047 | V0 | مراجعة PR #14 ونتيجة الدمج | PASS | فُحص diff كامل: 13 ملفاً وثائقياً، 83 إضافة و24 حذفاً؛ لا تغيير في كود المنتج أو الاعتماديات أو OWNER-DECISIONS. GitHub أكد PR #14 MERGED/CLOSED وsquash merge commit/main HEAD `bb83a9336593ff43e9bf80743d44799d9d990a91` عند 2027-01-02T16:35:59Z. | مراجعة GitHub/documents فقط؛ لا تدل على اجتياز اختبارات المنتج. |
 | VER-048 | V1–V4 | CI والبناء واختبارات المنتج والأمن التنفيذي وBenchmark بعد PR #14 | NOT RUN | لا توجد workflow runs أو commit statuses مرجعة للرأس `bb83a9336593ff43e9bf80743d44799d9d990a91` وقت التحقق؛ لم تُشغّل اختبارات محلية. | لا يُدعى أي نجاح CI أو منتج. |
+
+| VER-049 | V0 | التحقق من دمج PR #15 ورأس main | PASS | GitHub PR listing: PR #15 MERGED/CLOSED at 2027-01-02T16:38:20Z; base SHA `bb83a9336593ff43e9bf80743d44799d9d990a91`; head `00767b6238b4818797c80c8e3342a1e8a82ade4d`. Fetched commit `af73e9cacad012cb25cf2c377b1813405a5c7b79` records the PR #15 closeout and was verified as the main snapshot used for this repair. | Remote GitHub state only; this does not validate product behavior or independent review. |
+| VER-050 | V1–V4 | CI/build/product/security/benchmark after PR #15 | NOT RUN | GitHub Actions push workflow query for commit `af73e9cacad012cb25cf2c377b1813405a5c7b79` returned 0 workflow runs; no local product tests were run in this documentation repair. | No CI or product PASS is claimed. |
+
+| VER-051 | V0 | اتساق سجلات PR #14/PR #15 ورأس main في فرع الإصلاح | NOT RUN | أُجري فحص مصدر GitHub وجرى تحديث السجلات في فرع مستقل؛ يلزم فحص diff النهائي والروابط بعد إنشاء PR. | لا يُحوّل هذا الإدخال إلى PASS قبل إكمال الفحص النهائي. |
