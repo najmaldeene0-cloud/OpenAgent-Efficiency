@@ -73,3 +73,8 @@
 - الروابط PASS (35+6، 0 مكسور)؛ SHAs المُدعاة PASS مع بقاء FAIL التاريخي VER-024 محفوظاً للرمز التالف المقتبس كخطأ سابق (VER-031)؛ CI NOT RUN (VER-033).
 - E9: فجوة ترقيم في تقرير التدقيق الأول فقط؛ لا خطأ تاسعاً مُثبتاً ولا بنداً مخترعاً (VER-023 مصححاً).
 - هوية مدققي MEM-001-AUDIT واستقلاليتهم: UNKNOWN/NOT VERIFIED (REV-007/REV-008)؛ لا يُدعى خلاف ذلك في أي نتيجة جديدة أعلاه.
+
+
+| VER-042 | V0 | إعادة تحقق GitHub من main وPR #2–#6 | PASS | 2027-01-02: main HEAD = 407ba26594c3076cb26c7d7087b5cd65825550fd. PR #2–#6 كلها OPEN؛ الرؤوس: #2 96dceebed524e15ee5e365231bf366eb679e1c9a، #3 d11303e6bc4286511aae90f9a7809f04cc50f6fd، #4 350f97e8de3bbe69ff0c03f828a450431dddc5fe، #5 2989257c791d437e79a977cf062d1d1921a2d27f، #6 65912e2d336b222f1099923ad063adca28852780. المقارنة مع main: #2 ahead 3/behind 76؛ #3 3/77؛ #4 3/76؛ #5 1/77؛ #6 2/77. فحص GitHub metadata فقط، لا يثبت قابلية الدمج أو صحة التنفيذ. |
+| VER-043 | V0 | قراءة محتوى PR #2–#6 ومطابقة الملاحظات النقدية | PASS | تمت قراءة الملفات المتغيرة الفعلية: A1 spec/traceability/report؛ A2 ecosystem/dependency reports؛ A3 recon/architecture؛ A4 test strategy؛ A5 security/foundation review. AF-01..AF-17 لا تزال OPEN. هذا تدقيق منسق وليس formal independent review، ولا يغلق findings. |
+| VER-044 | V0 | فحص CI/checks على رؤوس PR #2–#6 | NOT RUN | combined status وworkflow runs أعادا قوائم فارغة لكل رأس؛ لا CI ولا اختبارات منتج مدعاة PASS. V1/V2/V3/V4 ما زالت NOT RUN أو BLOCKED. |
