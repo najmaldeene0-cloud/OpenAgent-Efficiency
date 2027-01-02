@@ -35,3 +35,8 @@
 | 2027-01-02T16:38:20Z | ChatGPT coordinator (GitHub connector) | تحقق دمج PR #15 ثم بدء إصلاح اتساق الحالة | MEM-001-PR15-INTEGRITY-REPAIR / agent/chatgpt/mem-001-pr15-integrity-repair | PR #15 MERGED/CLOSED؛ main snapshot `af73e9cacad012cb25cf2c377b1813405a5c7b79`؛ رُصدت مراجع bb83 القديمة ونص PR #14 التاريخي غير الموسوم؛ أنشئ فرع إصلاح منفصل من SHA المتحقق، دون كتابة على main | PR #15؛ VER-049..VER-050؛ لا CI/product tests منفذة |
 
 | 2027-01-02T16:43:55Z | ChatGPT coordinator (GitHub connector) | فتح PR #16 بعد فحص التغييرات وتحديث حالة PRs #2–#6 | MEM-001-PR15-INTEGRITY-REPAIR / agent/chatgpt/mem-001-pr15-integrity-repair / #16 | PR #16 OPEN؛ head عند الفتح `846d70afc3fc0c2bc4d9b20be3dd6dd66741fd5a`؛ 10 ملفات و17 commits عند الفتح؛ GitHub أعاد mergeable=true في إعادة القراءة؛ لا دمج | PR #16؛ VER-051..VER-052؛ EVD-021..EVD-022 |
+
+
+| 2027-01-02T17:06Z | ChatGPT coordinator | مراجعة ثم دمج PR #16 | MEM-001 integrity repair / #16 | agent/chatgpt/mem-001-pr15-integrity-repair | head 3737cb0109830065a92ec3cd54aff6bacbb5eb67 | squash merged؛ main merge commit 7648181d01fcb5dca8ed9e86a721534b5eb808c8؛ وثائقي فقط | PR #16؛ VER-053 |
+| 2027-01-02T17:15Z | ChatGPT coordinator | مراجعة ثم دمج PR #17 | DOC-OD-ALIGN-001 / #17 | agent/chatgpt/od-01-od-06-doc-alignment | head 707af6279aef0573c58ff45305df8a19ee6eed30 | squash merged؛ main merge commit 3aab4ff655b126aaaa85fda196e6063716ed53d3؛ خمس وثائق فقط | PR #17؛ VER-054 |
+| 2027-01-02T17:16Z | ChatGPT coordinator | حفظ مراجعة PR #13 وإغلاق الطلب المتباعد | COORD-REVIEW-001 / #13 | agent/chatgpt/coordinator-review-pr2-6-state-sync | head 9ea7ef07de70de384c8a3fe0fa5170c974a960e9 | CLOSED / NOT MERGED؛ تم حفظ خلاصة المراجعة في سجل مستقل؛ لم تُعد كتابة الفرع | PR #13؛ VER-055 |
