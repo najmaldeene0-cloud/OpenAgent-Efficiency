@@ -1,0 +1,19 @@
+# فهرس تقارير Arena
+
+وجود التقرير في PR لا يعني وجوده في main أو اعتماده.
+
+| التقرير | الوكيل | المهمة | المسار | PR/commit | النوع والحالة |
+|---|---|---|---|---|---|
+| A1 Requirements Map | A1 | TASK-001 | reports/discovery/A1-requirements-map.md | #2 / 96dceeb | متطلبات؛ OPEN غير مدمج |
+| A1 MVP Foundation Spec | A1 | TASK-001 extension | docs/MVP_FOUNDATION_SPEC.md | #2 / 96dceeb | مواصفة؛ OPEN غير مدمج |
+| A1 Requirements Traceability | A1 | TASK-001 extension | docs/REQUIREMENTS_TRACEABILITY.md | #2 / 96dceeb | تتبع؛ OPEN غير مدمج |
+| A2 Ecosystem Audit | A2 | TASK-002 | reports/discovery/A2-ecosystem-audit.md | #3 / bdce1ce (short SHA بوصف PR) | استطلاع؛ OPEN |
+| A2 Dependency Review | A2 | TASK-002 | reports/foundation/A2-dependency-review.md | #3 / d11303e6bc4286511aae90f9a7809f04cc50f6fd | اعتماديات؛ OPEN غير مدمج |
+| A3 Implementation Recon | A3 | TASK-003 | reports/discovery/A3-implementation-recon.md | #4 / 350f97e8de3bbe69ff0c03ce3705d34dca9cf344 | جاهزية؛ OPEN |
+| A4 Test Strategy | A4 | TASK-004 | reports/discovery/A4-test-strategy.md | #5 / 2989257c791d437e79a977cf062d1d1921a2d27f | استراتيجية؛ OPEN |
+| A5 Security Review | A5 | TASK-005 | reports/discovery/A5-security-review.md | #6 / 5d3105e (short SHA بوصف PR) | أمن؛ OPEN |
+| A5 Foundation Review | A5 | TASK-A5-STAGE1-REVIEW | reports/foundation/A5-foundation-review.md | #6 / 65912e2d336b222f1099923ad063adca28852780 | مراجعة؛ CHANGES REQUESTED |
+| A4 MVP Test Plan | A4 | TBD | reports/foundation/A4-mvp-test-plan.md | لا يوجد | NOT CREATED وفق السجل الحالي |
+
+## متطلبات تسجيل أي تقرير جديد
+العنوان والكاتب والمهمة والفرع وcommit SHA الكامل وPR والمسار وتاريخ الإنشاء/التحديث والملخص والأدلة والقيود وحالة المراجعة وما الذي حل محله إن كان superseded.
