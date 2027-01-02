@@ -204,7 +204,7 @@ A3's items map onto canonical gates, so the REQ/T coverage of an A3 item is obta
 | A3 ID | Canonical A1 gate(s) | Inherited REQ coverage | Inherited T coverage | Note |
 |---|---|---|---|---|
 | `A3-U-01` | `U-04` | REQ-12, REQ-23 | T-12, T-23 | SUBSET: A3 does not cover the full narrow-access-control scope of `U-04` |
-| `A3-U-02` | `U-02` (partial); opt-in scope → `U-03` (partial) | REQ-08, REQ-09; opt-in part also REQ-12 | T-08, T-09; opt-in part also T-12 | PARTIAL: A3 overlaps parts of two gates; neither gate is fully covered |
+| `A3-U-02` | `U-02` (partial); opt-in scope → `U-03` (partial) | REQ-08, REQ-09, **REQ-10**; opt-in part also REQ-12 | T-08, T-09, **T-10**; opt-in part also T-12 | PARTIAL: A3's mandatory imperfect-detection limitation maps through U-02 to REQ-10/T-10; the wider U-02 and U-03 scopes remain only partially covered |
 | `A3-U-03` | `U-08`, `U-06`, `U-07` (range limits only), `U-12` | REQ-24, REQ-25; REQ-05, REQ-38; REQ-15, REQ-17, REQ-28, REQ-38; REQ-21, REQ-26 | T-24, T-25; T-05, T-38; T-15, T-17, T-28, T-38; T-21, T-26 | SPLIT: one A3 item decomposes across four canonical gates; only part of `U-07` is covered |
 | `A3-U-04` | `U-05` | REQ-13 | T-13 | SUBSET: allowlist named, exact grammars not covered |
 | `A3-U-05` | `U-07` | REQ-15, REQ-17, REQ-28, REQ-38 | T-15, T-17, T-28, T-38 | SUBSET: fallback taxonomy and record format remain outside A3's narrower item |
@@ -216,7 +216,7 @@ A3's items map onto canonical gates, so the REQ/T coverage of an A3 item is obta
 
 Rows marked *derived only* (`A3-U-07`) are **not** ratified coverage. They are listed so a reviewer can see which requirements a future decision on `U-07.a` would touch; no REQ or T ID is created for them.
 
-**Effect on this document's status:** none. All fifteen gates remain open exactly as tabled in §6, `T-01..T-38` remain `NOT RUN`, and A3's items add no approved requirement (see §5). The collision is recorded as `AF-02` in [ISSUES_SOLUTIONS.md](ISSUES_SOLUTIONS.md) and stays `OPEN` until the reconciliation in [MVP_FOUNDATION_SPEC.md](MVP_FOUNDATION_SPEC.md) §8.1 is reviewed and merged. Verification for this subsection is recorded in [MVP_FOUNDATION_SPEC.md](MVP_FOUNDATION_SPEC.md) §12.3, not in §8 below, which records the original authoring task's evidence only.
+**Effect on this document's status:** none. All fifteen gates remain open exactly as tabled in §6, `T-01..T-38` remain `NOT RUN`, and A3's items add no approved requirement (see §5). The collision is recorded as `AF-02` in [ISSUES_SOLUTIONS.md](ISSUES_SOLUTIONS.md) and stays `OPEN` until the reconciliation in [MVP_FOUNDATION_SPEC.md](MVP_FOUNDATION_SPEC.md) §8.1 is reviewed and merged. Verification for this subsection is recorded in [MVP_FOUNDATION_SPEC.md](MVP_FOUNDATION_SPEC.md) §12.4, not in §8 below, which records the original authoring task's evidence only.
 
 ---
 
