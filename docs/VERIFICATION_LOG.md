@@ -116,3 +116,5 @@
 | VER-068 | V0 | Check prior merge governance record | FAIL | Review report GOV-02 identifies earlier coordinator merges #16/#17/#19/#20 without individually evidenced explicit owner authorization under AGENTS.md. | Preserve historical facts; no automatic revert; future merges owner-only. |
 | VER-069 | V1–V4 | Rust build, product tests, runtime security, benchmark | NOT RUN | No such execution was performed during this audit. | Do not infer PASS. |
 | VER-070 | Arena runtime | Verify live A1–A5 sessions and local worktrees | NOT VERIFIED | GitHub metadata cannot prove session liveness or local git status; no live Arena environment signal supplied. | Obtain session reports from Arena before claiming runtime status. |
+
+| VER-071 | V0 | Recheck after PR #21/#22 corrective updates | PASS | PR #21 HEAD c7c979f2e01ccffead6c3eb3591900a6a1ac45cd, 31/0, 10 files; PR #22 HEAD 6dc5a1e78d784d847a7246fa5300b332018d03d7, 2/0, one file; PR #23 HEAD ad6827de49779cbba3c2399f044880871d67cc17, 2/0, one file; all OPEN and mergeable=true. | Metadata recheck only. No formal reviews; no merge, CI, build, product/security tests, benchmark or Arena runtime verification. |

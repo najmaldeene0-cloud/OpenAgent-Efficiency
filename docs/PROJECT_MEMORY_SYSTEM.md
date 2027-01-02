@@ -119,3 +119,6 @@ The current memory closeout is not complete merely because its documents exist. 
 The latest GitHub evidence snapshot is main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; PR #21 is 21 commits ahead / 10 changed files (current HEAD `b01b0087e48ca6b8f5fca7d052e6a9041009bf9e)); PR #22 is 1 commit ahead / 1 file and requires OD-08 corrections; PR #23 is 2 commits ahead / 1 file with mergeability false. These are point-in-time values and must be rechecked before future work.
 
 A memory audit may be marked PASS only for the exact documentation/GitHub checks executed. It cannot close AF-01..AF-17, approve unmerged A1–A5 reports, certify product security, or establish tests/build/benchmark/runtime that were not run. The project owner alone authorizes merges; the coordinator must stop at review-ready PRs.
+
+
+**Latest recheck correction (2027-01-02):** PR #21 is at HEAD `c7c979f2e01ccffead6c3eb3591900a6a1ac45cd`, 31 commits ahead / 0 behind and 10 changed files; PR #22 is at HEAD `6dc5a1e78d784d847a7246fa5300b332018d03d7`, 2 commits ahead / 0 behind and one changed file; PR #23 is at HEAD `ad6827de49779cbba3c2399f044880871d67cc17`, 2 commits ahead / 0 behind and one changed file. All three are OPEN and currently mergeable=true. Empty formal-review endpoints mean no formal approval is recorded. Recheck these values at next session start.

@@ -71,3 +71,5 @@
 | MEMCHK-017 | CI/build/product/security/benchmark checks | NOT RUN | No executions in this audit. |
 
 A complete memory closeout requires corrections to the PR #21 and #22 branches, a review-ready evidence index, and an owner decision on merges. AF-01..AF-17 and A1–A5 review/implementation work remain separate project blockers.
+
+| MEMCHK-018 | 2027-01-02 | Recheck corrected PR #21/#22/#23 heads and mergeability | PASS | #21 c7c979f (31/0, 10 files); #22 6dc5a1e (2/0, one file); #23 ad6827d (2/0, one file); all open, mergeable=true; formal review arrays empty. | Metadata only; no approval or execution evidence. |

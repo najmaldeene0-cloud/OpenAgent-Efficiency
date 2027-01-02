@@ -34,3 +34,6 @@ Task ID؛ الوكيل والجلسة؛ التاريخ؛ الفرع وbase/head 
 
 
 | 2027-01-02 | ChatGPT coordinator | المالك | MEM-COMPLETE corrective audit | نتائج فحص main c7fbb7f، وتصحيح أعداد PR #21، وتحديد نواقص PR #22 وفق OD-08، وفحص مراجعات #21–#23، ومقارنات PR #2–#6 | يلزم تصحيح فرعي PR #21/#22 وإعادة فحص نهائية؛ PR #23 mergeable=false؛ لا دليل حي على Arena runtime؛ AF-01..AF-17 OPEN؛ الاختبارات التنفيذية NOT RUN | IN PROGRESS — owner merge decision pending |
+
+
+| 2027-01-02 | ChatGPT coordinator | المالك | MEM-COMPLETE corrective follow-up | تحديث PR #21: تصحيح العدد والرأس إلى 31/0 وc7c979f؛ تحديث PR #22: V2 exact-recovery وV4 جميع شروط OD-08؛ إعادة فحص #23 | الثلاثة OPEN وmergeable=true؛ لا formal reviews؛ قرار الدمج للمالك؛ AF-01..AF-17 ما زالت OPEN؛ Arena runtime NOT VERIFIED؛ اختبارات المنتج NOT RUN | READY FOR OWNER REVIEW |

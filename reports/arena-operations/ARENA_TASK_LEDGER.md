@@ -83,3 +83,6 @@ Current comparison to main `c7fbb7f`: #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/9
 | REVIEW-PR21-PR22-CORRECTIVE | ChatGPT coordinator | #23 | OPEN; HEAD ad6827de49779cbba3c2399f044880871d67cc17; 2 ahead / 0 behind; one file; mergeable=false | Preserve findings; resolve branch issue before review; no independent approval. |
 
 Latest PR #2–#6 comparisons against main c7fbb7f: #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92 (ahead/behind). All remain OPEN/unmerged. AF-01..AF-17 remain OPEN.
+
+
+**Latest corrective recheck:** PR #21 HEAD `c7c979f2e01ccffead6c3eb3591900a6a1ac45cd` (31 ahead / 0 behind; 10 files); PR #22 HEAD `6dc5a1e78d784d847a7246fa5300b332018d03d7` (2 ahead / 0 behind; one file); PR #23 HEAD `ad6827de49779cbba3c2399f044880871d67cc17` (2 ahead / 0 behind; one file). All remain OPEN and currently mergeable=true. Formal review submissions/threads are absent; no merge is authorized by this record.

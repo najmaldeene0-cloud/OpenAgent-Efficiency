@@ -82,3 +82,5 @@ Use sequential EVD-NNN. Each Arena completion report must cite evidence IDs and 
 | EVD-034 | PR #23 corrective review record | GITHUB_PR / GITHUB_FILE | HEAD ad6827de49779cbba3c2399f044880871d67cc17; two commits / one report file; mergeable=false | Review report is a coordinator self-check, not independent review; no merge. |
 | EVD-035 | Formal review and inline-thread endpoint checks | GITHUB_REVIEW / GITHUB_REVIEW_THREADS | PR #21, #22 and #23 each returned empty reviews and empty review threads. | No approval or independent review may be inferred. |
 | EVD-036 | PR #2–#6 latest graph comparisons | GITHUB_COMPARE | Against c7fbb7f: #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92. | Graph state only; all five remain open/unmerged. |
+
+| EVD-037 | Latest corrective PR metadata recheck | GITHUB_PR / GITHUB_COMPARE | PR #21 HEAD c7c979f (31 ahead/0 behind; 10 files); PR #22 HEAD 6dc5a1e (2/0; one file); PR #23 HEAD ad6827d (2/0; one file); all OPEN, mergeable=true. | Mergeability is not review approval; formal reviews and threads remain absent. |

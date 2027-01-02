@@ -139,3 +139,10 @@ MEM-001 مدمج في main. الخطوة التالية هي مراجعة محت
 - **AF-01..AF-17:** OPEN. لا يُغلق أي finding بلا إصلاح محدد ودليل تحقق ومراجعة مطلوبة.
 - **التنفيذ:** Rust build، CI، product tests، runtime security، V4 benchmark = NOT RUN؛ Arena runtime/session liveness = NOT VERIFIED.
 - **الحوكمة:** لا دمج ولا تعديل قرارات OD-01..OD-10؛ القرار النهائي للمالك.
+
+
+## Subsequent live recheck after corrective commits — 2027-01-02
+- PR #21 current HEAD is `c7c979f2e01ccffead6c3eb3591900a6a1ac45cd`; compare 31 ahead / 0 behind; exactly 10 files. This supersedes the earlier 21-commit snapshot in the audit notes. Original opening HEAD and 10-commit opening count remain historical.
+- PR #22 current HEAD is `6dc5a1e78d784d847a7246fa5300b332018d03d7`; compare 2 ahead / 0 behind; one file. Playbook now includes V2 exact-recovery and the full OD-08 V4 controls.
+- PR #23 remains OPEN at `ad6827de49779cbba3c2399f044880871d67cc17`; 2 ahead / 0 behind; one file; current GitHub mergeable=true. This does not constitute review or approval.
+- PR #21 and #22 currently report mergeable=true after their latest metadata refresh; no formal reviews/threads exist. Owner review/merge remains pending.

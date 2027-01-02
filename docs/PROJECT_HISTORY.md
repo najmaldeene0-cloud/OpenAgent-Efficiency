@@ -66,3 +66,6 @@
 - PR #23 contains the corrective review report; its branch is 2 commits ahead, one file, and GitHub currently reports mergeable=false. It has no formal review submission or inline review threads.
 - Fresh PR #2–#6 graph comparisons against main c7fbb7f: #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92 (ahead/behind). All remain OPEN/unmerged.
 - No PR was merged in this corrective audit. CI, Rust build, product tests, runtime security, V4 benchmark and live Arena runtime were NOT RUN / NOT VERIFIED.
+
+
+| 2027-01-02 | Corrective branch updates after PR #23 review | PR #21 continuity evidence corrected to live 31/0 and current HEAD c7c979f; PR #22 Playbook updated with exact V2 recovery and full OD-08 V4 controls; PR #23 remains a coordinator review report, not independent approval. Latest metadata: #21/#22/#23 open, mergeable=true; no formal review submissions or inline threads. | PR #21–#23; VER-071; EVD-037 |
