@@ -158,8 +158,7 @@ def main() -> int:
         ids = set() if "cross-reference only" in note else set(ID_A3.findall(norm(row[1])))
         require(ids <= EXPECTED_A3, f"{gate} reverse row names non-canonical A3 IDs")
         reverse_sets[gate] = ids
-        if ids:
-            reject_equivalence(row, gate)
+        reject_equivalence(row, gate)
     for gate in EXPECTED_GATES:
         require(reverse_sets[gate] == forward_sets[gate],
                 f"{gate} reverse/forward mismatch: reverse={sorted(reverse_sets[gate])}, forward={sorted(forward_sets[gate])}")
