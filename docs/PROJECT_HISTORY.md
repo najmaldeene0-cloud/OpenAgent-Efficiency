@@ -92,3 +92,18 @@
 | 2027-01-02 | MEM-TRACE-001 status-vocabulary correction and PR state reconciliation | أُعيد فحص main وPR #21–#25؛ أُصلح قاموس حالات التبادلات في فرع PR #25 بإضافة تعريفات RESPONSE_REPORTED وCHANGES_REQUESTED_REPORTED وفصل COMPLETE عن VERIFIED. لقطات PRs محفوظة في PROJECT_STATE وVERIFICATION_LOG؛ PR #25 ما زال OPEN وmergeable=false عند الفحص. | PR #21 / PR #25؛ commits f5663a223e4ed5b5f21370e1228a57f5543b675a و2345817ffc993ae0cb73049fa0a04e9030e5ddb4؛ VER-074؛ EVD-039 |
 
 | 2027-01-02 | تحديث رأس PROJECT_STATE إلى الإصدار 3.0 وتدقيق الروابط الداخلية | مزامنة STATE_STATUS وCURRENT_STEP مع PR #21–#25 المفتوحة، ثم فحص 10 ملفات PR #21 و6 ملفات PR #25 مقابل Git trees الخاصة بها؛ لم تُكتشف روابط ملفات داخلية مكسورة. | PR #21 / PR #25؛ VER-075؛ EVD-040 |
+
+
+| 2027-01-02 | دمج PR #21 — MEM-002 | دُمجت 10 ملفات ذاكرة/استمرارية وثائقية عبر squash؛ merge commit ab573f376516b028a0b8a1b0124d237717c5f8bb. | PR #21؛ owner authorization in current conversation؛ GitHub merged_at 18:22:06Z |
+| 2027-01-02 | دمج PR #25 — MEM-TRACE-001 | دُمجت 6 ملفات بروتوكول وسجلات وقوالب عبر squash؛ merge commit ورأس main b51d2c319e528867600d1e87615f876406a7e31d. | PR #25؛ owner authorization in current conversation؛ GitHub merged_at 18:22:18Z |
+
+| 2027-01-02 | مزامنة محادثة CONV-20270102-SYNC-01 | أُعيد فحص AGENTS.md وPROJECT_STATE ونظام الذاكرة وسجلات التتبع وPR #26. أُضيفت أحداث المحادثة الحالية وسجل النشاط وإحالات الأدلة والتحقق إلحاقياً على فرع PR #26؛ لم تُعدّل main ولم يُدمج PR. | PR #26؛ EVD-043؛ VER-077؛ main baseline b51d2c319e528867600d1e87615f876406a7e31d |
+
+| 2027-01-02T22:02+03:00 | تدقيق وإصلاح اكتمال ذاكرة المشروع | اكتُشف تقادم PROJECT_STATE في main وتداخل PR #26/#27 في خمسة ملفات؛ جُمعت التغييرات الوثائقية غير المتعارضة في فرع PR #26، مع إبقاء PR #27 مفتوحاً وعدم دمج أي PR. | PR #26؛ PR #27؛ PR #28؛ VER-078؛ EVD-044 |
+
+| 2027-01-02T19:05:45Z | توحيد تحديثات الذاكرة المتداخلة | أُعيد فحص PR #26 بعد دمج إضافات #27 غير المتعارضة؛ HEAD b2e25ae6fd0989e7ce62a9522b61837d2d51cf55، 24 ahead / 0 behind، 12 ملفاً؛ #27 يبقى مفتوحاً على HOLD؛ main لم يتغير. | PR #26؛ PR #27؛ VER-079؛ EVD-045 |
+
+
+| 2027-01-02 | مراجعة اتساق تاريخ الذاكرة وإصلاح وسم لقطة ما قبل الدمج | أظهر الفحص الثاني أن فقرة MEM-TRACE-001 في PROJECT_MEMORY_SYSTEM بقيت بصيغة توحي بحالة PR #21/#25 المفتوحة بعد دمجهما؛ وُسم عنوانها صراحة كلقطة تاريخية قبل الدمج، دون حذف النص التاريخي. | PR #26؛ EVT-20270102-0019؛ VER-082؛ EVD-048 |
+
+| 2027-01-02 | استكمال وسم لقطات ما قبل دمج PR #21/#25 | كشف التحقق الموسع ثلاث فقرات حالة إضافية في PROJECT_MEMORY_SYSTEM تعرض لقطات ما قبل الدمج دون وسم تاريخي كافٍ؛ وُسمت أقسام معيار الاعتماد وMEM-COMPLETE وLatest recheck صراحة بأنها تاريخية ومتجاوزة بالتحديث اللاحق. | PR #26؛ EVT-20270102-0020؛ VER-083؛ EVD-049 |

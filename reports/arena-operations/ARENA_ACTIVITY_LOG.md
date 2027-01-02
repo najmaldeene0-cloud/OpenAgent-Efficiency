@@ -79,3 +79,20 @@
 | 2027-01-02 | ChatGPT coordinator | إعادة فحص PR #21–#25 وإصلاح قاموس حالات التبادلات في PR #25 | MEM-TRACE-001 / PR #25 / agent/chatgpt/conversation-arena-traceability-v1 | main c7fbb7f؛ PR #25 بعد التصحيح HEAD 2345817 (9/0، 6 ملفات)؛ PR #21 HEAD 358ab505 (42/0، 10 ملفات قبل إلحاق هذا التحديث)؛ #22 6dc5a1e؛ #23 c662c5d؛ #24 aa911d2. | قاموس الحالات صار يعرّف الحالات التاريخية ويفصل الإغلاق الإداري عن التحقق. PR #25 OPEN وmergeable=false؛ يلزم تشخيص التعارض قبل أي دمج. لا CI/product/Arena runtime. | VER-074؛ EVD-039 |
 
 | 2027-01-02 | ChatGPT coordinator | رفع PROJECT_STATE إلى 3.0 وتدقيق الروابط الداخلية في نطاق PR #21/#25 | MEM-COMPLETE / MEM-TRACE-001 | PR #21 branch / PR #25 branch | توحيد STATE_STATUS وCURRENT_STEP مع حالة PRs المفتوحة؛ فحص 16 ملفاً (10 + 6) مقابل Git trees، 0 روابط ملفات محلية مكسورة. | VER-075؛ EVD-040؛ لا CI أو product tests أو Arena runtime. |
+
+
+| 2027-01-02T18:22:06Z | ChatGPT coordinator | دمج PR #21 بعد تفويض المالك | MEM-002 / PR #21 | MERGED/CLOSED؛ squash commit ab573f376516b028a0b8a1b0124d237717c5f8bb؛ 10 ملفات وثائقية. | owner approval in current conversation; GitHub PR metadata |
+| 2027-01-02T18:22:18Z | ChatGPT coordinator | دمج PR #25 بعد تفويض المالك | MEM-TRACE-001 / PR #25 | MERGED/CLOSED؛ squash commit ورأس main b51d2c319e528867600d1e87615f876406a7e31d؛ 6 ملفات وثائقية. | owner approval in current conversation; GitHub PR metadata |
+
+| 2027-01-02 | ChatGPT coordinator | مزامنة وإغلاق توثيقي للمحادثة الحالية، بعد إعادة فحص main وPR #26 | CONV-20270102-SYNC-01 / PR #26 / agent/chatgpt/post-merge-memory-closeout-2027-01-02 | أضيفت أحداث المحادثة إلى سجل الأحداث، وأضيفت إحالات إلى التاريخ وفهرس الأدلة والتحقق على فرع PR #26 فقط؛ main لم يتغير؛ لا Arena أو product tests أو CI أو security أو benchmark | EVD-043؛ VER-077 |
+
+| 2027-01-02T22:02+03:00 | ChatGPT coordinator | تدقيق ذاكرة المشروع وتوحيد فرعي تحديث الذاكرة | MEMORY-INTEGRITY-AUDIT / PR #26 + PR #27 | تم تأكيد main b51d2c3؛ اكتُشف تداخل خمسة مسارات بين #26/#27؛ جُمعت الإضافات غير المتعارضة في فرع #26، ولم يحدث merge أو تغيير main. | VER-078؛ EVD-044؛ PR #27 باقٍ مفتوحاً ويجب عدم دمجه منفرداً. |
+
+| 2027-01-02T19:05:45Z | ChatGPT coordinator | إعادة تحقق بعد توحيد PR #26/#27 | MEMORY-INTEGRITY-AUDIT / PR #26 | PR #26 HEAD b2e25ae6fd0989e7ce62a9522b61837d2d51cf55؛ 24/0؛ 12 files؛ mergeable=true؛ PR #27 HOLD؛ PR #28 report-only؛ main unchanged. | VER-079؛ EVD-045؛ no merge/CI/product/Arena runtime. |
+
+| 2027-01-02 | ChatGPT coordinator | تدقيق صارم ثانٍ وتصحيح لقطة حالة PR #26 | MEMORY-INTEGRITY-AUDIT / PR #26 | أُعيد فحص PR metadata والمقارنة والمراجعات والـworkflow؛ صُحح CURRENT_STEP ورأس PROJECT_STATE لمنع عرض SHA وعدد commits تاريخيين كأنهما حاليان؛ لا merge أو تغيير main. | VER-081؛ EVD-047؛ PR #27 بقي HOLD. |
+
+
+| 2027-01-02 | ChatGPT coordinator | مراجعة اتساق السجل التاريخي وإصلاح وسمه | MEMORY-INTEGRITY-AUDIT / PR #26 | اكتُشفت فقرة MEM-TRACE-001 غير الموسومة تاريخياً في PROJECT_MEMORY_SYSTEM رغم وجود فقرة أحدث تؤكد دمج #21/#25؛ عُدّل عنوانها لتوضيح أنها لقطة ما قبل الدمج فقط. | VER-082؛ EVD-048؛ لا تعديل main ولا merge ولا CI/product/Arena runtime. |
+
+| 2027-01-02 | ChatGPT coordinator | توسيع تصحيح وسوم لقطات ما قبل الدمج | MEMORY-INTEGRITY-AUDIT / PR #26 | عُثر على ثلاث فقرات أخرى في PROJECT_MEMORY_SYSTEM تحتوي main/PR snapshots قديمة غير موسومة بوضوح؛ وُسمت بأنها تاريخية ومتجاوزة بتحديث ما بعد الدمج. | VER-083؛ EVD-049؛ لا تغيير main ولا merge ولا CI/product/Arena runtime. |
