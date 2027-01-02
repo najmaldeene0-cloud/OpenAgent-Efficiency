@@ -195,6 +195,29 @@ All 15 gates remain open; affected tests cannot be executed or ratified before t
 | U-14 | REQ-36 | T-36 | V4 benchmark corpus and thresholds (deferred) |
 | U-15 | REQ-35 | T-35 | PR #2 separation and repository history anomaly |
 
+### 6.1 Qualified U-ID citations and derived A3 coverage
+
+`docs/MVP_FOUNDATION_SPEC.md` §8 is the canonical register for the fifteen gates above; the binding rules are in [MVP_FOUNDATION_SPEC.md](MVP_FOUNDATION_SPEC.md) §8.1. `reports/foundation/A3-rust-architecture.md` (A3, PR #4) numbers a **different** ten-item series `U-01..U-10`; outside A3's own file those items are cited as `A3-U-nn`. Every `U-nn` in this matrix — in REQ rows, T rows, §6 above and §7 below — is a spec §8 gate.
+
+A3's items map onto canonical gates, so the REQ/T coverage of an A3 item is obtained by **composition** of the existing rows. No REQ row, T row or gate status in this document changes because of it.
+
+| A3 ID | Canonical A1 gate(s) | Inherited REQ coverage | Inherited T coverage | Note |
+|---|---|---|---|---|
+| `A3-U-01` | `U-04` | REQ-12, REQ-23 | T-12, T-23 | 1:1 with `U-04` |
+| `A3-U-02` | `U-02`; opt-in scope → `U-03` | REQ-08, REQ-09; opt-in part also REQ-12 | T-08, T-09; opt-in part also T-12 | A3 merges two canonical gates into one item |
+| `A3-U-03` | `U-08`, `U-06`, `U-07` (range limits), `U-12` | REQ-24, REQ-25; REQ-05, REQ-38; REQ-15, REQ-17, REQ-28, REQ-38; REQ-21, REQ-26 | T-24, T-25; T-05, T-38; T-15, T-17, T-28, T-38; T-21, T-26 | one A3 item → four canonical gates |
+| `A3-U-04` | `U-05` | REQ-13 | T-13 | 1:1 with `U-05` |
+| `A3-U-05` | `U-07` | REQ-15, REQ-17, REQ-28, REQ-38 | T-15, T-17, T-28, T-38 | narrower than `U-07` (adds no fallback record format) |
+| `A3-U-06` | `U-09` | REQ-02 | T-02 | fully inside `U-09`, which already names stdin/file input mode |
+| `A3-U-07` | `U-07.a` — **no canonical gate** | *(derived only)* REQ-15 | *(derived only)* T-15 | summary persistence vs recompute; flagged, not ratified |
+| `A3-U-08` | `U-11` (sub-item `U-11.a` for timestamps) | REQ-05 | T-05 | timestamp precision/source half has no canonical gate |
+| `A3-U-09` | `U-10`; A3 §8 use for "exact test commands" → `U-13` | REQ-02, REQ-32; test-command half also REQ-33, REQ-34, REQ-37 | T-02, T-32; test-command half also T-33, T-34, T-37 | narrower than `U-10`; one cross-over into A4-owned `U-13` |
+| `A3-U-10` | `U-09` | REQ-02 | T-02 | narrower than `U-09` |
+
+Rows marked *derived only* (`A3-U-07`) are **not** ratified coverage. They are listed so a reviewer can see which requirements a future decision on `U-07.a` would touch; no REQ or T ID is created for them.
+
+**Effect on this document's status:** none. All fifteen gates remain open exactly as tabled in §6, `T-01..T-38` remain `NOT RUN`, and A3's items add no approved requirement (see §5). The collision is recorded as `AF-02` in [ISSUES_SOLUTIONS.md](ISSUES_SOLUTIONS.md) and stays `OPEN` until the reconciliation in [MVP_FOUNDATION_SPEC.md](MVP_FOUNDATION_SPEC.md) §8.1 is reviewed and merged. Verification for this subsection is recorded in [MVP_FOUNDATION_SPEC.md](MVP_FOUNDATION_SPEC.md) §12.3, not in §8 below, which records the original authoring task's evidence only.
+
 ---
 
 ## 7. Conflict and supersession register

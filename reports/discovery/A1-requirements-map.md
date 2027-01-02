@@ -341,3 +341,66 @@ This is a **proposed sequence**, not an approved task list or a modification of 
 - **V1, V2, V3, V4 — NOT RUN:** no source code, test infrastructure, build system, or benchmark exists in this repository; TASK-001 specifies V0 only. Per `docs/ARENA_TEAM_PLAYBOOK.md` §6, V0 does not imply any higher level.
 - **Inconsistencies found:** C1–C7 (§4); **gaps found:** G1–G11 (§5); **decisions required:** D1–D15 (§6).
 - **Path scope and secret hygiene:** only `reports/discovery/A1-requirements-map.md` was created; no product source code, other reports, `main`, workflows, settings, or secrets were changed; no credentials or private data appear in this report.
+
+---
+
+## 11. Identifier reconciliation addendum — A1↔A3 U-IDs (TASK-001-FOLLOWUP-02)
+
+- **Added:** 2027-01-02, on branch `arena/080dbb56-openagent-efficiency` at base `df807302bd5c8d0104ca761411e1225925765461`. Sections 1–10 above are this report's original analysis and are unchanged; this addendum is **additive only**.
+- **Trigger:** `AF-02` (BLOCKER) in [docs/ISSUES_SOLUTIONS.md](../../docs/ISSUES_SOLUTIONS.md) — "U-01..U-15 of A1 collide with U-01..U-10 of A3", raised by A5 in PR #6.
+- **Canonical rule (binding):** the fifteen gates in [docs/MVP_FOUNDATION_SPEC.md](../../docs/MVP_FOUNDATION_SPEC.md) §8 stay canonical; A3's ten items are cited as `A3-U-nn`. The rule itself is specified there in §8.1.1 (R1–R6). This addendum does not restate or alter it — it maps the same A3 items onto **this report's** registers (D/G and FR/NFR/PS), because this report is the one that owns D1–D15 and G1–G11.
+- **Status of every item below:** recorded, not resolved. No decision, gap, requirement or gate is closed, promoted or renumbered here.
+
+### 11.1 The colliding registers
+
+| Register | Owning file | Series | Meaning | Collision |
+|---|---|---|---|---|
+| Canonical deferred gates | [docs/MVP_FOUNDATION_SPEC.md](../../docs/MVP_FOUNDATION_SPEC.md) §8 | `U-01..U-15` | Stage 1 implementation gates deferred by OD §3 | collides with A3 architecture |
+| Requirement/test matrix | [docs/REQUIREMENTS_TRACEABILITY.md](../../docs/REQUIREMENTS_TRACEABILITY.md) §2–§3, §7 | `REQ-01..38`, `T-01..38`, `CF-01..06` | requirements, future tests, supersessions | no collision observed |
+| Decisions / gaps / conflicts (this report) | `reports/discovery/A1-requirements-map.md` | `D1..D15`, `G1..G11`, `C1..C7` | pre-OD decision register | collides with A3 recon |
+| A3 architecture gates | `reports/foundation/A3-rust-architecture.md` (PR #4) §2.3 | `U-01..U-10` | deferred implementation items | collides with canonical gates |
+| A3 recon blockers/decisions | `reports/discovery/A3-implementation-recon.md` (PR #4) | `B1..B9`, `D1..D10` | readiness blockers and decisions | `D1..D10` collides with this report's `D1..D15` |
+
+The `D`-series collision is recorded and **deliberately not mapped item-by-item** here: [docs/REQUIREMENTS_TRACEABILITY.md](../../docs/REQUIREMENTS_TRACEABILITY.md) §5 already classifies A3's `B1–B9` and `D1–D10` as "**not** approved requirements", and a partial mapping of two differently-scoped lists would manufacture equivalences that do not exist. The rule instead is: an unqualified `D-nn`/`G-nn` in an A1 document means this report; A3 recon items are cited as `A3-D-nn` / `A3-B-nn`.
+
+### 11.2 A3 gates → canonical gate → this report's decision/gap registers
+
+| A3 ID | Canonical A1 gate | This report's decision | This report's gap | Affected FR/NFR/PS | Relation | Confidence |
+|---|---|---|---|---|---|---|
+| `A3-U-01` | `U-04` | D1 (pre-OD framing only — the vault is one resolution path for C1/C2; OD-02 (C) now governs, see `CF-01`) | — | FR-02, NFR-02, PS-02, PS-06 | RELATED, not equivalent | MEDIUM |
+| `A3-U-02` | `U-02` (+ `U-03`) | D8 | G4 | FR-01, PS-02, PS-07, NFR-08 | EQUIVALENT for the `U-02` half | HIGH |
+| `A3-U-03` | `U-08`, `U-06`, `U-07` (range limits), `U-12` | D4 | G3 | FR-02, NFR-08, PS-06, PS-07 | EQUIVALENT inside a split item | MEDIUM |
+| `A3-U-04` | `U-05` | D6 | G6 | FR-03, NFR-08, PS-05 | EQUIVALENT | HIGH |
+| `A3-U-05` | `U-07` | D5, D7 | G6, G10 | FR-04, FR-06, NFR-02, UX-03 | EQUIVALENT for schema/range; omits fallback record format | HIGH |
+| `A3-U-06` | `U-09` | D3 (part) | G1 | FR-07, PS-07, UX-02 | PARTIAL | MEDIUM |
+| `A3-U-07` | `U-07.a` (no gate) | **none** — raised after this report existed | **none** | FR-04, NFR-02 | NEW SUB-QUESTION | HIGH |
+| `A3-U-08` | `U-11` (`U-11.a`) | D8 (metadata-scope half only) | G4 (metadata-scope half only) | FR-01, PS-02, PS-06 | PARTIAL: timestamp half is new | MEDIUM |
+| `A3-U-09` | `U-10` (+ `U-13` for test commands) | D3 | G1, G8 | FR-08, NFR-05, NFR-07 | EQUIVALENT for its own scope; narrower than `U-10` | HIGH |
+| `A3-U-10` | `U-09` | D3 (part) | G1 | FR-07, UX-02, NFR-06 | PARTIAL | MEDIUM |
+
+**Method and limits of §11.2.** Each row was derived by reading A3's item text and this report's D/G entries side by side; the mapping is a judgement, not an automated match, and no semantic equivalence can be proven mechanically. `Confidence` records how close the wording is, not approval. Where a row says RELATED or PARTIAL, the honest reading is that the two documents asked overlapping but non-identical questions, and the owner must decide whether one freezes the other.
+
+### 11.3 Cross-reference to decisions already closed elsewhere (not re-opened here)
+
+Five of this report's D-items were overtaken by later owner decisions. This addendum only **points at** the existing record; it does not re-decide and does not close them by its own authority.
+
+| This report's decision | Recorded supersession (cross-reference only) |
+|---|---|
+| D1 (secret-bearing output vs byte-for-byte original) | OD-02 (C) — recorded as `CF-01` in the traceability matrix |
+| D2 (exact MVP 0.1 stage set) | OD-01 — Stage 1 only |
+| D3 (language/runtime and first host) | OD-03 — Rust, standalone local CLI, Linux first; dependency identity still gated by `U-10` |
+| D4 (storage format, retention, permissions, IDs, hash) | OD-04 for store and hash scope (`CF-04`); retention values and permission bits remain open under `U-08` |
+| D9 (`PolicyEngine` in MVP vs future adapters) | OD-05 (A) — recorded as `CF-02` |
+
+D5, D6, D7, D8, D10–D15 are **not** closed by OD and remain exactly as written in §6.
+
+### 11.4 What this addendum does not do
+
+- Does not modify [docs/MVP_FOUNDATION_SPEC.md](../../docs/MVP_FOUNDATION_SPEC.md)'s gate content, [docs/REQUIREMENTS_TRACEABILITY.md](../../docs/REQUIREMENTS_TRACEABILITY.md)'s REQ/T rows, [docs/OWNER-DECISIONS.md](../../docs/OWNER-DECISIONS.md), A3's two reports, or [docs/ISSUES_SOLUTIONS.md](../../docs/ISSUES_SOLUTIONS.md).
+- Does not close `AF-02`; that register is owned by a separate task and must not be self-certified by A1.
+- Does not resolve C1–C7, D1–D15 or G1–G11, and does not convert A3's proposals (byte-offset default, stdin-only first slice, recompute-over-persist) into decisions.
+- Does not claim any test, build or benchmark; V0 only, per §10 and §11.5.
+
+### 11.5 V0 checks for this addendum
+
+The commands and observed results for this addendum are recorded once, in [docs/MVP_FOUNDATION_SPEC.md](../../docs/MVP_FOUNDATION_SPEC.md) §12.3, to avoid two divergent copies of the same evidence. In summary: additive-only edit verified by an empty deletion set in `git diff -U0`, relative-link check re-run over every Markdown file on the branch, and an ID-integrity check confirming that `U-01..U-15` and `A3-U-01..A3-U-10` each appear exactly once per register with no new top-level ID introduced.

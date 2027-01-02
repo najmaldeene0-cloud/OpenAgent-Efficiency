@@ -298,6 +298,82 @@ These correspond to OWNER-DECISIONS.md §3 ("Implementation gates and deferred d
 
 **Non-blockers explicitly deferred by OD:** Stage 2 MCP/hook integrations, model adapters, Windows/macOS/Android support, UI, V4 benchmarking, and third-party code reuse are out of Stage 1 scope and do not block its specification.
 
+### 8.1 U-ID namespace rule and A1↔A3 reconciliation
+
+**Status:** normative citation rule plus a derived crosswalk, added 2027-01-02. It addresses the identifier collision recorded as `AF-02` in [ISSUES_SOLUTIONS.md](ISSUES_SOLUTIONS.md). It **closes no gate**, changes no owner decision, and edits no other agent's file. `AF-02` stays `OPEN` until this text is reviewed and merged (this document cannot certify its own fix).
+
+**Why the rule is needed.** `reports/foundation/A3-rust-architecture.md` (A3, PR #4, head `350f97e8de3bbe69ff0c03f828a450431dddc5fe`) numbers an independent ten-item series `U-01..U-10` in its §2.3. Those identifiers collide with the fifteen gates above while carrying different meanings — e.g. bare `U-04` means *parser allowlist* in A3 and *vault encryption/key lifecycle* here; bare `U-07` means *summary persistence* in A3 and *summary schema/range/fallback* here. Any citation of the form "blocked by U-04" is therefore ambiguous unless the register is named.
+
+#### 8.1.1 Normative rules
+
+| # | Rule |
+|---|---|
+| R1 | The fifteen gates in §8 are the **canonical** deferred-gate register for Stage 1. An unqualified `U-nn` in this document, in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md), in [reports/discovery/A1-requirements-map.md](../reports/discovery/A1-requirements-map.md), or in any derived task contract means a §8 gate. |
+| R2 | A3's items are cited outside A3's own file as `A3-U-nn`. The prefix is mandatory in every cross-document citation, review finding, task contract and completion report. |
+| R3 | A3's numbering stays valid **only inside** `reports/foundation/A3-rust-architecture.md`. That file is owned by PR #4 and is **not** modified by this task; the alias applies at citation time, not by rewriting A3's file. |
+| R4 | A3 sub-questions that §8 never enumerated are recorded as **sub-items** `U-nn.x` (e.g. `U-07.a`). A sub-item is a derived decomposition: it is not a gate, grants no decision authority, does not change the count of fifteen gates, and does not renumber or supersede anything. |
+| R5 | A1 gates are never renumbered. Splitting or superseding a gate requires a new owner-approved ID with an explicit `supersedes` reference (OD-10). Reserving new top-level IDs (`U-16`…) is an owner decision and is **not** done here. |
+| R6 | The two registers are related, not merged. An A3 item may map to one gate, to part of one, to several, or to none. The rows below carry a disposition, never a resolution. |
+
+#### 8.1.2 A3 → A1 crosswalk (disposition only)
+
+| A3 ID | A3's item (A3 §2.3, read at `350f97e8`) | Canonical A1 ID | Disposition | What the owner still has to freeze |
+|---|---|---|---|---|
+| `A3-U-01` | Vault encryption details and key lifecycle (algorithm/layout, generation, storage, derivation, rotation, key loss) | `U-04` | EQUIVALENT | `U-04` crypto and key lifecycle (owner + security review); `U-03` opt-in boundary remains separately open |
+| `A3-U-02` | Exact capture/redaction semantics: pattern categories, false-positive/negative behaviour, opt-in scope, mandatory limitation wording | `U-02`, partly `U-03` | EQUIVALENT + PARTIAL | one approved security spec covering `U-02`; A3's opt-in-scope clause is `U-03`, not `U-02` |
+| `A3-U-03` | Operational storage values: Linux file/directory permissions, default retention, payload/input size limits, range limits, detailed orphan-reconciliation behaviour | `U-08` + `U-06` + `U-07` (range limits) + `U-12` | SPLIT (1→4) | four separate freezes, one contract row per canonical gate |
+| `A3-U-04` | Guaranteed deterministic parser allowlist | `U-05` | EQUIVALENT | `U-05` allowlist and grammars |
+| `A3-U-05` | Summary schema, range unit/encoding (byte vs line), exact fallback condition | `U-07` | EQUIVALENT (A1 is wider: adds fallback record format and trigger taxonomy) | `U-07` once |
+| `A3-U-06` | How the CLI obtains input: stdin only, or stdin + a user-named file | `U-09` | SUBSET (fully inside `U-09`, which already names stdin/file input mode) | `U-09` as a whole |
+| `A3-U-07` | Whether the summary is persisted or recomputed per request, and where | `U-07.a` — **no §8 gate** covers persistence | GAP → sub-item | ratify whether `U-07.a` folds into `U-07` or is promoted to its own ID; not decided here |
+| `A3-U-08` | Timestamp precision/source, and representation of the working-directory identifier | `U-11`; the timestamp half is `U-11.a` (**no §8 gate**) | PARTIAL + GAP → sub-item | working-directory minimization is `U-11`; timestamp precision/source is not enumerated in §8 and needs ratification |
+| `A3-U-09` | Crate/binary names, Rust edition, chosen dependency names | `U-10` (its A3 §8 use for "exact test commands" also reaches `U-13`) | SUBSET, with one cross-over | `U-10`; the test-command half is `U-13` under A4 ownership |
+| `A3-U-10` | CLI output shape (text/JSON), exit codes, user-facing error map | `U-09` | SUBSET | `U-09` once |
+
+#### 8.1.3 A1 → A3 reverse index
+
+| Canonical gate | A3 counterpart | Note |
+|---|---|---|
+| `U-01` | **none** | A1-only: spec ratification and Stage 1 boundary freeze |
+| `U-02` | `A3-U-02` (part) | A3 adds false-positive/negative behaviour and limitation wording |
+| `U-03` | `A3-U-02` (part) | opt-in scope only; A3 has no dedicated opt-in gate |
+| `U-04` | `A3-U-01` | 1:1 |
+| `U-05` | `A3-U-04` | 1:1 |
+| `U-06` | `A3-U-03` (part) | A3 folds size limits into a storage-values item |
+| `U-07` | `A3-U-05`, `A3-U-03` (part), new `U-07.a` | A3 splits range limits out and adds persistence |
+| `U-08` | `A3-U-03` (part) | 1:1 inside a split item |
+| `U-09` | `A3-U-06`, `A3-U-10` | many-to-one: two A3 items, one A1 gate |
+| `U-10` | `A3-U-09` | A3 narrower than A1 (no module layout, trait signatures or pinned build commands) |
+| `U-11` | `A3-U-08` (part), new `U-11.a` | the timestamp half has no §8 gate |
+| `U-12` | `A3-U-03` (part) | A3 folds orphan reconciliation into storage values |
+| `U-13` | **none** | A1-only: test runner, fixtures, V1–V3 commands (A4 ownership) |
+| `U-14` | **none** | A1-only: V4 corpus and thresholds (deferred by OD-08) |
+| `U-15` | **none** | A1-only: PR #2 separation and the repository-history record. Its *diagnosis* is contested by `AF-10`; that dispute is out of scope here and is not restated as fact. |
+
+#### 8.1.4 Highest-risk citation sites in A3
+
+Reading a bare A3 `U-nn` as a §8 gate silently freezes the wrong decision. These are the sections where that changes an implementation obligation (section numbers and bare IDs observed in A3 at `350f97e8`):
+
+| A3 section | Bare ID there | Means in A3 | Canonical A1 ID | If misread |
+|---|---|---|---|---|
+| §9 stop conditions | `U-04` | parser allowlist | `U-05` | vault crypto (`U-04`) treated as frozen while the parser list is not |
+| §9 stop conditions | `U-09` | crate/edition/dependency names | `U-10` | CLI surface (`U-09`) treated as frozen while the toolchain is not |
+| §8, §9 | `U-09` | exact test commands / fixture identity | `U-10` + `U-13` | test-command ownership (`U-13`, A4) silently reassigned |
+| §5.4, §6.1, §6.2, §6.3 | `U-03` | permissions, retention, limits, orphan behaviour | `U-08`/`U-06`/`U-12` | opt-in boundary (`U-03`) treated as frozen |
+| §5.1, §6.6 | `U-08` | timestamps / working-directory id | `U-11` | permission bits and retention (`U-08`) treated as frozen |
+| §5.2, §6.1, §9 | `U-02` | redaction semantics **and** opt-in scope | `U-02` + `U-03` | `U-03` treated as covered by `U-02` |
+| §5.5, §5.6, §7.3 | `U-05` / `U-07` | schema+range vs persistence | `U-07` / `U-07.a` | persistence treated as frozen by `U-07` |
+| §3, §5.2, §6.4, §7.1, §9 | `U-01` | vault encryption/key lifecycle | `U-04` | vault work treated as cleared because "U-01" (spec ratification) looks closed |
+
+#### 8.1.5 What this reconciliation does not do
+
+- Does not close, resolve, merge, reorder or renumber any gate; all fifteen stay open exactly as tabled in §8.
+- Does not decide `U-07.a` or `U-11.a`; both are recorded sub-questions pending owner ratification under R4.
+- Does not create `U-16`..`U-25` or any other new top-level ID (R5).
+- Does not modify `reports/foundation/A3-rust-architecture.md`, `reports/discovery/A3-implementation-recon.md`, `docs/OWNER-DECISIONS.md`, `docs/ISSUES_SOLUTIONS.md` or any path outside the three listed in §12.3.
+- Does not promote any A3 proposal (`VaultSealer`, byte-offset default, stdin-only first slice) to a decision.
+- Does not change `AF-02`'s status; the issue register is owned by a separate task.
+
 ---
 
 ## 9. Proposed implementation order (blocked until §8 gates)
@@ -397,3 +473,31 @@ Full requirement→test mapping is in [docs/REQUIREMENTS_TRACEABILITY.md](REQUIR
 - **V0 — PASS (documentation only):** OD-01..OD-10 read; source-state verified; relative links checked; every requirement ID in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md) traces to a source, an OD and a test ID.
 - **V1, V2, V3, V4 — NOT RUN:** no code, build system, Rust toolchain (`rustc`/`cargo` absent in this environment) or fixtures exist. Per [docs/ARENA_TEAM_PLAYBOOK.md](ARENA_TEAM_PLAYBOOK.md) §6, V0 does not imply any higher level.
 - **Path scope and secret hygiene:** only `docs/MVP_FOUNDATION_SPEC.md` and `docs/REQUIREMENTS_TRACEABILITY.md` were authored by this task. No product code, no dependency, no `docs/OWNER-DECISIONS.md`, no `README.md`, no other file, no `main` write, no merge, no secrets.
+
+### 12.3 V0 evidence for the A1↔A3 reconciliation addendum (2027-01-02)
+
+This subsection verifies **only** the identifier reconciliation added on 2027-01-02: §8.1 above, [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md) §6.1, and [reports/discovery/A1-requirements-map.md](../reports/discovery/A1-requirements-map.md) §11. §12.1–§12.2 describe the original authoring task and are left unchanged; they do not cover this addendum.
+
+**Environment:** branch `arena/080dbb56-openagent-efficiency`, base commit `df807302bd5c8d0104ca761411e1225925765461`; Python 3.11.2, git 2.39.5, gh 2.23.0; Linux sandbox.
+
+| Command | Purpose | Observed result | Exit |
+|---|---|---|---|
+| `git rev-parse --abbrev-ref HEAD`; `git rev-parse HEAD`; `git status --short` | Confirm branch/base before editing | `arena/080dbb56-openagent-efficiency`, `df807302…`, tree clean | 0 |
+| `git rev-parse df80730:<path>` vs `gh api repos/…/contents/<path>?ref=arena/907d5a0e-…` for the three restored paths | Independently confirm the reconciliation source is byte-identical to PR #2 | 3/3 blobs MATCH: `4451d607…` (spec), `2256fcf2…` (traceability), `766646cc…` (A1 map) | 0 |
+| `gh api repos/…/contents/reports/foundation/A3-rust-architecture.md?ref=arena/1746d88f-…` (read-only) | Read A3's ten items **as written**, without modifying PR #4 | 374 lines read; `U-01..U-10` at A3 §2.3; citation sections mapped for §8.1.4 | 0 |
+| `git status --porcelain` | Path scope | exactly 3 modified paths, no untracked files, nothing outside the allowlist | 0 |
+| `git diff -U0 -- <the 3 paths>` | Additive-only proof (restored bytes preserved) | 190 added lines, **0 deleted lines** | 0 |
+| Python 3 stdlib relative-link checker over all Markdown files | Link integrity of the merged documents | 49 `.md` files, 113 relative links checked, **0 broken** | 0 |
+| Python 3 gate-register integrity check | ID namespace integrity | §8 holds 15 gate rows; §8.1.3 holds the same 15 in the same order; `A3-U-01..A3-U-10` all present; sub-items limited to `U-07.a` and `U-11.a`; `U-16`/`U-25` occur only inside the R5/§8.1.5 prohibition text | 0 |
+| Python 3 cross-file agreement check | One mapping, three files | spec §8.1.2, traceability §6.1 and map §11.2 each have 10 rows and identical A3→A1 gate sets; 0 disagreements | 0 |
+| Python 3 Markdown table check (escaped `\|` excluded) | Table integrity | 0 inconsistent tables across the three files | 0 |
+| `git diff --check` | Whitespace hygiene | no output | 0 |
+
+**Result:** **V0 — PASS** for the addendum's documentation/traceability scope. Every A3 item is dispositioned; the collision is resolved at citation level without renumbering; the three files agree mechanically.
+
+**Not verified — stated plainly:**
+
+- **V1, V2, V3, V4 — NOT RUN.** No code, build, test or benchmark was executed; `rustc`/`cargo` were not invoked and are not needed for this V0 task. Nothing here is a test result.
+- The disposition labels and confidence ratings in §8.1.2 and map §11.2 are **semantic judgements from reading both documents**; no mechanical proof of equivalence exists, so an independent reviewer must confirm them.
+- `AF-02` remains `OPEN`. A PR was **not** opened and nothing was merged, by owner instruction: this branch's base predates four files now on `main` (`docs/CONVERSATION_ARENA_TRACEABILITY.md`, `reports/arena-operations/ARENA_EXCHANGE_LEDGER.md`, `reports/arena-operations/CONVERSATION_EVENT_LEDGER.md`, `reports/arena-operations/templates/ARENA_EXCHANGE_RECORD.md`), so a PR opened now would show unrelated removals. Review is deferred until the base is realigned.
+- Untouched by this addendum: `reports/foundation/A3-rust-architecture.md`, `reports/discovery/A3-implementation-recon.md`, `docs/OWNER-DECISIONS.md`, `docs/ISSUES_SOLUTIONS.md`, `main`, and every PR (#2, #4 included).
