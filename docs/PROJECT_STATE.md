@@ -1,16 +1,16 @@
 # PROJECT_STATE — OpenAgent-Efficiency
 
-STATE_VERSION: 3.1
+STATE_VERSION: 3.2
 LAST_UPDATED: 2027-01-02
 LAST_UPDATED_FIX02_UTC: 2027-01-02T15:31:42Z..15:31:58Z (historical FIX-02 recheck; see VER-029..VER-033)
-LAST_GITHUB_RECHECK_UTC: 2027-01-02T18:07:41Z (live GitHub recheck; main c7fbb7f; PR #21–#25 and #2–#6; see authoritative snapshot appended below)
-STATE_STATUS: PR #16/#17/#19/#20 merged; PR #13/#18 closed unmerged; PR #21–#25 open/unmerged; PR #2–#6 open/unmerged and diverged; AF-01..AF-17 remain open; no product build/tests/CI/runtime security/V4 benchmark executed
+LAST_GITHUB_RECHECK_UTC: 2027-01-02T18:22:18Z (post-merge live GitHub recheck; main b51d2c3; PR #21/#25 merged; #22–#24 open/diverged; see appended correction)
+STATE_STATUS: PR #21/#25 merged; PR #22/#23/#24 open/unmerged and 2 commits behind main; PR #2–#6 open/unmerged/diverged; AF-01..AF-17 remain open; no product build/tests/CI/runtime security/V4 benchmark executed
 REPOSITORY: najmaldeene0-cloud/OpenAgent-Efficiency
 MAIN_BRANCH: main
-VERIFIED_MAIN_COMMIT: c7fbb7f7e9b09cb97c865d410fe1cde172b5291f
+VERIFIED_MAIN_COMMIT: b51d2c319e528867600d1e87615f876406a7e31d
 PROJECT_STAGE: مرحلة التأسيس الهندسي — ما قبل التنفيذ البرمجي
 CURRENT_PHASE: المرحلة 0 — الاستلام ومراجعة التكامل الوثائقي
-CURRENT_STEP: 0.9 — مراجعة وتوحيد PR #21–#25 وفق الحالة الحية؛ ثم استكمال معالجة AF-01..AF-17 بعقود وملكية ملفات حصرية، بدءاً بتبعيات A1/A5؛ لا تنفيذ منتج قبل إغلاق بوابات المتطلبات والأمن والاعتماديات.
+CURRENT_STEP: 1.0 — مزامنة الحالة المرجعية بعد دمج PR #21 و#25؛ ثم معالجة PR #22–#24 المتباعدة وAF-01..AF-17 بعقود ومراجعات مستقلة، دون تنفيذ منتج قبل إغلاق البوابات.
 
 الفقرة التالية تاريخية وتصف لقطة PR #15 فقط؛ لم تعد تمثل رأس main الحالي. آخر رأس main تم التحقق منه في هذه المراجعة هو `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` بعد دمج PR #20. أي دمج لاحق يقتضي إعادة التحقق من main وتحديث القيمة في سجل تالٍ.
 
@@ -238,3 +238,20 @@ CI/build/product/security/benchmark NOT RUN؛ Arena runtime/local worktrees NOT 
 4. الخطوة التالية: مراجعة PR #21–#25 على رؤوسها الحية؛ معالجة أي تعارضات وملكية الملفات؛ ثم معالجة AF-01..AF-17 بعقود منفصلة وتبعيات واضحة. يجب عدم بدء التنفيذ البرمجي قبل إغلاق البوابات ذات الصلة.
 5. **حدود هذا التحديث:** تم تحديث PROJECT_STATE.md فقط على فرع PR #21 لأنه الملف المملوك لهذا PR. لم يتم الدمج إلى main. لم تُشغّل Arena أو بناء Rust أو اختبارات المنتج أو الأمن التنفيذي أو Benchmark.
 
+
+
+## تصحيح الحالة المرجعية بعد دمج MEM-002 وMEM-TRACE-001 — 2027-01-02T18:22:18Z
+
+هذه الإضافة تتقدم على كل اللقطات السابقة التي تصف PR #21 أو PR #25 بأنها مفتوحة. تم التحقق من سجل GitHub الحي:
+
+- رأس main الحالي عند الفحص: `b51d2c319e528867600d1e87615f876406a7e31d`.
+- PR #21 — MEM-002: MERGED/CLOSED عند `ab573f376516b028a0b8a1b0124d237717c5f8bb` بتاريخ 2027-01-02T18:22:05Z؛ دمج تصحيحات الاستمرارية العشرة.
+- PR #25 — MEM-TRACE-001: MERGED/CLOSED عند رأس main `b51d2c319e528867600d1e87615f876406a7e31d` بتاريخ 2027-01-02T18:22:18Z؛ دمج بروتوكول تتبع المحادثة وتبادلات Arena والملفات الستة.
+- PR #22: OPEN / NOT MERGED؛ HEAD `6dc5a1e78d784d847a7246fa5300b332018d03d7`؛ المقارنة مع main الجديد 2 ahead / 2 behind؛ ملف واحد.
+- PR #23: OPEN / NOT MERGED؛ HEAD `c662c5d8ecb31314aea9b1e916122037f4869a0b`؛ المقارنة 4 ahead / 2 behind؛ ملف واحد.
+- PR #24: OPEN / DRAFT؛ HEAD `aa911d2da2207c34764986691e52c6c342ca27d4`؛ المقارنة 38 ahead / 2 behind؛ أربعة ملفات. نطاقه لا يتداخل مع الملفات التي دمجت في PR #21/#25 بحسب المقارنات السابقة، لكنه يحتاج مراجعة حالته الحية قبل أي تحديث أو دمج.
+- PR #2–#6 ما زالت OPEN / NOT MERGED ومتباعدة عن main؛ لم تُنفذ إعادة تأسيس أو دمج تلقائي.
+- AF-01..AF-17 تبقى OPEN؛ لا يوجد دليل إغلاق جديد.
+- CI statuses على main فارغة، وPush workflow runs = 0 في الاستعلام؛ Rust build، product tests، runtime security، V4 benchmark = NOT RUN. Arena runtime وworktrees = NOT VERIFIED.
+
+**حدود التحقق:** تم التحقق من GitHub commit history، PR state/merge timestamps، changed-file comparisons، وقراءة ملفات الذاكرة. لم يتم تشغيل CI أو أي اختبار منتج، ولم يتم الاتصال بجلسة Arena أو فحص worktree محلي. دمج وثائق الذاكرة لا يعني اكتمال جميع متطلبات الذاكرة أو إغلاق findings.
