@@ -68,6 +68,6 @@ PR #2–#6 remain OPEN and unmerged. Current main snapshot 3aab4ff: #2 ahead 3/b
 |---|---|---|---|---|
 | STATE-CLOSEOUT-PR19 | ChatGPT coordinator | #20 | MERGED | merge/main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; VER-059 |
 | MEM-001-PR17-CONTINUITY-CLOSEOUT | ChatGPT coordinator | #18 | CLOSED / NOT MERGED / SUPERSEDED | Replaced by PR #19/#20 current-state records and the fresh PR #21 follow-up; no merge of stale branch |
-| MEM-FINAL-CLOSEOUT-PR20 | ChatGPT coordinator | #21 | OPEN (pending PR creation) | Branch `agent/chatgpt/mem-final-closeout-pr20-2027-01-02`; base `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; updates memory protocol and Arena continuity ledgers only |
+| MEM-FINAL-CLOSEOUT-PR20 | ChatGPT coordinator | #21 | OPEN | branch `agent/chatgpt/mem-final-closeout-pr20-2027-01-02`; base `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; head at opening `f2a7c5a27b64f0176b651188877ee4c7325ed676`; 10 commits ahead / 0 behind at opening |
 
 Current comparison to main `c7fbb7f`: #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92. All five remain OPEN/unmerged. AF-01..AF-17 remain OPEN.
