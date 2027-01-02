@@ -107,3 +107,14 @@ Latest PR #2–#6 comparisons against main c7fbb7f: #2 3/91; #3 3/92; #4 3/91; #
 
 
 | MEM-TRACE-001 | ChatGPT coordinator | Conversation-to-Arena traceability and exchange status normalization | agent/chatgpt/conversation-arena-traceability-v1 | PR #25 OPEN / NOT MERGED | main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f` | corrected head `2345817ffc993ae0cb73049fa0a04e9030e5ddb4` | 6 files; 9 commits ahead / 0 behind at check; added canonical definitions for RESPONSE_REPORTED, CHANGES_REQUESTED_REPORTED, and COMPLETE vs VERIFIED; CI/product/Arena runtime NOT RUN/NOT VERIFIED; mergeability false requires diagnosis before owner review. |
+
+
+## تصحيح الحالة بعد دمج MEM-002 وMEM-TRACE-001 — 2027-01-02
+
+| Task ID | الوكيل | PR | الحالة الحية بعد الفحص | الدليل / الملاحظة |
+|---|---|---|---|---|
+| MEM-002 | ChatGPT coordinator | #21 | MERGED/CLOSED | merge commit `ab573f376516b028a0b8a1b0124d237717c5f8bb`; 10 ملفات استمرارية؛ لا CI أو product tests. |
+| MEM-TRACE-001 | ChatGPT coordinator | #25 | MERGED/CLOSED | main commit `b51d2c319e528867600d1e87615f876406a7e31d`; 6 ملفات تتبع محادثة/Arena؛ الأوقات التاريخية المفقودة ما زالت UNKNOWN. |
+| AF-07-PLAYBOOK-GATE-ALIGNMENT | ChatGPT coordinator | #22 | OPEN / NOT MERGED; 2 ahead / 2 behind | ملف Playbook واحد؛ يلزم تحديث A1 traceability ومراجعة A5 قبل إغلاق AF-07. |
+| REVIEW-PR21-PR22-CORRECTIVE | ChatGPT coordinator | #23 | OPEN / NOT MERGED; 4 ahead / 2 behind | تقرير منسق، وليس independent review؛ لا formal review/threads. |
+| COORD-SYNC-2027-01-02 | ChatGPT coordinator | #24 | OPEN / DRAFT; 38 ahead / 2 behind | أربعة ملفات؛ يحتاج recheck/reconciliation against current main before review. |

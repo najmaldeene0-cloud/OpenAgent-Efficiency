@@ -94,3 +94,6 @@ A complete memory closeout requires corrections to the PR #21 and #22 branches, 
 
 
 | MEMCHK-020 | 2027-01-02 | إعادة فحص main وPR #21–#25 بعد تعديلات MEM-TRACE-001؛ فحص اتساق قاموس حالات التبادلات | PASS للنطاق المحدد | main `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`; #21 `358ab505606f3c70a2bd99baddfa4d321fbff13b` 42/0؛ #22 `6dc5a1e78d784d847a7246fa5300b332018d03d7` 2/0؛ #23 `c662c5d8ecb31314aea9b1e916122037f4869a0b` 4/0؛ #24 `aa911d2da2207c34764986691e52c6c342ca27d4` 38/0؛ #25 `2345817ffc993ae0cb73049fa0a04e9030e5ddb4` 9/0. تمت إضافة تعريفات الحالات المفقودة إلى وثيقة البروتوكول وإحالة سجل التبادلات إليها. | GitHub metadata وقراءة ملفات فقط؛ PR #25 mergeable=false ويحتاج تشخيصاً؛ هذا لا يثبت CI أو المنتج أو runtime أو مراجعة مستقلة؛ Arena NOT VERIFIED. |
+
+
+| MEMCHK-021 | 2027-01-02T18:22:18Z | إعادة مزامنة الذاكرة بعد دمج PR #21 وPR #25 | PASS للنطاق المحدد | تحقق GitHub من PR #21 MERGED عند ab573f3 وPR #25 MERGED عند b51d2c3؛ main HEAD b51d2c3؛ #22 2/2 و#23 4/2 و#24 38/2؛ main status/workflow endpoints فارغة؛ ملفات الحالة/التاريخ/البروتوكول/السجلات قُرئت من main. | تحقق GitHub/وثائق فقط؛ لا تدقيق روابط شامل أو CI/build/product/security/benchmark؛ Arena runtime/worktrees NOT VERIFIED؛ AF-01..AF-17 OPEN. |
