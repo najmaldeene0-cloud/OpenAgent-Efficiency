@@ -315,7 +315,7 @@ These correspond to OWNER-DECISIONS.md §3 ("Implementation gates and deferred d
 | R5 | A1 gates are never renumbered. Splitting or superseding a gate requires a new owner-approved ID with an explicit `supersedes` reference (OD-10). Reserving new top-level IDs (`U-16`…) is an owner decision and is **not** done here. |
 | R6 | The two registers are related, not merged. An A3 item may map to one gate, to part of one, to several, or to none. The rows below carry a disposition, never a resolution. |
 
-**Disposition vocabulary:** `EQUIVALENT` means both scopes match in both directions; `SUBSET` means the A3 item is narrower than the canonical A1 gate; `PARTIAL` means the A3 item overlaps only part of one or more A1 gates; `SPLIT` means one A3 item decomposes across multiple canonical A1 gates; `RELATED` means thematic relation without scope equivalence; `NONE` means no mapping. A cross-reference to another gate does not change the primary disposition.
+**Disposition vocabulary:** `EQUIVALENT` means both scopes match in both directions; `SUBSET` means the A3 item is narrower than the canonical A1 gate; `PARTIAL` means the A3 item overlaps only part of one or more A1 gates; `SPLIT` means one A3 item decomposes across multiple canonical A1 gates; `RELATED` means thematic relation without scope equivalence; `NONE` means no mapping. A cross-reference to another gate does not change the primary disposition. `GAP` is a coverage-gap marker, not a relation disposition: it records a material aspect of an A3 item for which no existing canonical gate provides coverage. `NEW SUB-QUESTION` marks a derived, unratified question (such as `U-07.a`); it is not a canonical gate, approved requirement, or gate closure.
 
 #### 8.1.2 A3 → A1 crosswalk (disposition only)
 
@@ -337,10 +337,10 @@ These correspond to OWNER-DECISIONS.md §3 ("Implementation gates and deferred d
 | Canonical gate | A3 counterpart | Note |
 |---|---|---|
 | `U-01` | **none** | A1-only: spec ratification and Stage 1 boundary freeze |
-| `U-02` | `A3-U-02` (part) | A3 adds false-positive/negative behaviour and limitation wording |
+| `U-02` | `A3-U-02` (part) | A3 states false-positive/negative behaviour and the mandatory limitation; this remains partial coverage of U-02's broader pattern, marker and metadata scope |
 | `U-03` | `A3-U-02` (part) | opt-in scope only; A3 has no dedicated opt-in gate |
-| `U-04` | `A3-U-01` | 1:1 |
-| `U-05` | `A3-U-04` | 1:1 |
+| `U-04` | `A3-U-01` | SUBSET: A3 is narrower than the full gate scope |
+| `U-05` | `A3-U-04` | SUBSET: A3 names the allowlist but not the exact grammars |
 | `U-06` | `A3-U-03` (part) | A3 folds size limits into a storage-values item |
 | `U-07` | `A3-U-05`, `A3-U-03` (part), new `U-07.a` | A3 splits range limits out and adds persistence |
 | `U-08` | `A3-U-03` (part) | part of the `A3-U-03` → four-gate SPLIT |
@@ -503,7 +503,7 @@ This subsection verifies **only** the identifier reconciliation added on 2027-01
 - The disposition labels and confidence ratings in §8.1.2 and map §11.2 are **semantic judgements from reading both documents**; no mechanical proof of equivalence exists, so an independent reviewer must confirm them.
 - `AF-02` remains `OPEN`. A PR was **not** opened and nothing was merged, by owner instruction: this branch's base predates four files now on `main` (`docs/CONVERSATION_ARENA_TRACEABILITY.md`, `reports/arena-operations/ARENA_EXCHANGE_LEDGER.md`, `reports/arena-operations/CONVERSATION_EVENT_LEDGER.md`, `reports/arena-operations/templates/ARENA_EXCHANGE_RECORD.md`), so a PR opened now would show unrelated removals. Review is deferred until the base is realigned.
 - Untouched by this addendum: `reports/foundation/A3-rust-architecture.md`, `reports/discovery/A3-implementation-recon.md`, `docs/OWNER-DECISIONS.md`, `docs/ISSUES_SOLUTIONS.md`, `main`, and every PR (#2, #4 included).
-- **Historical clarification — TASK-001-FOLLOWUP-03:** an earlier Arena-session report recorded merge commit `21c4bbe51bf44cfd95f36a845554b51b6a5b5d25` on the separate branch `arena/080dbb56-openagent-efficiency`. That history does **not** belong to this integration branch. GitHub comparison confirms this branch is based directly on `main` at `b51d2c319e528867600d1e87615f876406a7e31d`; comparison against `21c4bbe51bf44cfd95f36a845554b51b6a5b25` is `diverged` (5 ahead / 5 behind), so the merge commit is not in this branch's ancestry. The earlier whole-file byte-identity assertion is not relied upon here; no whole-file identity is asserted. No rebase, force-push, merge to `main`, or PR creation is performed by this task; `AF-02` remains `OPEN`.
+- **Historical clarification — TASK-001-FOLLOWUP-03:** an earlier Arena-session report recorded merge commit `21c4bbe51bf44cfd95f36a845554b51b6a5b5d25` on the separate branch `arena/080dbb56-openagent-efficiency`. That history does **not** belong to this integration branch. GitHub comparison confirms this branch is based directly on `main` at `b51d2c319e528867600d1e87615f876406a7e31d`; comparison against `21c4bbe51bf44cfd95f36a845554b51b6a5b25` is `diverged` (12 ahead / 5 behind), so the merge commit is not in this branch's ancestry. The earlier whole-file byte-identity assertion is not relied upon here; no whole-file identity is asserted. No rebase, force-push, merge to `main`, or PR creation is performed by this task; `AF-02` remains `OPEN`.
 
 
 ### 12.4 Focused correction evidence — TASK-001-FOLLOWUP-04 (2027-01-02)
