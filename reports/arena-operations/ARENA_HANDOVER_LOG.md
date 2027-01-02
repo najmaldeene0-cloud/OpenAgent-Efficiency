@@ -37,3 +37,21 @@ Task ID؛ الوكيل والجلسة؛ التاريخ؛ الفرع وbase/head 
 
 
 | 2027-01-02 | ChatGPT coordinator | المالك | MEM-COMPLETE corrective follow-up | تحديث PR #21: تصحيح العدد والرأس إلى 31/0 وc7c979f؛ تحديث PR #22: V2 exact-recovery وV4 جميع شروط OD-08؛ إعادة فحص #23 | الثلاثة OPEN وmergeable=true؛ لا formal reviews؛ قرار الدمج للمالك؛ AF-01..AF-17 ما زالت OPEN؛ Arena runtime NOT VERIFIED؛ اختبارات المنتج NOT RUN | READY FOR OWNER REVIEW |
+
+
+## تصحيح لقطة PR #21 وإعادة المزامنة — 2027-01-02 (لقطة ما قبل هذا التصحيح)
+
+**تنبيه تاريخي:** قبل بدء هذا التصحيح الإلحاقي مباشرة، أكد GitHub أن PR #21 عند HEAD `65068adb334ad6d1f06cacbda6650e939a53fbda`، والمقارنة 32 commits ahead / 0 behind، و10 ملفات. كانت بعض سجلات هذا الفرع لا تزال تشير إلى HEAD `c7c979f2e01ccffead6c3eb3591900a6a1ac45cd` و31/0؛ هذا هو التناقض الذي عالجه هذا التصحيح. commits هذا التصحيح نفسه تغيّر HEAD وعدد commits، لذلك **لا تستخدم 65068/32 كرأس حالي بعد هذا التصحيح**؛ خذ الرأس والعدد الحاليين من GitHub metadata بعد اكتمال commits أدناه، مع الاحتفاظ بهذه اللقطة كدليل تاريخي.
+
+- main المرجعي: `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`.
+- PR #21: قبل هذا التصحيح HEAD `65068adb...`, 32/0, 10 files.
+- PR #22: HEAD `6dc5a1e78d784d847a7246fa5300b332018d03d7`, 2/0, one file. Playbook now includes V2 exact-recovery and full OD-08 V4 controls; AF-07 remains OPEN pending A1 traceability and A5 re-review.
+- PR #23: HEAD `6253a7f5ab61ea7d3a840f6a8c613362431e4934`, 3/0, one file. Its errata corrects stale R21/R22 review snapshots and withdraws the categorical GOV-02 violation claim.
+- PR #24: HEAD `09c983632cc83e9c681c3e8928e70ae2e3e59454`, 32/0, four files. Its scope is now disjoint from PR #21; six shared continuity files were restored to base main on PR #24.
+- PR #2–#6 remain OPEN / NOT MERGED; compare ahead/behind: #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92.
+- Formal GitHub review arrays for PR #21–#24 were empty at this recheck. Mergeability is not approval.
+- main combined statuses and push workflow runs were empty. CI, Rust build, Cargo audit, product tests, runtime security, crash/concurrency, V4 benchmark = NOT RUN. Arena runtime/worktree = NOT VERIFIED.
+- **GOV-02 correction:** prior context contains the owner's broad conditional instruction (2027-01-02 17:03:51Z) to review and, if worthwhile, merge, followed by a general instruction to proceed without asking. This is not per-PR named approval, but it makes the earlier categorical statement of no authorization too strong. Correct classification: AUTHORIZATION SCOPE / EVIDENCE AMBIGUITY — NOT A CONFIRMED VIOLATION. No historical merge is reverted or rewritten.
+
+
+| 2027-01-02 | ChatGPT coordinator | المالك | MEM-002 corrective sync | أُلحقت لقطة PR #21 قبل التصحيح، وصُححت السجلات العشرة مع الحفاظ على اللقطات التاريخية؛ PR #22 نص OD-08 الحالي صحيح وثائقياً وAF-07 ما زالت OPEN؛ GOV-02 أُعيد تصنيفه غموض تفويض لا مخالفة مؤكدة. | يلزم إعادة فحص PR #21 metadata بعد batch؛ لا دمج؛ المالك يقرر؛ AF-01..AF-17 OPEN؛ الاختبارات التنفيذية NOT RUN؛ Arena runtime NOT VERIFIED. | IN PROGRESS |
