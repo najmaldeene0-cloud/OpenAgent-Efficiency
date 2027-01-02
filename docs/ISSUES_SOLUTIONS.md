@@ -36,7 +36,7 @@
 
 | ID | الأولوية | المشكلة | المصدر | الحالة | الخطوة التالية |
 |---|---|---|---|---|---|
-| MEM-002 | MEDIUM | PR #21 metadata/body يعرض HEAD `65068adb334ad6d1f06cacbda6650e939a53fbda` و32 commits ahead / 0 behind، بينما `docs/PROJECT_STATE.md` و`docs/VERIFICATION_LOG.md` على فرع PR #21 ما زالا يعرضان HEAD أقدم `c7c979f2e01ccffead6c3eb3591900a6a1ac45cd` و31/0. | PR #21 live metadata + compare؛ ملفات PR #21 الحالية | OPEN / NOT VERIFIED | مسؤول PR #21 يضيف لقطة 32/0 إلى السجلين دون حذف اللقطات التاريخية. |
+| MEM-002 | MEDIUM | PR #21 metadata/body كان يعرض HEAD `65068adb...` و32/0 بينما PROJECT_STATE وVERIFICATION_LOG يسجلان `c7c979f...` و31/0. | PR #21 compare + commit `358ab505606f3c70a2bd99baddfa4d321fbff13b`؛ VER-072 | **RESOLVED — DOCUMENTATION ONLY** | أُضيفت لقطة 32/0 السابقة كسجل تاريخي في الملفات العشرة، ثم حُدث وصف PR إلى HEAD `358ab505...` و42/0؛ لا حذف لأي لقطة قديمة ولا اختبار منتج. |
 | GOV-02 | GOVERNANCE REVIEW | مراجعة PR #23 وصفت دمجات #16/#17/#19/#20 كمخالفة مؤكدة بسبب غياب تفويض صريح لكل PR؛ لكن استُعيد توجيه مالك عام مشروط بتاريخ 2027-01-02 17:03:51Z («راجعها ثم اتأكد انها صحيحة بنسبة 100% ثم إذا كان الأمر يستحق الدمج فادمج») وتوجيه لاحق بإنجاز ما يلزم دون سؤال. لا يثبت هذا أن شرط الدمج تحقق لكل PR، لكنه يمنع الجزم بعدم وجود تفويض مطلق. | سياق المحادثة المسترجع؛ PR #23 errata | AUTHORIZATION SCOPE / EVIDENCE AMBIGUITY — NOT A CONFIRMED VIOLATION | لا revert تلقائي ولا إعادة كتابة التاريخ؛ للمستقبل سجّل موافقة المالك لكل PR قبل الدمج. |
 
 **تحديث AF-07:** PR #22 الحالي يحدّث `docs/ARENA_TEAM_PLAYBOOK.md` ليشمل exact-recovery في V2 وضوابط V4 التفصيلية في OD-08. هذه معالجة وثائقية على فرع غير مدمج، ولذلك AF-07 تظل OPEN حتى مواءمة A1 traceability ومراجعة A5 المستقلة.
