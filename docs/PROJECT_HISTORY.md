@@ -69,3 +69,21 @@
 
 
 | 2027-01-02 | Corrective branch updates after PR #23 review | PR #21 continuity evidence corrected to live 31/0 and current HEAD c7c979f; PR #22 Playbook updated with exact V2 recovery and full OD-08 V4 controls; PR #23 remains a coordinator review report, not independent approval. Latest metadata: #21/#22/#23 open, mergeable=true; no formal review submissions or inline threads. | PR #21–#23; VER-071; EVD-037 |
+
+
+## تصحيح لقطة PR #21 وإعادة المزامنة — 2027-01-02 (لقطة ما قبل هذا التصحيح)
+
+**تنبيه تاريخي:** قبل بدء هذا التصحيح الإلحاقي مباشرة، أكد GitHub أن PR #21 عند HEAD `65068adb334ad6d1f06cacbda6650e939a53fbda`، والمقارنة 32 commits ahead / 0 behind، و10 ملفات. كانت بعض سجلات هذا الفرع لا تزال تشير إلى HEAD `c7c979f2e01ccffead6c3eb3591900a6a1ac45cd` و31/0؛ هذا هو التناقض الذي عالجه هذا التصحيح. commits هذا التصحيح نفسه تغيّر HEAD وعدد commits، لذلك **لا تستخدم 65068/32 كرأس حالي بعد هذا التصحيح**؛ خذ الرأس والعدد الحاليين من GitHub metadata بعد اكتمال commits أدناه، مع الاحتفاظ بهذه اللقطة كدليل تاريخي.
+
+- main المرجعي: `c7fbb7f7e9b09cb97c865d410fe1cde172b5291f`.
+- PR #21: قبل هذا التصحيح HEAD `65068adb...`, 32/0, 10 files.
+- PR #22: HEAD `6dc5a1e78d784d847a7246fa5300b332018d03d7`, 2/0, one file. Playbook now includes V2 exact-recovery and full OD-08 V4 controls; AF-07 remains OPEN pending A1 traceability and A5 re-review.
+- PR #23: HEAD `6253a7f5ab61ea7d3a840f6a8c613362431e4934`, 3/0, one file. Its errata corrects stale R21/R22 review snapshots and withdraws the categorical GOV-02 violation claim.
+- PR #24: HEAD `09c983632cc83e9c681c3e8928e70ae2e3e59454`, 32/0, four files. Its scope is now disjoint from PR #21; six shared continuity files were restored to base main on PR #24.
+- PR #2–#6 remain OPEN / NOT MERGED; compare ahead/behind: #2 3/91; #3 3/92; #4 3/91; #5 1/92; #6 2/92.
+- Formal GitHub review arrays for PR #21–#24 were empty at this recheck. Mergeability is not approval.
+- main combined statuses and push workflow runs were empty. CI, Rust build, Cargo audit, product tests, runtime security, crash/concurrency, V4 benchmark = NOT RUN. Arena runtime/worktree = NOT VERIFIED.
+- **GOV-02 correction:** prior context contains the owner's broad conditional instruction (2027-01-02 17:03:51Z) to review and, if worthwhile, merge, followed by a general instruction to proceed without asking. This is not per-PR named approval, but it makes the earlier categorical statement of no authorization too strong. Correct classification: AUTHORIZATION SCOPE / EVIDENCE AMBIGUITY — NOT A CONFIRMED VIOLATION. No historical merge is reverted or rewritten.
+
+
+| 2027-01-02 | MEM-002 correction / PR #21 continuity resync | أضيفت لقطة GitHub 32/0 قبل التصحيح، وصُححت السجلات العشرة إلحاقياً؛ بعد commits التصحيح يجب أخذ HEAD الجديد من metadata الحية. كما صُحح توصيف GOV-02 إلى غموض تفويض لا مخالفة مؤكدة. | PR #21; PR #23 errata; VER-072..073; EVD-038 |
